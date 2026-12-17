@@ -13,6 +13,8 @@ jobs:
           node-version-file: .node-version
       - name: Validate local preview compose definition
         run: docker compose config --quiet
+      - name: Validate isolated preview candidate (configuration only)
+        run: RUQIO_PREVIEW_IMAGE=ruqio-preview@sha256:0000000000000000000000000000000000000000000000000000000000000000 docker compose -f infra/staging/compose.preview.yml config --quiet
       - name: Build image locally on the runner (no registry push)
         run: docker build --tag ruqio-session8:ci .
       - name: Run restricted synthetic preview

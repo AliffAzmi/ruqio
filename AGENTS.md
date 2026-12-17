@@ -55,3 +55,9 @@ before stopping an owned cluster and report asynchronous failures without raw
 connection objects. Git origin is the user-supplied AliffAzmi/ruqio repository;
 push normally without force and preserve remote work. No production authorization
 is implied by a green CI run.
+
+The actual VPS audit is recorded in docs/verification-vps-session-8.md / ENG-010.
+Keep host-specific evidence under ignored .local/vps-audit. TK-022 is complete;
+GAP-015 blocks deploying to the audited shared host. infra/staging is a reviewable
+isolated preview candidate, not an authorization to install packages, change
+networking, upgrade the OS or restart unrelated services on that host.

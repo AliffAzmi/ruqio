@@ -40,3 +40,7 @@ Remote CI/container and lifecycle verification:
 [GitHub checkpoint](verification-ci-session-8.md), including successful Linux
 evidence, the observed teardown failure and its correction. Historical reports
 are preserved; use the current gap/task registers for readiness.
+
+Latest infrastructure checkpoint: [read-only VPS audit](verification-vps-session-8.md)
+and [ENG-010](decisions/ENG-010-shared-vps-audit.md). Audit/access is resolved;
+actual host readiness remains a deployment gate. Host-specific evidence stays private.

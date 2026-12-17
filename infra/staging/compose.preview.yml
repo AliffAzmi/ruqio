@@ -1,0 +1,41 @@
+# Reviewable candidate only. Requires an approved supported host; never run on
+# the audited shared target without resolving its host-readiness gate.
+name: ruqio-staging-preview
+services:
+  web:
+    image: ${RUQIO_PREVIEW_IMAGE:?Set the reviewed image digest before deployment}
+    user: node
+    environment:
+      NODE_ENV: production
+      RUQIO_ENV: preview
+      HOSTNAME: 0.0.0.0
+      PORT: '3000'
+      NEXT_TELEMETRY_DISABLED: '1'
+    ports:
+      - '127.0.0.1:43108:3000'
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 0.75
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health/live').then(r=>process.exit(r.status===200?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+    restart: unless-stopped

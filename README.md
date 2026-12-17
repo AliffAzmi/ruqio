@@ -47,7 +47,8 @@ Original archives remain in sibling ../ruqio-handoffs; code/history were preserv
 
 Local verified email/password and separate TOTP admin proof are implemented.
 Actual Neon roles, RLS, TLS and pooled reuse passed 16 checks on a synthetic Free
-branch. Google OAuth, real email transport, VPS access, physical TV/manual
+branch. Read-only VPS access/audit is complete; the actual shared host is not
+deployment-ready. Google OAuth, real email transport, physical TV/manual
 accessibility and external recovery remain unverified. No real admin provisioner
 or private admin operations are exposed. Child/device auth and gameplay await v0.2.
 
@@ -64,3 +65,7 @@ reference; gameplay and protected data remain outside the public synthetic shell
 [Clean Linux CI and container verification](docs/verification-ci-session-8.md)
 passed for source commit e89f5de, including 23 PostgreSQL tests, 19 browser tests,
 optimized build and live HTTP checks. Readiness still remains 503.
+
+[VPS audit disposition](docs/verification-vps-session-8.md) is recorded with raw
+host details kept private. An isolated preview plan is prepared locally; no host
+changes or deployment occurred.

@@ -8,5 +8,7 @@ See `docs/verification-neon-session-8.md` for evidence and remaining release gat
 Docker/Compose image build and restricted preview smoke passed on GitHub's Linux
 runner; this Mac's Docker CLI still exits with SIGKILL. See
 `docs/verification-ci-session-8.md`. No staging or production deployment is claimed.
-VPS audit, external recovery, worker hardening and physical TV review remain
-separate gates. No paid resource or production deployment is authorized here.
+The read-only VPS audit is complete, but target host readiness, external recovery,
+worker hardening and physical TV review remain separate gates. See
+`docs/verification-vps-session-8.md` and the unexecuted `staging/PLAN.md` candidate.
+No paid resource or production deployment is authorized here.

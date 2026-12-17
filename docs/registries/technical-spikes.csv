@@ -1,5 +1,5 @@
 id,title,days,gate,status
-SP-01,VPS capacity OS,1–2,0.1,unverified
+SP-01,VPS capacity OS,1–2,0.1,read-only audit verified; actual shared host not deployment-ready; docs/verification-vps-session-8.md
 SP-02,Physical TV remote,2–4,0.1,unverified
 SP-03,Neon pooling RLS,1–2,0.1,verified implemented foundation; 16 actual Neon checks; docs/verification-neon-session-8.md
 SP-04,Better Auth actor contexts,1–2,0.1,parent/admin foundation verified; child/device actors await v0.2
