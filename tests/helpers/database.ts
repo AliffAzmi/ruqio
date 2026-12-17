@@ -3,11 +3,13 @@ import { mkdtemp, mkdir, rm } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
 import { createServer } from 'node:net';
 import path from 'node:path';
-import { Pool } from 'pg';
+import { Pool, type PoolClient, type PoolConfig } from 'pg';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 
-export async function startTestDatabase() {
+export async function startTestDatabase(
+  options: { beforeStop?: (openClients: number) => void } = {},
+) {
   await mkdir('.local', { recursive: true });
   const directory = await mkdtemp(path.resolve('.local/foundation-test-'));
   const server = createServer();
@@ -37,6 +39,38 @@ export async function startTestDatabase() {
     onError: (error) => logs.push(String(error)),
   });
   const pools: Pool[] = [];
+  const clients = new Set<PoolClient>();
+  const drained: Promise<void>[] = [];
+  const asynchronousFailures = new Set<string>();
+  function recordConnectionFailure(error: Error & { code?: string }) {
+    // pg's emitted errors can contain the entire client, including its password.
+    // Preserve a failing signal without handing raw driver objects to the test reporter.
+    asynchronousFailures.add(error.code ?? 'CONNECTION_ERROR');
+  }
+  function makePool(config: PoolConfig) {
+    const pool = new Pool(config);
+    pool.on('error', recordConnectionFailure);
+    pool.on('connect', (client) => {
+      clients.add(client);
+      client.on('error', recordConnectionFailure);
+      drained.push(
+        new Promise<void>((resolve) =>
+          client.once('end', () => {
+            clients.delete(client);
+            resolve();
+          }),
+        ),
+      );
+    });
+    pools.push(pool);
+    return pool;
+  }
+  async function drainPools() {
+    await Promise.all(pools.map((pool) => pool.end()));
+    // pg-pool removes clients from its list before their socket-end callback.
+    // Wait for the public end events before SIGINT stops the owned server.
+    await Promise.all(drained);
+  }
   try {
     const previousMask = process.umask(0o077);
     try {
@@ -46,15 +80,13 @@ export async function startTestDatabase() {
     }
     await pg.start();
     const config = { host: '127.0.0.1', port, database: 'postgres', password };
-    const admin = new Pool({ ...config, user: 'ruqio_test_root' });
-    pools.push(admin);
+    const admin = makePool({ ...config, user: 'ruqio_test_root' });
     // Exercise managed-provider ownership semantics without local SUPERUSER shortcuts.
     await admin.query(
       `CREATE ROLE verification_schema_owner LOGIN CREATEROLE CREATEDB NOSUPERUSER NOBYPASSRLS PASSWORD '${password}'`,
     );
     await admin.query('ALTER DATABASE postgres OWNER TO verification_schema_owner');
-    const installer = new Pool({ ...config, user: 'verification_schema_owner', max: 1 });
-    pools.push(installer);
+    const installer = makePool({ ...config, user: 'verification_schema_owner', max: 1 });
     await migrate(drizzle(installer), { migrationsFolder: 'drizzle/migrations' });
     // Replay is an intentional migration-journal test.
     await migrate(drizzle(installer), { migrationsFolder: 'drizzle/migrations' });
@@ -62,8 +94,7 @@ export async function startTestDatabase() {
     for (const role of ['auth', 'app', 'worker', 'admin', 'backup']) {
       // Values are generated hex; identifiers come exclusively from this fixed list.
       await admin.query(`ALTER ROLE ruqio_${role} PASSWORD '${password}'`);
-      runtime[role] = new Pool({ ...config, user: `ruqio_${role}`, max: 4 });
-      pools.push(runtime[role]);
+      runtime[role] = makePool({ ...config, user: `ruqio_${role}`, max: 4 });
     }
     return {
       urls: Object.fromEntries(
@@ -78,17 +109,28 @@ export async function startTestDatabase() {
       worker: runtime.worker,
       adminRole: runtime.admin,
       async close() {
-        await Promise.all(pools.map((pool) => pool.end()));
-        await pg.stop();
-        await rm(directory, { recursive: true, force: true });
+        await drainPools();
+        try {
+          options.beforeStop?.(clients.size);
+        } finally {
+          await pg.stop();
+          await rm(directory, { recursive: true, force: true });
+        }
+        if (asynchronousFailures.size)
+          throw new Error(
+            `Disposable PostgreSQL connection failure: ${[...asynchronousFailures].join(', ')}`,
+          );
       },
     };
   } catch (error) {
-    await Promise.all(pools.map((pool) => pool.end()));
+    await drainPools();
     await pg.stop().catch(() => {});
     await rm(directory, { recursive: true, force: true });
     throw new Error(
-      `Disposable PostgreSQL fixture failed: ${error instanceof Error ? error.message : 'unknown error'} ${logs.at(-1) ?? ''}`,
+      `Disposable PostgreSQL fixture failed: ${error instanceof Error ? error.message : 'unknown error'} ${logs.at(-1) ?? ''}`.replaceAll(
+        password,
+        '[REDACTED]',
+      ),
     );
   }
 }

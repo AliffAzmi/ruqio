@@ -506,3 +506,33 @@ describe('misconfigured connection fails closed', () => {
     await expect(projectOutbox(db.admin)).rejects.toThrow('Unsafe worker database role');
   });
 });
+
+describe('disposable PostgreSQL connection lifecycle', () => {
+  it('drains leased and idle sockets before stopping the owned cluster', async () => {
+    let openAtStop: number | undefined;
+    const fixture = await startTestDatabase({
+      beforeStop: (open) => {
+        openAtStop = open;
+      },
+    });
+    const lease = await fixture.app.connect();
+    await lease.query('SELECT 1');
+    await fixture.auth.query('SELECT 1');
+    const closing = fixture.close();
+    expect(openAtStop).toBeUndefined();
+    lease.release();
+    await closing;
+    expect(openAtStop).toBe(0);
+  });
+
+  it('fails on unexpected idle disconnects using sanitized diagnostics', async () => {
+    const fixture = await startTestDatabase();
+    const pid = (await fixture.app.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;
+    const disconnected = new Promise<void>((resolve) => fixture.app.once('error', () => resolve()));
+    await fixture.admin.query('SELECT pg_terminate_backend($1)', [pid]);
+    await disconnected;
+    await expect(fixture.close()).rejects.toThrow(
+      'Disposable PostgreSQL connection failure: 57P01',
+    );
+  });
+});
