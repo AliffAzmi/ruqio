@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-17",
+  "browser": "Chromium",
+  "externalRequests": "blocked; fonts/icons use fallback or are absent",
+  "reducedMotion": true,
+  "views": [
+    {
+      "view": "map",
+      "visible": true
+    },
+    {
+      "view": "days",
+      "visible": true
+    },
+    {
+      "view": "quests",
+      "visible": true
+    },
+    {
+      "view": "shop",
+      "visible": true
+    }
+  ],
+  "profileSwitch": "Hi Sara!",
+  "dialogVisible": true,
+  "levelDialogVisible": true,
+  "directionalFocus": "quests",
+  "mobile": {
+    "scrollWidth": 320,
+    "viewport": 320
+  },
+  "pageErrors": [],
+  "scope": "prototype reference observations only; not app acceptance or physical TV evidence"
+}

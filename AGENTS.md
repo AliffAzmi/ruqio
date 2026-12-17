@@ -34,3 +34,13 @@ Preserve local/test API gates, private configuration and separate admin proof.
 Read ENG-003–005 and docs/foundation-api.md before changing database/auth contracts.
 Do not mistake passing foundation tests for a completed v0.1 gate or start v0.2
 without resolving the documented release gate. No real admin grants are seeded.
+
+## Original Claude MVP visual reference
+
+Read docs/design/CLAUDE-MVP-DESIGN-REFERENCE.md and its companion design backlog
+before affected UI work. The unchanged original is under
+docs/references/claude-mvp/original/. It supports visual and interaction direction;
+approved specifications and confirmed decisions remain authoritative for behavior,
+security and release scope. Preserve playful child presentation and clear parent
+workflows. Do not copy localStorage persistence, client award logic, mock identity
+or unguarded parent approval. Follow existing S08 gates and task release sequencing.

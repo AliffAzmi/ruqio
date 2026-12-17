@@ -23,3 +23,7 @@ Current implementation checkpoint: [Session 8 with S02.1](verification-session-8
 [implemented local API](foundation-api.md), [schema-derived mutation OpenAPI](api-foundation.openapi.json),
 and ENG-003–005. Earlier availability/build blockers are historical; current
 external/manual gates are in registries/gaps.csv. v0.1 readiness is not approved.
+
+Supporting visual reference: [original Claude MVP design review](design/CLAUDE-MVP-DESIGN-REFERENCE.md)
+and [compatible task follow-ups](design/CLAUDE-MVP-BACKLOG.md). The original HTML is
+preserved unchanged; this reference does not replace approved product rules.
