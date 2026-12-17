@@ -4,8 +4,8 @@ TK-002,0.1,Module structure and import boundaries,P0,Done,Active public contract
 TK-003,0.1,AGENTS.md and specification registries,P0,Done,S02.1 integrated and proposal/source states reconciled under new ENG decisions; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
 TK-004,0.1,Lint formatting CI,P0,Verification,Local checks pass; remote CI unrun; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-010
 TK-005,0.1,Typed environment validation,P0,Done,Typed environment/loopback and restricted-role fail-closed checks verified; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
-TK-006,0.1,PostgreSQL Drizzle migrations,P0,Done,PostgreSQL 17.12; 20 tables; six reviewed migrations replayed and installed locally; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
-TK-007,0.1,Database roles RLS tenant context,P0,Verification,Pooled real PG/FORCE RLS/composite FK/context tests pass; Neon unverified; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-004
+TK-006,0.1,PostgreSQL Drizzle migrations,P0,Done,PostgreSQL 17.12; 20 tables; seven migrations replayed through non-superuser local/Neon installers; docs/verification-neon-session-8.md,Session 7 I05–I09,
+TK-007,0.1,Database roles RLS tenant context,P0,Done,Local PG and 16 actual Neon checks pass: restricted roles/FORCE RLS/composite FK/pooled transaction context; docs/verification-neon-session-8.md,Session 7 I05–I09,
 TK-008,0.1,Transaction and idempotency foundations,P0,Done,Atomic transaction/idempotency/retry/conflict/rollback tests pass for implemented workflows; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
 TK-009,0.1,Better Auth parent authentication,P0,Verification,Local verified email/password sessions and reset config; Google and real transport pending; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-009
 TK-010,0.1,Actor authorization,P0,Done,Verified parent and separate MFA admin guards; forged client actors denied; docs/verification-session-8-s02.1.md,Session 7 I05–I09,

@@ -1,5 +1,9 @@
 # Session 8 — S02.1 implementation checkpoint
 
+Later provider checkpoint: [Neon verification](verification-neon-session-8.md)
+records seven migrations, the managed-owner fix and 16 passing provider checks.
+The six-migration/local-only results below are preserved as historical evidence.
+
 2026-12-17. Workspace: ~/Documents/aliff-works/ruqio. This supersedes the earlier
 source-availability blocker in verification-session-8.md; it does not overwrite
 historical evidence. Supplement intake committed as 7883ea3. Implementation uses

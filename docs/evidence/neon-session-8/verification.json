@@ -1,0 +1,141 @@
+{
+  "projectId": "broad-poetry-03946822",
+  "branchId": "br-restless-mode-bihsxeel",
+  "production": false,
+  "checks": [
+    {
+      "name": "Direct TLS migration and journal replay",
+      "pass": true
+    },
+    {
+      "name": "Active verification credentials absent from statement history",
+      "pass": true
+    },
+    {
+      "name": "Runtime roles are non-superuser/non-bypass and not Neon administrators",
+      "pass": true
+    },
+    {
+      "name": "FORCE RLS and non-runtime ownership on protected tables",
+      "pass": true
+    },
+    {
+      "name": "Restricted app role authenticates through TLS pooler",
+      "pass": true
+    },
+    {
+      "name": "Each family sees only its own child through pooler",
+      "pass": true
+    },
+    {
+      "name": "Missing context fails closed",
+      "pass": true
+    },
+    {
+      "name": "Forged family context without membership fails closed",
+      "pass": true
+    },
+    {
+      "name": "Cross-family write denied",
+      "pass": true
+    },
+    {
+      "name": "Cross-family composite foreign key rejected",
+      "pass": true
+    },
+    {
+      "name": "App role cannot read parent credentials",
+      "pass": true
+    },
+    {
+      "name": "Auth role cannot read child data",
+      "pass": true
+    },
+    {
+      "name": "Unprovisioned admin database role has no child access",
+      "pass": true
+    },
+    {
+      "name": "Interleaved commit/rollback transactions preserve tenant isolation",
+      "pass": true
+    },
+    {
+      "name": "Transaction-local context is cleared on pooled reuse",
+      "pass": true
+    },
+    {
+      "name": "FORCE RLS also constrains non-bypass table owner",
+      "pass": true
+    }
+  ],
+  "migrationIdentity": {
+    "current_user": "ruqio_verification_owner",
+    "current_database": "ruqio_verify",
+    "version": "17.12 (2db63eac)",
+    "rolsuper": false,
+    "rolcreaterole": true,
+    "rolbypassrls": true
+  },
+  "migrations": "pass",
+  "migrationCount": 7,
+  "tables": 20,
+  "credentialHistory": {
+    "removedPriorUtilityStatements": 6,
+    "activePasswordMatches": 0,
+    "provisioning": "parameter-bound transaction-local values; fixed top-level DO"
+  },
+  "runtimeRoles": [
+    {
+      "rolname": "ruqio_admin",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "neon_admin": false
+    },
+    {
+      "rolname": "ruqio_app",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "neon_admin": false
+    },
+    {
+      "rolname": "ruqio_auth",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "neon_admin": false
+    },
+    {
+      "rolname": "ruqio_backup",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "neon_admin": false
+    },
+    {
+      "rolname": "ruqio_bootstrap",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "neon_admin": false
+    },
+    {
+      "rolname": "ruqio_migrator",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "neon_admin": false
+    },
+    {
+      "rolname": "ruqio_worker",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "neon_admin": false
+    }
+  ],
+  "pooledTls": {
+    "sslMode": "verify-full",
+    "clientEncrypted": true,
+    "certificateAuthorized": true,
+    "proxyBackendReportsSsl": false
+  },
+  "concurrentTransactions": 24,
+  "observedPoolBackends": 4,
+  "verification": "pass",
+  "checkCount": 16
+}

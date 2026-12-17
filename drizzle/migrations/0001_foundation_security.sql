@@ -7,6 +7,14 @@ DO $$ DECLARE r text; BEGIN
   END LOOP;
   CREATE ROLE ruqio_bootstrap NOLOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT;
 END $$;
+-- Unreleased bootstrap compatibility fix: managed owners are not superusers.
+-- Only the privileged installer receives membership; runtime grants stay unchanged.
+GRANT ruqio_migrator,ruqio_bootstrap TO CURRENT_USER WITH INHERIT TRUE, SET TRUE;
+DO $$ BEGIN
+  EXECUTE format('GRANT CREATE ON DATABASE %I TO ruqio_migrator',current_database());
+END $$;
+GRANT USAGE,CREATE ON SCHEMA auth,app,billing,ops TO ruqio_migrator;
+GRANT CREATE ON SCHEMA app TO ruqio_bootstrap;
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 GRANT USAGE ON SCHEMA auth TO ruqio_auth,ruqio_bootstrap;
 GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA auth TO ruqio_auth;
@@ -87,6 +95,7 @@ BEGIN
   RETURN new_id;
 END $$;
 ALTER FUNCTION app.bootstrap_family(uuid,text,text,text) OWNER TO ruqio_bootstrap;
+REVOKE CREATE ON SCHEMA app FROM ruqio_bootstrap;
 REVOKE ALL ON FUNCTION app.bootstrap_family(uuid,text,text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION app.bootstrap_family(uuid,text,text,text) TO ruqio_app;
 

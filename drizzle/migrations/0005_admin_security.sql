@@ -1,3 +1,4 @@
+GRANT USAGE,CREATE ON SCHEMA audit TO ruqio_migrator;
 ALTER TABLE auth.admin_principal ADD CONSTRAINT admin_identity FOREIGN KEY(parent_id) REFERENCES auth."user"(id);
 ALTER TABLE auth.admin_session ADD CONSTRAINT admin_parent_session FOREIGN KEY(parent_session_id) REFERENCES auth.session(id) ON DELETE CASCADE;
 ALTER TABLE auth.admin_principal OWNER TO ruqio_migrator;

@@ -2,7 +2,7 @@ id,affected_tasks,missing_requirement,proposed_resolution,blocks_implementation,
 GAP-001,TK-006 TK-011 TK-012 TK-013,Foundation physical mappings,ENG-003/005 and reviewed migrations resolve current slice; future entities remain candidates,no for foundation,Resolved for implemented foundation
 GAP-002,TK-018,Foundation DTO and actor contracts,Reviewed strict contracts implemented; future endpoints remain proposed,no for current endpoints,Resolved for foundation
 GAP-003,TK-030 TK-058 TK-060 TK-064 TK-065,Occurrence/calendar/checkpoint rules,Reconcile before affected gameplay,yes for future gameplay,Open
-GAP-004,TK-007 SP-03,Actual Neon pooled roles/context,Run cases in isolated Neon test environment,yes for provider validation,Awaiting test access/credentials
+GAP-004,TK-007 SP-03,Actual Neon pooled roles/context,Isolated Free Neon PG17 branch: 16 migration/role/TLS/tenant/pool-reuse checks pass; docs/verification-neon-session-8.md,no for tested provider foundation,Resolved for implemented foundation; deployment provisioning remains separate
 GAP-005,TK-020 TK-021 SP-02,Physical TV models/browser/remote,Test Samsung/LG/Android TV and record timings,yes for compatibility gate,Awaiting hardware access
 GAP-006,TK-022 TK-023,VPS host and authorized audit access,Read-only audit of identified host; no production changes,yes for infrastructure,Awaiting host/access
 GAP-007,TK-027 TK-087 TK-102 TK-103 TK-117,Reviewed content/fonts/art,Synthetic starter avatar and system font fallback only,yes for production content,Open

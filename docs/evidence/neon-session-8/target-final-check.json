@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-17",
+  "projectId": "broad-poetry-03946822",
+  "baselineBranchId": "br-icy-term-biptduwa",
+  "baselineFoundationTables": 0,
+  "organizationPlan": "free",
+  "postgresMajor": 17,
+  "region": "aws-ap-southeast-1",
+  "defaultEndpointSettings": {
+    "autoscaling_limit_min_cu": 0.25,
+    "autoscaling_limit_max_cu": 0.25,
+    "suspend_timeout_seconds": 0
+  },
+  "production": false
+}

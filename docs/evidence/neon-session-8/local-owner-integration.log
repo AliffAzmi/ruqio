@@ -1,0 +1,33 @@
+
+> ruqio@0.1.0 test:integration /Users/aliffazmi/Documents/aliff-works/ruqio
+> vitest run --config vitest.integration.config.ts --coverage
+
+
+ RUN  v4.1.12 /Users/aliffazmi/Documents/aliff-works/ruqio
+      Coverage enabled with v8
+
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  18:48:03
+   Duration  6.56s (transform 154ms, setup 0ms, import 1.15s, tests 4.96s, environment 0ms)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   98.04 |    96.51 |     100 |   98.34 |
+ db                |   94.73 |      100 |     100 |   94.11 |
+  transaction.ts   |   94.73 |      100 |     100 |   94.11 | 30
+ ...infrastructure |   94.91 |     93.1 |     100 |   96.22 |
+  admin-auth.ts    |   94.91 |     93.1 |     100 |   96.22 | 118-119
+ server/workflows  |     100 |    97.36 |     100 |     100 |
+  foundation.ts    |     100 |    96.42 |     100 |     100 | 145
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 98.04% ( 201/205 )
+Branches     : 96.51% ( 83/86 )
+Functions    : 100% ( 29/29 )
+Lines        : 98.34% ( 178/181 )
+================================================================================

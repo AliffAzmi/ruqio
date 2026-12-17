@@ -48,9 +48,16 @@ export async function startTestDatabase() {
     const config = { host: '127.0.0.1', port, database: 'postgres', password };
     const admin = new Pool({ ...config, user: 'ruqio_test_root' });
     pools.push(admin);
-    await migrate(drizzle(admin), { migrationsFolder: 'drizzle/migrations' });
+    // Exercise managed-provider ownership semantics without local SUPERUSER shortcuts.
+    await admin.query(
+      `CREATE ROLE verification_schema_owner LOGIN CREATEROLE CREATEDB NOSUPERUSER NOBYPASSRLS PASSWORD '${password}'`,
+    );
+    await admin.query('ALTER DATABASE postgres OWNER TO verification_schema_owner');
+    const installer = new Pool({ ...config, user: 'verification_schema_owner', max: 1 });
+    pools.push(installer);
+    await migrate(drizzle(installer), { migrationsFolder: 'drizzle/migrations' });
     // Replay is an intentional migration-journal test.
-    await migrate(drizzle(admin), { migrationsFolder: 'drizzle/migrations' });
+    await migrate(drizzle(installer), { migrationsFolder: 'drizzle/migrations' });
     const runtime: Record<string, Pool> = {};
     for (const role of ['auth', 'app', 'worker', 'admin', 'backup']) {
       // Values are generated hex; identifiers come exclusively from this fixed list.

@@ -43,6 +43,13 @@
       "when": 1797503229490,
       "tag": "0005_admin_security",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797504480199,
+      "tag": "0006_managed_owner_bootstrap",
+      "breakpoints": true
     }
   ]
 }

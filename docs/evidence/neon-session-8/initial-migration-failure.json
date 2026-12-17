@@ -1,0 +1,18 @@
+{
+  "projectId": "broad-poetry-03946822",
+  "branchId": "br-restless-mode-bihsxeel",
+  "production": false,
+  "migrationIdentity": {
+    "current_user": "ruqio_verification_owner",
+    "current_database": "ruqio_verify",
+    "version": "17.12 (2db63eac)",
+    "rolsuper": false,
+    "rolcreaterole": true,
+    "rolbypassrls": true
+  },
+  "migrations": "failed",
+  "failure": {
+    "code": "42501",
+    "message": "must be able to SET ROLE \"ruqio_bootstrap\""
+  }
+}

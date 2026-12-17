@@ -27,3 +27,7 @@ external/manual gates are in registries/gaps.csv. v0.1 readiness is not approved
 Supporting visual reference: [original Claude MVP design review](design/CLAUDE-MVP-DESIGN-REFERENCE.md)
 and [compatible task follow-ups](design/CLAUDE-MVP-BACKLOG.md). The original HTML is
 preserved unchanged; this reference does not replace approved product rules.
+
+Latest provider checkpoint: [Neon Session 8 verification](verification-neon-session-8.md)
+and [ENG-006](decisions/ENG-006-managed-database-owner.md). Actual provider RLS,
+TLS and pool reuse checks pass for the implemented foundation; release gates remain.

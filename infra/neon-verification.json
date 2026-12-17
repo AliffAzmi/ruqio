@@ -1,0 +1,16 @@
+{
+  "purpose": "synthetic-only Session 8 provider verification",
+  "organizationId": "org-twilight-recipe-94243973",
+  "organizationPlanConfirmed": "free",
+  "projectId": "broad-poetry-03946822",
+  "baselineBranchId": "br-icy-term-biptduwa",
+  "verificationBranchId": "br-restless-mode-bihsxeel",
+  "verificationBranchName": "verification/s08-2026-12-17",
+  "databaseName": "ruqio_verify",
+  "region": "aws-ap-southeast-1",
+  "postgresMajor": 17,
+  "computeMinCu": 0.25,
+  "computeMaxCu": 0.25,
+  "production": false,
+  "paidServicesEnabled": false
+}
