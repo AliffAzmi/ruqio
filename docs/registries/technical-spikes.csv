@@ -1,0 +1,13 @@
+id,title,days,gate,status
+SP-01,VPS capacity OS,1–2,0.1,unverified
+SP-02,Physical TV remote,2–4,0.1,unverified
+SP-03,Neon pooling RLS,1–2,0.1,unverified
+SP-04,Better Auth actor contexts,1–2,0.1,unverified
+SP-05,SSE reconnect polling,1–2,0.1,unverified
+SP-06,pg-boss outbox worker,1–2,0.1,unverified
+SP-07,Wallet concurrency,1–2,0.2,unverified
+SP-08,Occurrence journey settlement,2–3,0.2–0.3,unverified
+SP-09,Private image R2,1–2,0.4,unverified
+SP-10,FPX reconciliation,2–4,0.5,unverified
+SP-11,Backup restoration,1–2,0.1–1.0,unverified
+SP-12,Performance accessibility,2–4,all,unverified

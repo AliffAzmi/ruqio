@@ -1,0 +1,7 @@
+import type { Metadata } from 'next';
+import { getLocale } from 'next-intl/server';
+import '../styles/globals.css';
+export const metadata: Metadata = { title: 'Ruqio | Engineering preview', robots: { index: false, follow: false } };
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang={await getLocale()}><body>{children}</body></html>;
+}

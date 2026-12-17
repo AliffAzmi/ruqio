@@ -1,0 +1,15 @@
+# Ruqio engineering instructions
+
+Follow latest confirmed decisions and superseding ADRs, then PRD, technical spec, UI spec, backlog, prototype. Source snapshots are condensed historical records; do not treat missing details as permission to invent rules. Reconcile before affected implementation.
+
+- Strict TypeScript, pnpm, modular monolith, 22 existing domain modules. Public module contracts only; cross-domain transactions in src/server/workflows. No speculative tables or new modules.
+- Parent, child, device and admin actor contexts must be verified separately. Never trust client family IDs. PostgreSQL FORCE RLS, composite tenant FKs and non-owner runtime roles require real database tests.
+- Canonical occurrences, immutable submission snapshots, atomic approval and ledger, reservations, permanent growth, idempotency. Never award optimistically or allow negative available stars. No direct wallet edits.
+- Enforce entitlements from first resource creation. No child upsell, advertising, religious scoring, paid gameplay advantage or conditional basic needs.
+- Use centralized tokens, shared components, en-MY/ms-MY, accessible semantics, 44/56/64px targets, TV 5% safe area and 5px focus. Preserve essential content across reading modes. Real-world activity first.
+- Private evidence, minimal child data, no secrets in repository, no production deployment or paid activation without explicit authorization.
+- Tests and evidence before done; distinguish approved, proposed, implemented and verified. Critical branch coverage 90%, overall line 70% targets. Record blockers and ADRs. No claims of TV compatibility without physical evidence.
+- This starter exposes only public synthetic preview shells. Never add protected data to them before actor authorization is implemented.
+
+## S02 handoff
+Read docs/README.md and docs/source-gaps.md before work. Numbered documents are reconstructed summaries; source snapshots are historical, not authority over later decisions. Registry tasks are Draft, not ready or done. Never invent missing historical ADRs, acceptance IDs or schema details. Record new decisions with distinct IDs and source references. Resolve significant conflicts before affected code; routine choices may proceed with documented rationale. Start with CODEX-START.md.

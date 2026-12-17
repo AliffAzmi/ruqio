@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+@theme { --color-ruqio-sky: #a9dcf7; --color-ruqio-growth: #6fcf5e; --color-ruqio-gold: #ffc928; --color-ruqio-ink: #1b2a4a; --color-ruqio-cloud-sky: #e2f3fd; --color-ruqio-forest: #24995c; --color-ruqio-ocean: #438cce; --color-ruqio-lavender: #a99ae8; --color-ruqio-peach: #ffb58a; --color-ruqio-rose: #efa6b9; --color-ruqio-sand: #f5e6c8; }
+:root { color-scheme: light; --ruqio-space-unit: 4px; --ruqio-radius-card: 16px; --ruqio-radius-hero: 24px; --ruqio-target-parent: 44px; --ruqio-target-child: 56px; --ruqio-target-tv: 64px; --ruqio-success: #166534; --ruqio-warning: #92400e; --ruqio-error: #b91c1c; --ruqio-info: #1d4ed8; }
+body { margin: 0; background: var(--color-ruqio-cloud-sky); color: var(--color-ruqio-ink); font-family: system-ui, sans-serif; line-height: 1.5; }
+.preview { max-width: 960px; margin-inline: auto; padding: 24px; }
+.brand { font-size: 2rem; font-weight: 800; }
+h1 { font-size: 2rem; font-weight: 700; line-height: 1.25; margin-block: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 16px; margin-block: 24px; }
+a, button, select { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid currentColor; }
+a, button { background: var(--color-ruqio-ink); color: white; }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+.tv-safe { max-width: none; padding: 5vh 5vw; font-size: 1.5rem; }
+.tv-safe a, .tv-safe button, .tv-safe select { min-height: 64px; }
+.tv-safe :focus-visible { outline: 5px solid #ffc928; box-shadow: 0 0 0 8px #1b2a4a; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

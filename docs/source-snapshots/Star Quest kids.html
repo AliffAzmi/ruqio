@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Quest kids</title>
+<meta name="claude:search" content="A playful kids rewards app prototype. Children follow a level map or a 30-day habit journey, tap tasks done to earn stars, take side quests, and spend stars in a shop on rewards and power-ups like skipping a level. Bright sky-and-grass game look, works with touch or a TV remote's arrow keys. Similar to a chore chart or reward chart app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{color-scheme:light;--sky:light-dark(#a9dcf7,#15215a);--sky2:light-dark(#e2f3fd,#22337a);--grass:light-dark(#6fcf5e,#2c6a3a);--grass2:light-dark(#4fb246,#1f4f2b);--sun:#ffc928;--sunk:#7a5300;--coral:#ff6b6b;--mint:#2fbf71;--ink:light-dark(#1b2a4a,#f2f6ff);--card:light-dark(#ffffff,#1e2a5c);--soft:light-dark(#eef7ff,#27366e);--muted:light-dark(#53627f,#b3bedc);--line:light-dark(#d6e6f5,#34458a);--shd:light-dark(rgba(27,42,74,.13),rgba(0,0,0,.4));--gsun:linear-gradient(180deg,#ffe36b,#ffb300);--gmint:linear-gradient(180deg,#5ee39a,#22a85f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%) fixed;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none;min-height:44px}
+button:focus-visible,[tabindex]:focus-visible{outline:5px solid var(--sun);outline-offset:3px;border-radius:18px}
+.card{background:var(--card);border-radius:24px;box-shadow:5px 6px 0 var(--shd)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(16px,3vw)}
+.kids{display:flex;gap:6px}
+.kid{width:52px;height:52px;border-radius:50%;padding:0;background:var(--card);box-shadow:0 4px 0 var(--line);opacity:.65;transition:transform .2s}
+.kid.on{opacity:1;transform:scale(1.12);box-shadow:0 4px 0 var(--sunk),0 0 0 4px var(--sun)}
+.kid svg{width:100%;height:100%;display:block}
+.hello{flex:1}
+.hello h1{font-size:clamp(26px,4vw,40px)}
+.hello p{margin:0;color:var(--muted);font-weight:700;font-size:15px}
+.stars{background:var(--gsun);color:var(--sunk);font-size:22px;box-shadow:0 4px 0 #d9a300}
+.flame{background:var(--card);color:#ff7a1a;box-shadow:0 4px 0 var(--line)}
+.parent{background:var(--card);box-shadow:0 4px 0 var(--line);font-size:15px}
+.parent b{background:var(--coral);color:#fff;border-radius:999px;padding:0 8px;font-size:13px}
+nav{display:flex;gap:8px;padding:0 max(16px,3vw) 12px;overflow-x:auto}
+nav button{flex:none;display:flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:var(--sky2);font-weight:800;font-size:17px}
+nav button.on{background:var(--card);box-shadow:0 4px 0 var(--line)}
+nav i{font-size:22px}
+</style>
+<header>
+  <div class="kids" id="kids"></div>
+  <div class="hello"><h1 id="hi">Hi there</h1><p id="sub">Let's earn some stars today</p></div>
+  <span class="chip flame" title="Day streak"><i class="ti ti-flame"></i><span id="streak">0</span></span>
+  <span class="chip stars"><i class="ti ti-star"></i><span id="stars">0</span></span>
+  <button class="chip parent" id="parentBtn"><i class="ti ti-user-shield"></i>Parent <b id="pend">0</b></button>
+</header>
+<nav id="nav">
+  <button data-v="map" class="on"><i class="ti ti-map-2"></i>Level map</button>
+  <button data-v="days"><i class="ti ti-calendar-heart"></i>30 days</button>
+  <button data-v="quests"><i class="ti ti-sword"></i>Quests</button>
+  <button data-v="shop"><i class="ti ti-gift"></i>Shop</button>
+</nav>
+
+<style>
+main{padding:0 max(16px,3vw) 28px}
+.view{display:none}.view.on{display:block}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.mapwrap{grid-template-columns:minmax(0,1fr)}}
+.world{position:relative;border-radius:28px;overflow:hidden;background:var(--sky2);height:min(72vh,640px);overflow-y:auto;scroll-behavior:smooth;box-shadow:5px 6px 0 var(--shd)}
+.board{position:relative;width:100%;max-width:520px;margin:0 auto}
+.board svg{display:block;width:100%;height:auto}
+.node{position:absolute;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;font:800 24px "Baloo 2",sans-serif;display:grid;place-items:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.node.done{background:var(--gmint);color:#fff}
+.node.cur{background:var(--gsun);color:var(--sunk);width:80px;height:80px;font-size:30px;animation:bob 1.2s ease-in-out infinite}
+.node.lock{background:#e9eef5;color:#8a97ad}
+.node.skip{background:var(--card);color:var(--muted);border:4px dashed var(--muted)}
+.node.chest i{font-size:30px}
+.node .tag{position:absolute;top:-30px;white-space:nowrap;background:var(--card);color:var(--ink);font:800 13px Nunito;padding:2px 10px;border-radius:999px;box-shadow:0 3px 0 var(--line)}
+@keyframes bob{50%{transform:translate(-50%,-62%)}}
+.side h2{font-size:30px;margin-bottom:6px}
+.side .card{padding:20px;margin-bottom:16px}
+.prog{height:16px;border-radius:999px;background:var(--soft);overflow:hidden;margin:10px 0 4px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#ffe36b,#ff9f1a);border-radius:999px;transition:width .4s}
+.muted{color:var(--muted);font-size:15px;font-weight:700}
+.big{width:100%;padding:14px 20px;border-radius:20px;background:var(--gsun);color:var(--sunk);font:800 20px "Baloo 2",sans-serif;box-shadow:0 5px 0 #d9a300;display:flex;align-items:center;justify-content:center;gap:8px}
+.big.alt{background:linear-gradient(180deg,var(--card),var(--soft));color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a300}
+</style>
+<main>
+<section class="view on" id="v-map">
+  <div class="mapwrap">
+    <div class="world" id="world"><div class="board" id="board"></div></div>
+    <div class="side">
+      <div class="card">
+        <p class="muted" style="margin:0">Journey · Adventure Island</p>
+        <h2 id="lvTitle">Level 1</h2>
+        <div class="prog"><i id="lvBar"></i></div>
+        <p class="muted" id="lvInfo" style="margin:0 0 14px"></p>
+        <button class="big" id="playBtn"><i class="ti ti-player-play"></i>Play level</button>
+      </div>
+      <div class="card">
+        <p class="muted" style="margin:0 0 8px">Next treasure chest</p>
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="width:64px;height:64px;border-radius:18px;background:var(--gsun);color:var(--sunk);display:grid;place-items:center;font-size:36px;flex:none"><i class="ti ti-box"></i></div>
+          <div><h3 style="font-size:22px" id="chestTxt">Level 4</h3><span class="muted">+25 bonus stars inside</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.dgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:14px 0}
+@media(max-width:560px){.dgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.dt{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;font:800 18px "Baloo 2";background:var(--soft);color:var(--muted)}
+.dt.ok{background:var(--gmint);color:#fff}
+.dt.today{background:var(--gsun);color:var(--sunk);box-shadow:0 0 0 4px var(--card),0 0 0 7px var(--sun)}
+.dt.gift{border:3px dashed var(--sun)}
+.dt.shield{background:linear-gradient(180deg,#a5c4ff,#5b8cff);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.pad{padding:20px}
+.task{display:flex;align-items:center;gap:14px;padding:12px;border-radius:20px;background:var(--soft);margin-bottom:10px;width:100%;text-align:left}
+.task .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;flex:none;color:#fff}
+.task .tx{flex:1}
+.task .tx b{display:block;font-size:18px;line-height:1.2}
+.task .tx span{font-size:14px;color:var(--muted);font-weight:700}
+.task .st{flex:none;padding:8px 14px;border-radius:999px;font-weight:800;font-size:15px;background:var(--gsun);color:var(--sunk);display:flex;align-items:center;gap:4px}
+.task.ok{background:color-mix(in srgb,var(--mint) 22%,var(--card))}
+.task.ok .st{background:var(--gmint);color:#fff}
+.task.wait .st{background:var(--card);color:var(--muted)}
+.c-edu{background:linear-gradient(135deg,#8fb0ff,#3d6fff)}.c-beh{background:linear-gradient(135deg,#ffb27a,#ff6a1a)}.c-cho{background:linear-gradient(135deg,#6be3a0,#1fa65b)}.c-pray{background:linear-gradient(135deg,#c2a3ff,#7a45ff)}.c-health{background:linear-gradient(135deg,#ff93b5,#f03a72)}
+</style>
+<section class="view" id="v-days">
+  <div class="two">
+    <div class="card pad">
+      <p class="muted" style="margin:0">Journey · 30 days of good habits</p>
+      <h2 style="font-size:34px">Day <span id="dNum">1</span> of 30</h2>
+      <div class="dgrid" id="dgrid"></div>
+      <p class="muted" style="margin:0"><i class="ti ti-gift"></i> Every 10th day opens a big gift · <i class="ti ti-shield"></i> Shields save your streak</p>
+    </div>
+    <div class="card pad">
+      <h2 style="font-size:28px;margin-bottom:12px">Today's habits</h2>
+      <div id="dTasks"></div>
+      <p class="muted" id="dHint" style="margin:6px 0 0">Finish all to close the day and get +10 bonus</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.q{padding:18px;display:flex;flex-direction:column;gap:10px}
+.q .ty{align-self:flex-start;font-size:13px;padding:3px 12px}
+.q h3{font-size:24px}
+.q .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.small{padding:10px 18px;border-radius:16px;background:var(--gsun);color:var(--sunk);font-weight:800;box-shadow:0 4px 0 #d9a300}
+.small.ghost{background:linear-gradient(180deg,var(--card),var(--soft));color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.small[aria-disabled=true]{background:var(--soft);color:var(--muted);box-shadow:none}
+.timer{font:800 28px "Baloo 2";color:var(--coral)}
+</style>
+<section class="view" id="v-quests">
+  <div class="qgrid" id="qgrid"></div>
+</section>
+
+<style>
+.shop h2{font-size:28px;margin:6px 0 12px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.item{padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.item .pic{width:100%;height:96px;border-radius:18px;display:grid;place-items:center;font-size:48px;color:#fff}
+.item b{font-size:19px;line-height:1.2}
+.item .own{font-size:13px;color:var(--muted);font-weight:800}
+.ledger div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:2px dashed var(--line);font-weight:700}
+.ledger .p{color:var(--mint)}.ledger .n{color:var(--coral)}
+</style>
+<section class="view shop" id="v-shop">
+  <h2>Rewards</h2>
+  <div class="sgrid" id="rewards"></div>
+  <h2>Power-ups</h2>
+  <div class="sgrid" id="powers"></div>
+  <div class="two">
+    <div class="card pad"><h2 style="font-size:24px;margin:0 0 6px">Star history</h2><div class="ledger" id="ledger"></div></div>
+    <div class="card pad"><h2 style="font-size:24px;margin:0 0 6px">My power-ups</h2><div id="inv" class="muted"></div></div>
+  </div>
+</section>
+<p class="muted" style="margin:18px 0 0;font-size:13px">Sample kids, tasks and rewards for this prototype. Arrow keys and Enter work like a TV remote.</p>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,20,50,.55);display:none;align-items:flex-end;justify-content:center;padding:16px;z-index:10}
+.ov.on{display:flex}
+@media(min-width:700px){.ov{align-items:center}}
+.sheet{width:min(560px,100%);max-height:88vh;overflow:auto;padding:22px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{font-size:32px}
+.x{float:right;width:48px;height:48px;border-radius:50%;background:var(--soft);font-size:24px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 22px;border-radius:999px;font-weight:800;z-index:20;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.cf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:30;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.pop{position:fixed;font:800 34px "Baloo 2";color:var(--sun);-webkit-text-stroke:2px var(--sunk);z-index:30;pointer-events:none;animation:rise 1s ease-out forwards}
+@keyframes rise{to{transform:translateY(-80px);opacity:0}}
+.ap{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--soft);margin-bottom:10px}
+.ap .tx{flex:1;font-weight:700}
+.ap img{width:52px;height:52px;object-fit:cover;border-radius:12px}
+</style>
+<div class="ov" id="ov"><div class="sheet card" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" accept="image/*" id="photo" hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={edu:['Learning','ti-book','c-edu'],beh:['Behaviour','ti-heart-handshake','c-beh'],cho:['Chores','ti-bucket','c-cho'],pray:['Prayer','ti-moon-stars','c-pray'],health:['Healthy','ti-apple','c-health']};
+const MODE={auto:'Instant stars',approve:'Parent checks',photo:'Photo + parent'};
+const LEVELS=[
+ [['Read a story book','edu',10,'auto'],['Put toys away','cho',10,'approve']],
+ [['Pray on time','pray',10,'approve'],['Say thank you 3 times','beh',5,'auto']],
+ [['Brush teeth morning and night','health',10,'auto'],['Make your bed','cho',10,'photo']],
+ [['Finish homework','edu',15,'approve'],['Help set the table','cho',10,'auto']],
+ [['Practise spelling 10 words','edu',10,'auto'],['Share with a sibling','beh',10,'approve']],
+ [['Eat your veggies','health',10,'approve'],['Fold your clothes','cho',10,'photo']],
+ [['Pray all 5 times','pray',20,'approve'],['Read for 15 minutes','edu',10,'auto']],
+ [['Water the plants','cho',10,'photo'],['Use kind words all day','beh',15,'approve']],
+ [['Learn 5 new words','edu',10,'auto'],['Tidy your desk','cho',10,'photo']],
+ [['Help cook dinner','cho',15,'approve'],['Drink 6 glasses of water','health',10,'auto']],
+ [['Memorise a short verse or poem','edu',20,'approve'],['No screen fights','beh',10,'approve']],
+ [['Big helper day','cho',25,'approve'],['Read to someone','edu',15,'approve']]
+].map((t,i)=>({tasks:t.map(([n,c,p,m])=>({n,c,p,m})),chest:(i+1)%4===0,skip:![1,6,10].includes(i)}));
+const DAILY=[['Pray on time','pray',5,'approve'],['Read 15 minutes','edu',5,'auto'],['Tidy your room','cho',5,'photo']].map(([n,c,p,m])=>({n,c,p,m}));
+const QUESTS=[
+ {id:'q1',ty:'Daily',col:'#5b8cff',n:'Morning routine',d:'Wash up, dress, breakfast',c:'health',p:10,m:'auto'},
+ {id:'q2',ty:'Weekly',col:'#9b6bff',n:'Weekend reading',d:'Finish one chapter book',c:'edu',p:30,m:'approve'},
+ {id:'q3',ty:'Bounty',col:'#ff8a3d',n:'Wash the car with Dad',d:'First kid to claim it wins',c:'cho',p:40,m:'photo'},
+ {id:'q4',ty:'Timed',col:'#ff5f8f',n:'10-minute tidy blitz',d:'Beat the clock',c:'cho',p:15,m:'auto',t:600}
+];
+const REWARDS=[['Ice cream trip',100,'ti-ice-cream','#ff8ab3'],['30 min game time',60,'ti-device-gamepad-2','#5b8cff'],['Pick dinner',80,'ti-pizza','#ff8a3d'],['Park day out',200,'ti-trees','#2fbf71']];
+const POWERS=[['skip','Skip a level',40,'ti-player-skip-forward','#9b6bff','Jump one level. No stars from it.'],['shield','Streak shield',30,'ti-shield','#7aa7ff','Saves your streak on a missed day.'],['double','2x stars today',50,'ti-bolt','#ffb300','Every task gives double stars today.']];
+const fresh=(name,animal,color,stars,level)=>({name,animal,color,stars,level,skipped:[],tasks:{},day:6,streak:5,dayDone:{},inv:{skip:1,shield:1,double:0},dbl:false,quests:{},log:[['Read a story book',10],['Not sharing toys',-10],['Put toys away',10]]});
+let S=null;
+try{S=JSON.parse(localStorage.getItem('starquest.v1'))}catch(e){}
+if(!S||!S.kids)S={cur:0,kids:[fresh('Adam','bear','#c98a52',85,4),fresh('Sara','cat','#ff9f6b',140,7),fresh('Musa','rabbit','#b9a7ff',30,2)],pend:[]};
+const save=()=>{try{localStorage.setItem('starquest.v1',JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const K=()=>S.kids[S.cur];
+
+const face=(a,c)=>{const ears=a==='cat'?`<path d="M14 26 L18 6 L32 18Z M66 26 L62 6 L48 18Z" fill="${c}"/>`:a==='rabbit'?`<ellipse cx="28" cy="12" rx="7" ry="16" fill="${c}"/><ellipse cx="52" cy="12" rx="7" ry="16" fill="${c}"/>`:`<circle cx="18" cy="20" r="10" fill="${c}"/><circle cx="62" cy="20" r="10" fill="${c}"/>`;
+ return `<svg viewBox="0 0 80 80" aria-hidden="true">${ears}<circle cx="40" cy="44" r="28" fill="${c}"/><ellipse cx="40" cy="54" rx="14" ry="10" fill="#fff" opacity=".7"/><circle cx="30" cy="40" r="4" fill="#1b2a4a"/><circle cx="50" cy="40" r="4" fill="#1b2a4a"/><circle cx="40" cy="50" r="3.5" fill="#1b2a4a"/><path d="M34 56 Q40 61 46 56" stroke="#1b2a4a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="50" r="4" fill="#ff7b9c" opacity=".6"/><circle cx="56" cy="50" r="4" fill="#ff7b9c" opacity=".6"/></svg>`};
+
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)};
+const confetti=()=>{const cols=['#ffc928','#ff6b6b','#2fbf71','#5b8cff','#ff8ab3','#9b6bff'];for(let i=0;i<46;i++){const s=document.createElement('span');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=cols[i%6];s.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),2400)}};
+const pop=(el,n)=>{const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};const s=document.createElement('span');s.className='pop';s.textContent='+'+n;s.style.left=(r.left+r.width/2-20)+'px';s.style.top=r.top+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1100)};
+const earn=(n,label,el)=>{const k=K();const v=k.dbl?n*2:n;k.stars+=v;k.log.unshift([label,v]);pop(el,v);return v};
+
+function head(){
+ $('#kids').innerHTML=S.kids.map((k,i)=>`<button class="kid${i===S.cur?' on':''}" data-k="${i}" aria-label="${esc(k.name)}">${face(k.animal,k.color)}</button>`).join('');
+ const k=K();$('#hi').textContent='Hi '+k.name+'!';
+ $('#sub').textContent=k.dbl?'Double stars are on today':'Let’s earn some stars today';
+ $('#stars').textContent=k.stars;$('#streak').textContent=k.streak;$('#pend').textContent=S.pend.filter(p=>p.kid===S.cur).length;
+}
+
+const pos=(i,n)=>({x:200+120*Math.sin(i*1.15),y:(n-i)*110+10});
+function map(){
+ const k=K(),n=LEVELS.length,H=(n+1)*110+40;
+ const pts=LEVELS.map((_,i)=>pos(i,n));
+ let road=`M${pts[0].x} ${pts[0].y}`;for(let i=1;i<n;i++){const a=pts[i-1],b=pts[i];road+=` C${a.x} ${(a.y+b.y)/2} ${b.x} ${(a.y+b.y)/2} ${b.x} ${b.y}`}
+ const trees=[[40,200],[355,330],[60,520],[340,700],[45,900],[360,1050],[70,1250],[330,1390]].filter(t=>t[1]<H).map(([x,y])=>`<g><ellipse cx="${x+4}" cy="${y+30}" rx="22" ry="6" fill="#000" opacity=".12"/><rect x="${x-4}" y="${y+6}" width="8" height="24" rx="3" fill="#9a6235"/><circle cx="${x}" cy="${y}" r="22" fill="var(--grass2)"/><circle cx="${x-7}" cy="${y-7}" r="10" fill="var(--grass)"/></g>`).join('');
+ const clouds=[[90,60],[300,140],[150,420],[320,620],[80,820],[280,1000],[120,1200]].filter(c=>c[1]<H).map(([x,y])=>`<g fill="#fff" opacity=".85"><ellipse cx="${x}" cy="${y}" rx="34" ry="14"/><ellipse cx="${x+18}" cy="${y-10}" rx="20" ry="14"/></g>`).join('');
+ const svg=`<svg viewBox="0 0 400 ${H}" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--grass)"/></linearGradient></defs><rect width="400" height="${H}" fill="url(#g)"/>${clouds}<path d="M0 ${H} Q100 ${H-90} 200 ${H-50} T400 ${H-80} V${H}Z" fill="var(--grass2)"/>${trees}<path d="${road}" fill="none" stroke="#e8c48a" stroke-width="34" stroke-linecap="round"/><path d="${road}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" opacity=".8"/></svg>`;
+ const nodes=LEVELS.map((L,i)=>{const p=pts[i];const st=k.skipped.includes(i)?'skip':i<k.level?'done':i===k.level?'cur':'lock';const inner=st==='done'?'<i class="ti ti-check"></i>':st==='lock'?(L.chest?'<i class="ti ti-box"></i>':'<i class="ti ti-lock"></i>'):L.chest&&st==='cur'?'<i class="ti ti-box"></i>':(i+1);const tag=st==='cur'?`<span class="tag">You are here</span>`:'';
+  return `<button class="node ${st}${L.chest?' chest':''}" data-l="${i}" style="left:${p.x/4}%;top:${p.y/H*100}%" aria-label="Level ${i+1} ${st}">${tag}${inner}</button>`}).join('');
+ $('#board').innerHTML=svg+nodes;
+ const done=Math.min(k.level,n);
+ $('#lvTitle').textContent=k.level>=n?'Island complete!':'Level '+(k.level+1);
+ $('#lvBar').style.width=(done/n*100)+'%';
+ $('#lvInfo').textContent=done+' of '+n+' levels done'+(k.skipped.length?' · '+k.skipped.length+' skipped':'');
+ const nc=LEVELS.findIndex((L,i)=>L.chest&&i>=k.level);$('#chestTxt').textContent=nc<0?'All opened':'Level '+(nc+1);
+ requestAnimationFrame(()=>{const c=$('.node.cur');if(c){const w=$('#world');w.scrollTop=c.offsetTop-w.clientHeight/2}});
+}
+
+const tkey=(i,j)=>i+'-'+j;
+const taskRow=(t,st,data)=>{const c=CAT[t.c];const lab=st==='ok'?'<i class="ti ti-check"></i>Done':st==='wait'?'<i class="ti ti-clock"></i>Waiting':'+'+t.p+' <i class="ti ti-star"></i>';
+ return `<button class="task ${st||''}" ${data}><span class="ic ${c[2]}"><i class="ti ${c[1]}"></i></span><span class="tx"><b>${esc(t.n)}</b><span>${c[0]} · ${MODE[t.m]}</span></span><span class="st">${lab}</span></button>`};
+
+function openLevel(i){
+ const k=K(),L=LEVELS[i];if(i!==k.level)return toast(i<k.level?'You already finished this level':'Finish level '+(k.level+1)+' first');
+ const rows=L.tasks.map((t,j)=>taskRow(t,k.tasks[tkey(i,j)],`data-lt="${i}-${j}"`)).join('');
+ const canSkip=L.skip&&k.inv.skip>0;
+ sheet(`<button class="x" data-close aria-label="Close"><i class="ti ti-x"></i></button><p class="muted" style="margin:0">Level ${i+1}${L.chest?' · treasure chest +25':''}</p><h2 style="margin-bottom:14px">Tap a task when it's done</h2>${rows}
+ ${L.skip?`<button class="big alt" data-skip="${i}" style="margin-top:8px"><i class="ti ti-player-skip-forward"></i>${canSkip?'Use skip ticket ('+k.inv.skip+' left)':'Get a skip ticket in the shop'}</button>`:`<p class="muted" style="margin:10px 0 0"><i class="ti ti-lock"></i> This level can't be skipped</p>`}`);
+}
+function doTask(t,key,store,el,after){
+ const k=K();if(store[key])return;
+ if(t.m==='auto'){store[key]='ok';earn(t.p,t.n,el);toast('Yay! +'+(k.dbl?t.p*2:t.p)+' stars');after&&after()}
+ else if(t.m==='photo'){pendingPhoto={t,key,store,after};$('#photo').value='';$('#photo').click()}
+ else{store[key]='wait';S.pend.push({kid:S.cur,t,key,where:store===k.tasks?'tasks':store===k.dayDone?'day':'quests'});toast('Sent to parent to check')}
+ save();render();
+}
+let pendingPhoto=null;
+$('#photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f||!pendingPhoto)return;const r=new FileReader();r.onload=()=>{const k=K(),p=pendingPhoto;p.store[p.key]='wait';S.pend.push({kid:S.cur,t:p.t,key:p.key,img:r.result,where:p.store===k.tasks?'tasks':p.store===k.dayDone?'day':'quests'});pendingPhoto=null;toast('Photo sent to parent');save();render();refreshSheet()};r.readAsDataURL(f)});
+
+function checkLevel(){const k=K(),i=k.level,L=LEVELS[i];if(!L)return;if(L.tasks.every((_,j)=>K().tasks[tkey(i,j)]==='ok')){if(L.chest)earn(25,'Treasure chest');k.level++;closeSheet();confetti();toast(L.chest?'Treasure chest opened! +25':'Level '+(i+1)+' complete!');save();render()}}
+function checkDay(){const k=K();if(DAILY.every((_,j)=>k.dayDone[j]==='ok')){earn(10,'Day '+k.day+' finished');k.streak++;const gift=k.day%10===0;if(gift)earn(30,'Day '+k.day+' gift');confetti();toast(gift?'Big gift day! +30':'Day '+k.day+' done!');k.day=Math.min(30,k.day+1);k.dayDone={};save();render()}}
+
+function days(){
+ const k=K();$('#dNum').textContent=k.day;
+ $('#dgrid').innerHTML=Array.from({length:30},(_,i)=>{const d=i+1;const cls=d<k.day?(d===3?'shield':'ok'):d===k.day?'today':'';return `<div class="dt ${cls}${d%10===0?' gift':''}">${d<k.day?(d===3?'<i class="ti ti-shield"></i>':'<i class="ti ti-star"></i>'):d%10===0?'<i class="ti ti-gift"></i>':d}</div>`}).join('');
+ $('#dTasks').innerHTML=DAILY.map((t,j)=>taskRow(t,k.dayDone[j],`data-dt="${j}"`)).join('');
+}
+const timers={};
+function quests(){
+ const k=K();
+ $('#qgrid').innerHTML=QUESTS.map(q=>{const st=k.quests[q.id];const tm=q.t?`<span class="timer" id="t-${q.id}">${fmt(timers[q.id]?.left??q.t)}</span>`:`<span class="chip" style="background:var(--gsun);color:var(--sunk)">+${q.p} <i class="ti ti-star"></i></span>`;
+  const btn=st==='ok'?`<button class="small" aria-disabled="true"><i class="ti ti-check"></i> Done</button>`:st==='wait'?`<button class="small" aria-disabled="true"><i class="ti ti-clock"></i> Waiting</button>`:q.t&&!timers[q.id]?`<button class="small ghost" data-start="${q.id}"><i class="ti ti-player-play"></i> Start</button>`:`<button class="small" data-q="${q.id}">I did it!</button>`;
+  return `<div class="card q"><span class="chip ty" style="background:linear-gradient(135deg,color-mix(in srgb,${q.col} 60%,#fff),${q.col});color:#fff">${q.ty}</span><h3>${esc(q.n)}</h3><span class="muted">${esc(q.d)} · ${MODE[q.m]}</span><div class="row">${tm}${btn}</div></div>`}).join('');
+}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+function shop(){
+ const k=K();
+ $('#rewards').innerHTML=REWARDS.map(([n,c,ic,col],i)=>`<div class="card item"><div class="pic" style="background:linear-gradient(135deg,color-mix(in srgb,${col} 55%,#fff),${col})"><i class="ti ${ic}"></i></div><b>${n}</b><button class="small${k.stars<c?' ghost':''}" data-r="${i}"><i class="ti ti-star"></i> ${c}</button></div>`).join('');
+ $('#powers').innerHTML=POWERS.map(([id,n,c,ic,col,d])=>`<div class="card item"><div class="pic" style="background:linear-gradient(135deg,color-mix(in srgb,${col} 55%,#fff),${col})"><i class="ti ${ic}"></i></div><b>${n}</b><span class="muted">${d}</span><span class="own">You have ${id==='double'?(k.dbl?'1 active':'0'):k.inv[id]}</span><button class="small${k.stars<c?' ghost':''}" data-p="${id}"><i class="ti ti-star"></i> ${c}</button></div>`).join('');
+ $('#ledger').innerHTML=k.log.slice(0,8).map(([l,v])=>`<div><span>${esc(l)}</span><span class="${v<0?'n':'p'}">${v>0?'+':''}${v}</span></div>`).join('');
+ $('#inv').innerHTML=`<p><i class="ti ti-player-skip-forward"></i> Skip tickets: ${k.inv.skip}</p><p><i class="ti ti-shield"></i> Streak shields: ${k.inv.shield}</p><p><i class="ti ti-bolt"></i> Double stars: ${k.dbl?'on today':'off'}</p>`;
+}
+
+function parentSheet(){
+ const list=S.pend.map((p,i)=>({p,i})).filter(o=>o.p.kid===S.cur);
+ sheet(`<button class="x" data-close aria-label="Close"><i class="ti ti-x"></i></button><p class="muted" style="margin:0">Parent check · demo of the parent side</p><h2 style="margin-bottom:14px">Waiting for you</h2>${list.length?list.map(({p,i})=>`<div class="ap">${p.img?`<img src="${p.img}" alt="Photo proof">`:''}<span class="tx">${esc(p.t.n)}<br><span class="muted">${p.reward?'Wants a reward · '+p.t.p+' stars':'+'+p.t.p+' stars'}</span></span><button class="small" data-ok="${i}" aria-label="Approve"><i class="ti ti-check"></i></button><button class="small ghost" data-no="${i}" aria-label="Say no"><i class="ti ti-x"></i></button></div>`).join(''):'<p class="muted">Nothing to check right now.</p>'}`);
+}
+function decide(i,ok){
+ const p=S.pend[i];if(!p)return;S.pend.splice(i,1);const k=S.kids[p.kid];const prev=S.cur;S.cur=p.kid;
+ if(p.reward){if(ok){toast('Reward approved. Enjoy!');confetti()}else{k.stars+=p.t.p;k.log.unshift(['Refund: '+p.t.n,p.t.p]);toast('Stars given back')}}
+ else{const store=p.where==='tasks'?k.tasks:p.where==='day'?k.dayDone:k.quests;if(ok){store[p.key]='ok';earn(p.t.p,p.t.n,null)}else delete store[p.key];
+  if(ok&&p.where==='tasks')checkLevel();if(ok&&p.where==='day')checkDay();}
+ S.cur=prev;save();render();parentSheet();
+}
+
+let lastSheet=null;
+function sheet(h){$('#sheet').innerHTML=h;$('#ov').classList.add('on');setTimeout(()=>$('#sheet button')?.focus(),30)}
+function closeSheet(){$('#ov').classList.remove('on');lastSheet=null}
+function refreshSheet(){if(lastSheet==='parent')parentSheet();else if(lastSheet!=null)openLevel(lastSheet)}
+
+function render(){head();map();days();quests();shop()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const k=K();const d=b.dataset;
+ if(d.k){S.cur=+d.k;save();render();return}
+ if(d.v){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+d.v));if(d.v==='map')map();return}
+ if(d.l){lastSheet=+d.l;openLevel(+d.l);return}
+ if(b.id==='playBtn'){if(k.level>=LEVELS.length)return toast('You finished the whole island!');lastSheet=k.level;openLevel(k.level);return}
+ if(b.id==='parentBtn'){lastSheet='parent';parentSheet();return}
+ if('close' in d){closeSheet();return}
+ if(d.lt){const[i,j]=d.lt.split('-').map(Number);doTask(LEVELS[i].tasks[j],tkey(i,j),k.tasks,b,checkLevel);if($('#ov').classList.contains('on'))openLevel(i);return}
+ if(d.skip){const i=+d.skip;if(k.inv.skip<1){closeSheet();document.querySelector('nav [data-v=shop]').click();return toast('Buy a skip ticket here')}k.inv.skip--;k.skipped.push(i);k.level++;k.log.unshift(['Skipped level '+(i+1),0]);closeSheet();toast('Level skipped. No stars from it');save();render();return}
+ if(d.dt){const j=+d.dt;doTask(DAILY[j],j,k.dayDone,b,checkDay);return}
+ if(d.start){const q=QUESTS.find(x=>x.id===d.start);timers[q.id]={left:q.t,iv:setInterval(()=>{const T=timers[q.id];T.left=Math.max(0,T.left-1);const el=$('#t-'+q.id);if(el)el.textContent=fmt(T.left);if(!T.left){clearInterval(T.iv);toast('Time is up!')}},1000)};quests();return}
+ if(d.q){const q=QUESTS.find(x=>x.id===d.q);if(timers[q.id])clearInterval(timers[q.id].iv);doTask(q,q.id,k.quests,b);return}
+ if(d.r){const[n,c]=REWARDS[+d.r];if(k.stars<c)return toast('You need '+(c-k.stars)+' more stars');k.stars-=c;k.log.unshift([n,-c]);S.pend.push({kid:S.cur,reward:true,t:{n,p:c},key:'r'+Date.now()});toast('Asked parent for '+n);save();render();return}
+ if(d.p){const P=POWERS.find(x=>x[0]===d.p);if(k.stars<P[2])return toast('You need '+(P[2]-k.stars)+' more stars');if(d.p==='double'&&k.dbl)return toast('Already on today');k.stars-=P[2];k.log.unshift([P[1],-P[2]]);if(d.p==='double')k.dbl=true;else k.inv[d.p]++;toast('Got '+P[1]+'!');save();render();return}
+ if(d.ok){decide(+d.ok,true);return}
+ if(d.no){decide(+d.no,false);return}
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
+
+const DIR={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'||e.key==='Backspace'&&$('#ov').classList.contains('on')){closeSheet();return}
+ const dv=DIR[e.key];if(!dv)return;
+ const scope=$('#ov').classList.contains('on')?$('#sheet'):document;
+ const els=[...scope.querySelectorAll('button:not([hidden])')].filter(b=>b.offsetParent&&!b.closest('.ov:not(.on)'));
+ const cur=document.activeElement;if(!els.includes(cur)){els[0]?.focus();e.preventDefault();return}
+ const a=cur.getBoundingClientRect(),ax=a.left+a.width/2,ay=a.top+a.height/2;let best=null,bs=1e9;
+ for(const b of els){if(b===cur)continue;const r=b.getBoundingClientRect(),dx=r.left+r.width/2-ax,dy=r.top+r.height/2-ay;const along=dx*dv[0]+dy*dv[1];if(along<=4)continue;const across=Math.abs(dx*dv[1]+dy*dv[0]);const s=along+across*2.5;if(s<bs){bs=s;best=b}}
+ if(best){e.preventDefault();best.focus();best.scrollIntoView({block:'nearest',behavior:'smooth'})}
+});
+
+const start=d=>{if(d&&d.kids)S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

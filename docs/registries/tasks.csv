@@ -1,0 +1,164 @@
+id,release,title,priority,status,verification,source
+TK-001,0.1,Initialize Next.js pnpm strict TypeScript,P0,Draft,Unverified,Session 7 I05–I09
+TK-002,0.1,Module structure and import boundaries,P0,Draft,Unverified,Session 7 I05–I09
+TK-003,0.1,AGENTS.md and specification registries,P0,Draft,Unverified,Session 7 I05–I09
+TK-004,0.1,Lint formatting CI,P0,Draft,Unverified,Session 7 I05–I09
+TK-005,0.1,Typed environment validation,P0,Draft,Unverified,Session 7 I05–I09
+TK-006,0.1,PostgreSQL Drizzle migrations,P0,Draft,Unverified,Session 7 I05–I09
+TK-007,0.1,Database roles RLS tenant context,P0,Draft,Unverified,Session 7 I05–I09
+TK-008,0.1,Transaction and idempotency foundations,P0,Draft,Unverified,Session 7 I05–I09
+TK-009,0.1,Better Auth parent authentication,P0,Draft,Unverified,Session 7 I05–I09
+TK-010,0.1,Actor authorization,P0,Draft,Unverified,Session 7 I05–I09
+TK-011,0.1,Family creation preferences,P0,Draft,Unverified,Session 7 I05–I09
+TK-012,0.1,Child profile creation,P0,Draft,Unverified,Session 7 I05–I09
+TK-013,0.1,Atomic wallet Tuni initialization,P0,Draft,Unverified,Session 7 I05–I09
+TK-014,0.1,Entitlement policy Free defaults,P0,Draft,Unverified,Session 7 I05–I09
+TK-015,0.1,Design tokens,P0,Draft,Unverified,Session 7 I05–I09
+TK-016,0.1,Accessible components layouts,P0,Draft,Unverified,Session 7 I05–I09
+TK-017,0.1,English Malay localization,P0,Draft,Unverified,Session 7 I05–I09
+TK-018,0.1,API contracts errors,P0,Draft,Unverified,Session 7 I05–I09
+TK-019,0.1,Outbox worker SSE prototype,P0,Draft,Unverified,Session 7 I05–I09
+TK-020,0.1,TV compatibility harness,P0,Draft,Unverified,Session 7 I05–I09
+TK-021,0.1,Physical TV investigation,P0,Draft,Unverified,Session 7 I05–I09
+TK-022,0.1,VPS audit,P0,Draft,Unverified,Session 7 I05–I09
+TK-023,0.1,Container build staging deployment,P0,Draft,Unverified,Session 7 I05–I09
+TK-024,0.1,Test fixtures database tests,P0,Draft,Unverified,Session 7 I05–I09
+TK-025,0.1,Backup restoration baseline,P0,Draft,Unverified,Session 7 I05–I09
+TK-026,0.1,Admin authentication MFA foundation,P0,Draft,Unverified,Session 7 I05–I09
+TK-027,0.2,Versioned activity catalogue initial content,P0,Draft,Unverified,Session 7 I05–I09
+TK-028,0.2,Family library child assignment,P0,Draft,Unverified,Session 7 I05–I09
+TK-029,0.2,Daily one-time scheduling,P0,Draft,Unverified,Session 7 I05–I09
+TK-030,0.2,Canonical occurrence identity eligibility,P0,Draft,Unverified,Session 7 I05–I09
+TK-031,0.2,Level journey definitions versions,P0,Draft,Unverified,Session 7 I05–I09
+TK-032,0.2,Journey assignment progression,P0,Draft,Unverified,Session 7 I05–I09
+TK-033,0.2,Five-level onboarding adventure,P0,Draft,Unverified,Session 7 I05–I09
+TK-034,0.2,Completion submission snapshots,P0,Draft,Unverified,Session 7 I05–I09
+TK-035,0.2,Parent automatic approval,P0,Draft,Unverified,Session 7 I05–I09
+TK-036,0.2,Rejection retry withdrawal,P0,Draft,Unverified,Session 7 I05–I09
+TK-037,0.2,Immutable ledger balance projection,P0,Draft,Unverified,Session 7 I05–I09
+TK-038,0.2,Atomic settlement,P0,Draft,Unverified,Session 7 I05–I09
+TK-039,0.2,Tuni growth evolution,P0,Draft,Unverified,Session 7 I05–I09
+TK-040,0.2,Achievement metric foundations,P1,Draft,Unverified,Session 7 I05–I09
+TK-041,0.2,Parent onboarding,P0,Draft,Unverified,Session 7 I05–I09
+TK-042,0.2,Dashboard approval inbox,P0,Draft,Unverified,Session 7 I05–I09
+TK-043,0.2,Secure TV pairing,P0,Draft,Unverified,Session 7 I05–I09
+TK-044,0.2,Child PIN sessions,P0,Draft,Unverified,Session 7 I05–I09
+TK-045,0.2,TV selector context clearing,P0,Draft,Unverified,Session 7 I05–I09
+TK-046,0.2,Child Home Today,P0,Draft,Unverified,Session 7 I05–I09
+TK-047,0.2,Level renderer,P0,Draft,Unverified,Session 7 I05–I09
+TK-048,0.2,Realtime invalidation recovery,P0,Draft,Unverified,Session 7 I05–I09
+TK-049,0.2,Initial reward catalogue Shop,P0,Draft,Unverified,Session 7 I05–I09
+TK-050,0.2,Wallet reservations requests,P0,Draft,Unverified,Session 7 I05–I09
+TK-051,0.2,Redemption approval rejection,P0,Draft,Unverified,Session 7 I05–I09
+TK-052,0.2,Fulfilment cancellation expiry refund,P0,Draft,Unverified,Session 7 I05–I09
+TK-053,0.2,Device management revocation,P0,Draft,Unverified,Session 7 I05–I09
+TK-054,0.2,Complimentary grants,P1,Draft,Unverified,Session 7 I05–I09
+TK-055,0.2,Activation analytics,P1,Draft,Unverified,Session 7 I05–I09
+TK-056,0.2,First playable concurrency tests,P0,Draft,Unverified,Session 7 I05–I09
+TK-057,0.3,Weekly selected weekdays,P0,Draft,Unverified,Session 7 I05–I09
+TK-058,0.3,Multiple daily slots windows,P0,Draft,Unverified,Session 7 I05–I09
+TK-059,0.3,Routine grouping ordering,P1,Draft,Unverified,Session 7 I05–I09
+TK-060,0.3,Calendar Days,P0,Draft,Unverified,Session 7 I05–I09
+TK-061,0.3,Completion Days,P0,Draft,Unverified,Session 7 I05–I09
+TK-062,0.3,Build progression manifests,P0,Draft,Unverified,Session 7 I05–I09
+TK-063,0.3,Shared journey builder,P0,Draft,Unverified,Session 7 I05–I09
+TK-064,0.3,Versioned active edits,P0,Draft,Unverified,Session 7 I05–I09
+TK-065,0.3,Pause resume archive restart,P0,Draft,Unverified,Session 7 I05–I09
+TK-066,0.3,Checkpoint chests daily bonuses,P0,Draft,Unverified,Session 7 I05–I09
+TK-067,0.3,Journey completion milestone gifts,P0,Draft,Unverified,Session 7 I05–I09
+TK-068,0.3,Streak late settlement,P0,Draft,Unverified,Session 7 I05–I09
+TK-069,0.3,Custom activities quotas,P0,Draft,Unverified,Session 7 I05–I09
+TK-070,0.3,Quest definitions objectives,P0,Draft,Unverified,Session 7 I05–I09
+TK-071,0.3,Daily weekly one-time quests,P0,Draft,Unverified,Session 7 I05–I09
+TK-072,0.3,Timed windows,P0,Draft,Unverified,Session 7 I05–I09
+TK-073,0.3,Bounty concurrency,P0,Draft,Unverified,Session 7 I05–I09
+TK-074,0.3,Key Quest gates,P0,Draft,Unverified,Session 7 I05–I09
+TK-075,0.3,Powerup purchase inventory,P0,Draft,Unverified,Session 7 I05–I09
+TK-076,0.3,Skip Ticket checkpoint protection,P0,Draft,Unverified,Session 7 I05–I09
+TK-077,0.3,Days grid detail,P0,Draft,Unverified,Session 7 I05–I09
+TK-078,0.3,Build renderer,P0,Draft,Unverified,Session 7 I05–I09
+TK-079,0.3,Parent adventure quest management,P0,Draft,Unverified,Session 7 I05–I09
+TK-080,0.3,Journey quest content,P0,Draft,Unverified,Session 7 I05–I09
+TK-081,0.3,Adventure integrity TV regression,P0,Draft,Unverified,Session 7 I05–I09
+TK-082,0.4,Co-parent invitations onboarding,P0,Draft,Unverified,Session 7 I05–I09
+TK-083,0.4,Removal ownership transfer,P0,Draft,Unverified,Session 7 I05–I09
+TK-084,0.4,Parent sessions optional MFA,P0,Draft,Unverified,Session 7 I05–I09
+TK-085,0.4,Child preferences archive restore,P0,Draft,Unverified,Session 7 I05–I09
+TK-086,0.4,Family settings timezone,P0,Draft,Unverified,Session 7 I05–I09
+TK-087,0.4,100 bilingual activities,P0,Draft,Unverified,Session 7 I05–I09
+TK-088,0.4,Eight packs installation,P0,Draft,Unverified,Session 7 I05–I09
+TK-089,0.4,Individual combined solat,P0,Draft,Unverified,Session 7 I05–I09
+TK-090,0.4,Assisted completion backdating,P0,Draft,Unverified,Session 7 I05–I09
+TK-091,0.4,Bulk approval,P0,Draft,Unverified,Session 7 I05–I09
+TK-092,0.4,Private photo retention,P0,Draft,Unverified,Session 7 I05–I09
+TK-093,0.4,Mistaken approval correction,P0,Draft,Unverified,Session 7 I05–I09
+TK-094,0.4,30 rewards custom rewards,P0,Draft,Unverified,Session 7 I05–I09
+TK-095,0.4,Stock frequency restrictions,P0,Draft,Unverified,Session 7 I05–I09
+TK-096,0.4,Saving goals,P0,Draft,Unverified,Session 7 I05–I09
+TK-097,0.4,Hadiah reversible penalties,P0,Draft,Unverified,Session 7 I05–I09
+TK-098,0.4,Approved powerup purchases,P0,Draft,Unverified,Session 7 I05–I09
+TK-099,0.4,Shield streak protection,P0,Draft,Unverified,Session 7 I05–I09
+TK-100,0.4,Double Stars snapshots,P0,Draft,Unverified,Session 7 I05–I09
+TK-101,0.4,Powerup configuration inventory,P0,Draft,Unverified,Session 7 I05–I09
+TK-102,0.4,20 achievements,P0,Draft,Unverified,Session 7 I05–I09
+TK-103,0.4,20 avatars,P0,Draft,Unverified,Session 7 I05–I09
+TK-104,0.4,Tuni growth experience,P0,Draft,Unverified,Session 7 I05–I09
+TK-105,0.4,Celebrations replay,P0,Draft,Unverified,Session 7 I05–I09
+TK-106,0.4,Basic reports,P0,Draft,Unverified,Session 7 I05–I09
+TK-107,0.4,Premium reports summaries,P0,Draft,Unverified,Session 7 I05–I09
+TK-108,0.4,Routine presets copying,P0,Draft,Unverified,Session 7 I05–I09
+TK-109,0.4,In-app notifications preferences,P0,Draft,Unverified,Session 7 I05–I09
+TK-110,0.4,Push email grouping,P0,Draft,Unverified,Session 7 I05–I09
+TK-111,0.4,Export privacy centre,P0,Draft,Unverified,Session 7 I05–I09
+TK-112,0.4,Child family deletion,P0,Draft,Unverified,Session 7 I05–I09
+TK-113,0.4,Global content administration,P0,Draft,Unverified,Session 7 I05–I09
+TK-114,0.4,Restricted support administration,P0,Draft,Unverified,Session 7 I05–I09
+TK-115,0.4,Engagement reporting,P1,Draft,Unverified,Session 7 I05–I09
+TK-116,0.4,Responsive bilingual reading modes,P0,Draft,Unverified,Session 7 I05–I09
+TK-117,0.4,Complete artwork,P0,Draft,Unverified,Session 7 I05–I09
+TK-118,0.4,Family integration privacy tests,P0,Draft,Unverified,Session 7 I05–I09
+TK-119,0.5,Plan pricing catalogue,P0,Draft,Unverified,Session 7 I05–I09
+TK-120,0.5,Transactional entitlement enforcement,P0,Draft,Unverified,Session 7 I05–I09
+TK-121,0.5,Plan comparison dashboard,P0,Draft,Unverified,Session 7 I05–I09
+TK-122,0.5,Payment adapter,P0,Draft,Unverified,Session 7 I05–I09
+TK-123,0.5,Hosted FPX order lifecycle,P0,Draft,Unverified,Session 7 I05–I09
+TK-124,0.5,Verified webhook,P0,Draft,Unverified,Session 7 I05–I09
+TK-125,0.5,Atomic payment activation,P0,Draft,Unverified,Session 7 I05–I09
+TK-126,0.5,Calendar prepaid renewal,P0,Draft,Unverified,Session 7 I05–I09
+TK-127,0.5,Reminders grace,P0,Draft,Unverified,Session 7 I05–I09
+TK-128,0.5,Downgrade selection preview,P0,Draft,Unverified,Session 7 I05–I09
+TK-129,0.5,Grandfathering restrictions,P0,Draft,Unverified,Session 7 I05–I09
+TK-130,0.5,Reactivation restoration,P0,Draft,Unverified,Session 7 I05–I09
+TK-131,0.5,Promotions capacity,P0,Draft,Unverified,Session 7 I05–I09
+TK-132,0.5,Complimentary access administration,P0,Draft,Unverified,Session 7 I05–I09
+TK-133,0.5,Payment history receipts,P0,Draft,Unverified,Session 7 I05–I09
+TK-134,0.5,Refund reconciliation,P0,Draft,Unverified,Session 7 I05–I09
+TK-135,0.5,Commercial admin dashboard,P0,Draft,Unverified,Session 7 I05–I09
+TK-136,0.5,MRR ARR conversion,P0,Draft,Unverified,Session 7 I05–I09
+TK-137,0.5,Two premium worlds,P0,Draft,Unverified,Session 7 I05–I09
+TK-138,0.5,Commercial recovery,P0,Draft,Unverified,Session 7 I05–I09
+TK-139,0.5,Payment quota downgrade tests,P0,Draft,Unverified,Session 7 I05–I09
+TK-140,0.5,Merchant legal verification,P0,Draft,Unverified,Session 7 I05–I09
+TK-141,1.0,Traceability audit,P0,Draft,Unverified,Session 7 I05–I09
+TK-142,1.0,Authorization isolation audit,P0,Draft,Unverified,Session 7 I05–I09
+TK-143,1.0,Session PIN device security,P0,Draft,Unverified,Session 7 I05–I09
+TK-144,1.0,Wallet progression stress tests,P0,Draft,Unverified,Session 7 I05–I09
+TK-145,1.0,Job recovery tests,P0,Draft,Unverified,Session 7 I05–I09
+TK-146,1.0,Payment failure drills,P0,Draft,Unverified,Session 7 I05–I09
+TK-147,1.0,Physical TV regression,P0,Draft,Unverified,Session 7 I05–I09
+TK-148,1.0,Responsive visual audit,P0,Draft,Unverified,Session 7 I05–I09
+TK-149,1.0,WCAG review,P0,Draft,Unverified,Session 7 I05–I09
+TK-150,1.0,Bilingual Islamic review,P0,Draft,Unverified,Session 7 I05–I09
+TK-151,1.0,Performance tests,P0,Draft,Unverified,Session 7 I05–I09
+TK-152,1.0,VPS hardening,P0,Draft,Unverified,Session 7 I05–I09
+TK-153,1.0,Monitoring dashboard,P0,Draft,Unverified,Session 7 I05–I09
+TK-154,1.0,Restore incident drills,P0,Draft,Unverified,Session 7 I05–I09
+TK-155,1.0,Retention deletion replay,P0,Draft,Unverified,Session 7 I05–I09
+TK-156,1.0,Own family testing,P0,Draft,Unverified,Session 7 I05–I09
+TK-157,1.0,Alpha testing,P0,Draft,Unverified,Session 7 I05–I09
+TK-158,1.0,Beta testing,P0,Draft,Unverified,Session 7 I05–I09
+TK-159,1.0,Brand domain legal clearance,P0,Draft,Unverified,Session 7 I05–I09
+TK-160,1.0,Landing launch content,P1,Draft,Unverified,Session 7 I05–I09
+TK-161,1.0,Support runbooks,P0,Draft,Unverified,Session 7 I05–I09
+TK-162,1.0,Release rollback rehearsal,P0,Draft,Unverified,Session 7 I05–I09
+TK-163,1.0,Launch readiness,P0,Draft,Unverified,Session 7 I05–I09

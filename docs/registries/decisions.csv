@@ -1,0 +1,70 @@
+id,topic,status,detail_status
+D01,Audience,confirmed,summary only
+D02,Positioning,confirmed,summary only
+D03,Activities,confirmed,summary only
+D04,Journeys,confirmed,summary only
+D05,Economy,confirmed,summary only
+D06,Parents,confirmed,summary only
+D07,TV,confirmed,summary only
+D08,Plans,confirmed,summary only
+D09,Market privacy,confirmed,summary only
+D10,Roadmap,confirmed,summary only
+B01,Brand direction,confirmed,summary only
+B02,Name shortlist,confirmed,summary only
+B03,Ruqio,confirmed,summary only
+B04,Identity,confirmed,summary only
+B05,Visual direction,confirmed,summary only
+B06,Brand system,confirmed,summary only
+M01,Positioning,confirmed,summary only
+M02,Audience,confirmed,summary only
+M03,Product strategy,confirmed,summary only
+M04,Pricing,confirmed,summary only
+M05,Provider,confirmed,summary only
+M06,Economics,confirmed,summary only
+M07,Acquisition,confirmed,summary only
+M08,Metrics,confirmed,summary only
+P01,PRD scope,confirmed,summary only
+P02,Identity,confirmed,summary only
+P03,Activities,confirmed,summary only
+P04,Journeys,confirmed,summary only
+P05,Economy,confirmed,summary only
+P06,Quests growth,confirmed,summary only
+P07,Experience,confirmed,summary only
+P08,Commercial,confirmed,summary only
+P09,Platform,confirmed,summary only
+P10,Baseline,confirmed,summary only
+T01,Stack,confirmed,summary only
+T02,Repository,confirmed,summary only
+T03,Database,confirmed,summary only
+T04,Identity,confirmed,summary only
+T05,Activities journeys,confirmed,summary only
+T06,Economy,confirmed,summary only
+T07,Quests growth,confirmed,summary only
+T08,Billing,confirmed,summary only
+T09,API platform,confirmed,summary only
+T10,Infrastructure,confirmed,summary only
+T11,Freeze,confirmed,summary only
+U01,Design system,confirmed,summary only
+U02,Navigation,confirmed,summary only
+U03,Onboarding,confirmed,summary only
+U04,Dashboard,confirmed,summary only
+U05,Activities,confirmed,summary only
+U06,Adventures,confirmed,summary only
+U07,Gameplay,confirmed,summary only
+U08,Shop,confirmed,summary only
+U09,Growth,confirmed,summary only
+U10,TV,confirmed,summary only
+U11,Management,confirmed,summary only
+U12,Responsive localization,confirmed,summary only
+U13,Handoff,confirmed,summary only
+I01,Reconciliation,confirmed,summary only
+I02,Epics,confirmed,summary only
+I03,Stories,confirmed,summary only
+I04,Enablers,blanket-approved planning,summary only
+I05,Foundation,blanket-approved planning,summary only
+I06,Core,blanket-approved planning,summary only
+I07,Adventure,blanket-approved planning,summary only
+I08,Family,blanket-approved planning,summary only
+I09,Commercial,blanket-approved planning,summary only
+I10,Readiness,blanket-approved planning,summary only
+U06-A,Days grid,confirmed,summary only
