@@ -69,6 +69,16 @@ Checked against [Ubuntu's security maintenance schedule](https://ubuntu.com/secu
 and [Node release status](https://nodejs.org/en/about/previous-releases).
 Detailed version-to-host findings stay in the private report.
 
+## Local and Linux verification
+
+Formatting and whitespace checks passed. [Linux CI run 50048733898](https://github.com/AliffAzmi/ruqio/actions/runs/50048733898)
+passed for source `ac9318a`: the isolated preview Compose configuration validates,
+the existing restricted image smoke passes, and the full verify job passes
+(23 PostgreSQL tests, 19 browser tests, build and live HTTP checks). The new
+candidate's resource caps and actual host deployment remain unverified.
+[Sanitized metadata](evidence/vps-session-8/ci-validation.json) preserves the result;
+no private server details or credentials were included in that run.
+
 Current 26 Foundation package states: 19 Done, six Verification, one Draft. This
 does not constitute S08 sign-off. Physical TV/manual accessibility, real external
 auth/email, recovery and operational hardening remain separate gates. Readiness

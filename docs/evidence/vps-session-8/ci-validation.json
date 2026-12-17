@@ -1,0 +1,247 @@
+{
+  "conclusion": "success",
+  "databaseId": 50048733898,
+  "headSha": "ac9318a2a543cd8a0144007ab140b63d6b7ddd8d",
+  "jobs": [
+    {
+      "completedAt": "2026-12-17T12:06:44Z",
+      "conclusion": "success",
+      "databaseId": 154289364837,
+      "name": "container",
+      "startedAt": "2026-12-17T12:05:33Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-17T12:05:35Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-17T12:05:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:05:36Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-12-17T12:05:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:05:40Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 3,
+          "startedAt": "2026-12-17T12:05:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:05:40Z",
+          "conclusion": "success",
+          "name": "Validate local preview compose definition",
+          "number": 4,
+          "startedAt": "2026-12-17T12:05:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:05:40Z",
+          "conclusion": "success",
+          "name": "Validate isolated preview candidate (configuration only)",
+          "number": 5,
+          "startedAt": "2026-12-17T12:05:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:39Z",
+          "conclusion": "success",
+          "name": "Build image locally on the runner (no registry push)",
+          "number": 6,
+          "startedAt": "2026-12-17T12:05:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:40Z",
+          "conclusion": "success",
+          "name": "Run restricted synthetic preview",
+          "number": 7,
+          "startedAt": "2026-12-17T12:06:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:41Z",
+          "conclusion": "success",
+          "name": "Verify container health, gates and assets",
+          "number": 8,
+          "startedAt": "2026-12-17T12:06:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:41Z",
+          "conclusion": "success",
+          "name": "Container diagnostics and cleanup",
+          "number": 9,
+          "startedAt": "2026-12-17T12:06:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:41Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 17,
+          "startedAt": "2026-12-17T12:06:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:41Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 18,
+          "startedAt": "2026-12-17T12:06:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:41Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 19,
+          "startedAt": "2026-12-17T12:06:41Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/AliffAzmi/ruqio/actions/runs/50048733898/job/154289364837"
+    },
+    {
+      "completedAt": "2026-12-17T12:07:30Z",
+      "conclusion": "success",
+      "databaseId": 154289365650,
+      "name": "verify",
+      "startedAt": "2026-12-17T12:05:34Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-17T12:05:36Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-17T12:05:35Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:05:37Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-12-17T12:05:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:05:38Z",
+          "conclusion": "success",
+          "name": "Run pnpm/action-setup@v4",
+          "number": 3,
+          "startedAt": "2026-12-17T12:05:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:05:43Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 4,
+          "startedAt": "2026-12-17T12:05:38Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:05:50Z",
+          "conclusion": "success",
+          "name": "Run pnpm install --frozen-lockfile",
+          "number": 5,
+          "startedAt": "2026-12-17T12:05:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:44Z",
+          "conclusion": "success",
+          "name": "Run pnpm check",
+          "number": 6,
+          "startedAt": "2026-12-17T12:05:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:06:50Z",
+          "conclusion": "success",
+          "name": "PostgreSQL 17 integration, concurrency, MFA and encrypted recovery",
+          "number": 7,
+          "startedAt": "2026-12-17T12:06:44Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:07:11Z",
+          "conclusion": "success",
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "number": 8,
+          "startedAt": "2026-12-17T12:06:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:07:21Z",
+          "conclusion": "success",
+          "name": "Run pnpm test:e2e",
+          "number": 9,
+          "startedAt": "2026-12-17T12:07:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:07:26Z",
+          "conclusion": "success",
+          "name": "Run pnpm test:platform",
+          "number": 10,
+          "startedAt": "2026-12-17T12:07:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:07:26Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 11,
+          "startedAt": "2026-12-17T12:07:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:07:26Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 20,
+          "startedAt": "2026-12-17T12:07:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:07:26Z",
+          "conclusion": "success",
+          "name": "Post Run pnpm/action-setup@v4",
+          "number": 21,
+          "startedAt": "2026-12-17T12:07:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:07:26Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 22,
+          "startedAt": "2026-12-17T12:07:26Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T12:07:26Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-12-17T12:07:26Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/AliffAzmi/ruqio/actions/runs/50048733898/job/154289365650"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/AliffAzmi/ruqio/actions/runs/50048733898"
+}
