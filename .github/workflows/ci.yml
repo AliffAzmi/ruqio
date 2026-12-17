@@ -3,6 +3,31 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Validate local preview compose definition
+        run: docker compose config --quiet
+      - name: Build image locally on the runner (no registry push)
+        run: docker build --tag ruqio-session8:ci .
+      - name: Run restricted synthetic preview
+        run: |
+          docker run --detach --name ruqio-ci --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true --publish 127.0.0.1:3110:3000 ruqio-session8:ci
+          test "$(docker inspect --format '{{.Config.User}}' ruqio-ci)" = node
+          test "$(docker exec ruqio-ci id -u)" != 0
+          test "$(docker inspect --format '{{.HostConfig.ReadonlyRootfs}}' ruqio-ci)" = true
+      - name: Verify container health, gates and assets
+        run: node scripts/test-container.mjs
+      - name: Container diagnostics and cleanup
+        if: always()
+        run: |
+          docker logs ruqio-ci 2>&1 || true
+          docker rm --force ruqio-ci 2>/dev/null || true
   verify:
     runs-on: ubuntu-latest
     steps:
