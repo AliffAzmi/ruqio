@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-17",
+  "archive": "ruqio-s02.1-supplement.zip",
+  "sha256": "4d2381cc17579018098d7212873040ff8a74535cc4cb227788f49ad38957e035",
+  "files": 14,
+  "traversal_symlinks_duplicates_collisions": "none",
+  "crc": "pass",
+  "destination": "docs/handoff-s02.1",
+  "candidate_entities": 94,
+  "candidate_endpoints": 47,
+  "proposed_task_dependencies": 163,
+  "dependency_graph": "acyclic",
+  "existing_work_preserved": true,
+  "archive_preserved": "../ruqio-handoffs/ruqio-s02.1-supplement.zip"
+}

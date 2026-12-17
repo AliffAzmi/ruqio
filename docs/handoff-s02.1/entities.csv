@@ -1,0 +1,95 @@
+release,schema,candidate_name,owner,candidate_fields,invariant,status
+0.1,app,family,identity owner workflow,"id,timezone,locale,version",exactly one owner via membership,P mapping / R rule
+0.1,app,family_membership,families,"family_id,parent_id,role,status",one active family per parent; one owner,P mapping / R rule
+0.1,app,child,children,"family_id,id,nickname,age_band,status,version",tenant composite key,P mapping / R rule
+0.1,app,child_preference,children,"family_id,child_id,locale,reading_mode,sound,motion",one per child,P mapping / R rule
+0.1,app,family_preference,families,"family_id,timezone,locale",one per family,P mapping / R rule
+0.1,app,wallet,wallet,"family_id,child_id,balance,reserved,version",one per child; balance>=reserved>=0,P mapping / R rule
+0.1,app,mascot_state,mascot,"family_id,child_id,lifetime_count,stage",one per child; monotonic,P mapping / R rule
+0.1,app,avatar_definition,avatars,"id,version,asset_key",global versioned,P mapping / R rule
+0.1,app,avatar_unlock,avatars,"family_id,child_id,avatar_id",unique child avatar,P mapping / R rule
+0.1,billing,entitlement_policy,entitlements,"id,version,limits",global immutable,P mapping / R rule
+0.1,billing,family_access,entitlements,"family_id,policy_id,revision,state",one per family,P mapping / R rule
+0.1,ops,idempotency_record,platform,"family_id,actor_key,operation,key,hash,result,expires_at",unique scope; no credentials,P mapping / R rule
+0.1,ops,outbox_event,platform,"id,family_id,type,version,payload",durable transactional,P mapping / R rule
+0.1,ops,consumer_receipt,platform,"consumer,event_id",unique consumer event,P mapping / R rule
+0.1,audit,audit_event,platform,"id,family_id,actor,action,target,created_at",append only; redact,P mapping / R rule
+0.2,app,activity_definition,activities,"id,category",global,P mapping / R rule
+0.2,app,activity_version,activities,"definition_id,version,translations,stars",immutable,P mapping / R rule
+0.2,app,family_activity,activities,"family_id,id,definition_id,status",custom quota,P mapping / R rule
+0.2,app,family_activity_version,activities,"family_id,activity_id,version,config",immutable,P mapping / R rule
+0.2,app,activity_assignment,activities,"family_id,child_id,activity_id,status",child override,P mapping / R rule
+0.2,app,schedule_revision,scheduling,"family_id,assignment_id,version,effective_date,config",prospective,P mapping / R rule
+0.2,app,occurrence,scheduling,"family_id,child_id,assignment_id,local_date,slot_key",canonical independent revision,P mapping / R rule
+0.2,app,journey_definition,journeys,"id,type",global or tenant split required,P mapping / R rule
+0.2,app,journey_version,journeys,"definition_id,version,config",immutable,P mapping / R rule
+0.2,app,journey_stage,journeys,"version_id,stage_key,position",stable identity,P mapping / R rule
+0.2,app,journey_task,journeys,"stage_id,task_key,activity_ref,count",stable identity,P mapping / R rule
+0.2,app,journey_assignment,journeys,"family_id,child_id,id,type,status",partial unique active slots,P mapping / R rule
+0.2,app,assignment_revision,journeys,"family_id,assignment_id,version,config",immutable,P mapping / R rule
+0.2,app,stage_progress,journeys,"family_id,assignment_id,stage_key,state",unique stage,P mapping / R rule
+0.2,app,completion_attempt,completions,"family_id,occurrence_id,id,state,snapshot",one pending/approved per occurrence,P mapping / R rule
+0.2,app,contribution_candidate,completions,"family_id,attempt_id,target_key,target_version",immutable at submit,P mapping / R rule
+0.2,app,journey_contribution,journeys,"family_id,occurrence_id,target_key",unique eligible contribution,P mapping / R rule
+0.2,app,wallet_ledger,wallet,"family_id,child_id,id,amount,type,source_key",immutable unique source effect,P mapping / R rule
+0.2,app,wallet_reservation,wallet,"family_id,child_id,id,amount,state,source_key",unique active source,P mapping / R rule
+0.2,app,reward_definition,rewards,"id,category",global,P mapping / R rule
+0.2,app,reward_version,rewards,"definition_id,version,translations,price",immutable,P mapping / R rule
+0.2,app,family_reward,rewards,"family_id,id,status",quota,P mapping / R rule
+0.2,app,family_reward_version,rewards,"family_id,reward_id,version,config",immutable,P mapping / R rule
+0.2,app,redemption,rewards,"family_id,child_id,reward_id,state,snapshot,reservation_id",atomic lifecycle,P mapping / R rule
+0.2,app,mascot_growth_event,mascot,"family_id,child_id,occurrence_id",unique occurrence,P mapping / R rule
+0.2,app,mascot_evolution,mascot,"family_id,child_id,stage",unique stage,P mapping / R rule
+0.2,app,device,devices,"family_id,id,credential_hash,status,last_active",revocable,P mapping / R rule
+0.2,app,pairing_challenge,devices,"id,challenge_hash,code_hash,expires_at,state",single use; bootstrap scope,P mapping / R rule
+0.2,app,child_session,identity,"family_id,child_id,device_id,token_hash,expires_at",separate actor,P mapping / R rule
+0.2,app,child_pin,identity,"family_id,child_id,pin_hash,failed_count,locked_until",no plaintext,P mapping / R rule
+0.2,ops,realtime_event,platform,"family_id,sequence,type,scope",ordered replay,P mapping / R rule
+0.3,app,schedule_slot,scheduling,"family_id,assignment_id,slot_key",stable across revision,P mapping / R rule
+0.3,app,solat_day,scheduling,"family_id,child_id,local_date,reward_mode",one mode per day; earlier if exposed,P mapping / R rule
+0.3,app,day_progress,journeys,"family_id,assignment_id,local_date,state",one advancement date,P mapping / R rule
+0.3,app,streak_state,journeys,"family_id,assignment_id,count",recompute late,P mapping / R rule
+0.3,app,checkpoint_award,journeys,"family_id,assignment_id,checkpoint_key",unique reward source,P mapping / R rule
+0.3,app,quest_definition,quests,"id,type",global,P mapping / R rule
+0.3,app,quest_version,quests,"definition_id,version,config",immutable,P mapping / R rule
+0.3,app,quest_objective,quests,"version_id,objective_key,type,target",typed,P mapping / R rule
+0.3,app,family_quest,quests,"family_id,id,status",quota,P mapping / R rule
+0.3,app,family_quest_version,quests,"family_id,quest_id,version,config",immutable,P mapping / R rule
+0.3,app,quest_assignment,quests,"family_id,id,quest_id",audience,P mapping / R rule
+0.3,app,quest_instance,quests,"family_id,assignment_id,period_key",unique period,P mapping / R rule
+0.3,app,quest_contribution,quests,"family_id,instance_id,occurrence_id,objective_key",unique contribution,P mapping / R rule
+0.3,app,quest_date_credit,quests,"family_id,instance_id,objective_key,local_date",unique date,P mapping / R rule
+0.3,app,bounty_claim,quests,"family_id,instance_id,attempt_id,state",single winner,P mapping / R rule
+0.3,app,journey_gate,journeys,"family_id,assignment_id,stage_key,quest_instance_id",no cycles,P mapping / R rule
+0.3,app,powerup_definition,powerups,"id,type",global,P mapping / R rule
+0.3,app,powerup_config,powerups,"family_id,type,price,enabled",versioned,P mapping / R rule
+0.3,app,powerup_purchase,powerups,"family_id,child_id,type,state,snapshot",capacity hold,P mapping / R rule
+0.3,app,powerup_inventory_movement,powerups,"family_id,child_id,type,delta,source_key",immutable,P mapping / R rule
+0.3,app,skip_activation,powerups,"family_id,assignment_id,block_key,occurrence_id",unique block,P mapping / R rule
+0.4,app,family_invite,families,"family_id,email,token_hash,expires_at,state",single use; quota,P mapping / R rule
+0.4,app,ownership_transfer,families,"family_id,from_parent,to_parent,state,expires_at",dual confirmation,P mapping / R rule
+0.4,app,photo_evidence,completions,"family_id,attempt_id,object_key,delete_at",private; one per attempt,P mapping / R rule
+0.4,app,reward_stock,rewards,"family_id,reward_id,available,reserved",nonnegative,P mapping / R rule
+0.4,app,reward_period_usage,rewards,"family_id,reward_id,child_id,period_key",pending counts,P mapping / R rule
+0.4,app,saving_goal,rewards,"family_id,child_id,reward_id,state",one current,P mapping / R rule
+0.4,app,shield_activation,powerups,"family_id,child_id,eligible_date,state",restore once,P mapping / R rule
+0.4,app,double_activation,powerups,"family_id,child_id,expires_at",no stack,P mapping / R rule
+0.4,app,achievement_definition,achievements,"id,version,metric",global,P mapping / R rule
+0.4,app,achievement_unlock,achievements,"family_id,child_id,definition_id",unique permanent,P mapping / R rule
+0.4,app,growth_metric,achievements,"family_id,child_id,metric_key,count",idempotent,P mapping / R rule
+0.4,app,celebration,mascot,"family_id,child_id,source_key,expires_at",durable,P mapping / R rule
+0.4,app,celebration_receipt,mascot,"family_id,celebration_id,recipient_key",unique receipt,P mapping / R rule
+0.4,app,notification,notifications,"family_id,parent_id,type,read_at",parent scoped,P mapping / R rule
+0.4,app,notification_delivery,notifications,"family_id,notification_id,channel,state",retry safe,P mapping / R rule
+0.4,app,routine_preset,scheduling,"family_id,id,version,config",premium,P mapping / R rule
+0.4,app,privacy_request,privacy,"family_id,id,type,state,expires_at",audit and replay,P mapping / R rule
+0.5,billing,price,billing,"id,plan,cycle,amount_sen,version",immutable,P mapping / R rule
+0.5,billing,access_period,billing,"family_id,id,start_at,end_at,source",paid nonoverlap,P mapping / R rule
+0.5,billing,complimentary_grant,entitlements,"family_id,id,start_at,end_at,reason",may overlap; earlier if exposed,P mapping / R rule
+0.5,billing,payment_order,billing,"family_id,id,price_id,state",single unresolved,P mapping / R rule
+0.5,billing,financial_transaction,billing,"family_id,provider,provider_tx_id,amount_sen,fee_sen",provider unique,P mapping / R rule
+0.5,billing,webhook_inbox,billing,"provider,event_id,verified,state",permanent dedup,P mapping / R rule
+0.5,billing,promotion,billing,"id,version,capacity,config",global,P mapping / R rule
+0.5,billing,promotion_reservation,billing,"family_id,promotion_id,order_id,state",atomic capacity,P mapping / R rule
+0.5,billing,entitlement_override,entitlements,"family_id,key,value,reason",audited,P mapping / R rule
+0.5,billing,grandfather_scope,entitlements,"family_id,child_id,assignment_id",retained only,P mapping / R rule

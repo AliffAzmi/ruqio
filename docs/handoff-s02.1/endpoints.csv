@@ -1,0 +1,48 @@
+release,method,path_relative_to_api_v1,actor,candidate_input,outcome,task,status
+0.1,POST,/families,parent verified no family,"name,timezone,locale",family+owner atomic,TK-011,P
+0.1,GET,/families/current,parent,none,family summary,TK-011,P
+0.1,POST,/children,parent,"nickname,ageBand,avatarId,locale,readingMode",child+wallet+Tuni atomic,TK-012,P
+0.1,GET,/children,parent,cursor,authorized profiles,TK-012,P
+0.1,GET,/children/:id,parent,none,tenant scoped profile,TK-012,P
+0.1,GET,/entitlements,parent,none,policy revision and limits,TK-014,P
+0.2,GET,/activities/catalogue,parent,"cursor,category",bilingual versions,TK-027,P
+0.2,POST,/activities,parent,"definitionId,overrides",reuse family activity,TK-028,P
+0.2,POST,/activity-assignments,parent,"childId,activityId,schedule",canonical assignment,TK-028,P
+0.2,GET,/children/:id/today,parent or own child,date,dedup virtual occurrences,TK-030,P
+0.2,POST,/journey-assignments,parent,"childId,versionId,config",slot check,TK-032,P
+0.2,GET,/journey-assignments/:id,parent or own child,none,current progress,TK-032,P
+0.2,POST,/completions,child or assisted parent,occurrenceKey,snapshot pending or auto settlement,TK-034,P
+0.2,POST,/completions/:id/approve,parent,expectedVersion,atomic settlement,TK-035,P
+0.2,POST,/completions/:id/reject,parent,"expectedVersion,feedback",release occurrence,TK-036,P
+0.2,POST,/completions/:id/withdraw,own child,expectedVersion,release pending,TK-036,P
+0.2,GET,/children/:id/wallet,parent or own child,none,"balance,reserved,available strings",TK-037,P
+0.2,POST,/devices/pairing-challenges,unpaired device bootstrap,deviceName,short-lived code challenge,TK-043,P
+0.2,POST,/devices/pairing-challenges/:id/approve,parent,"code,deviceName",quota and confirmation,TK-043,P
+0.2,POST,/devices/pairing-challenges/:id/exchange,challenge holder,challenge secret,one-time device credential,TK-043,P
+0.2,POST,/child-sessions,paired device or authorized parent handoff,"childId,pin",scoped child session,TK-044,P
+0.2,POST,/devices/:id/revoke,parent,expectedVersion,revoke credential and sessions,TK-053,P
+0.2,GET,/rewards,parent or child,cursor,eligible reward price,TK-049,P
+0.2,POST,/redemptions,child,rewardId,reserve stars and stock if exposed,TK-050,P
+0.2,POST,/redemptions/:id/approve,parent,expectedVersion,deduct once,TK-051,P
+0.2,POST,/redemptions/:id/reject,parent,expectedVersion,release,TK-051,P
+0.2,POST,/redemptions/:id/cancel,authorized actor per state,expectedVersion,release or refund,TK-052,P
+0.2,POST,/redemptions/:id/fulfil,parent,expectedVersion,fulfilled,TK-052,P
+0.2,GET,/realtime/stream,verified scoped actor,last event id,invalidation stream,TK-048,P
+0.3,POST,/journey-assignments/:id/pause,parent,expectedVersion,protected pause,TK-065,P
+0.3,POST,/journey-assignments/:id/resume,parent,expectedVersion,resume,TK-065,P
+0.3,POST,/quests,parent,"typed objectives,bonus",quota version,TK-070,P
+0.3,POST,/powerup-purchases,child,type,reserve or deduct,TK-075,P
+0.3,POST,/powerups/skip/activate,child,occurrenceKey,block eligibility,TK-076,P
+0.4,POST,/family-invites,owner,email,reserve quota,TK-082,P
+0.4,POST,/completions/bulk-approve,parent,items max50,per-item results,TK-091,P
+0.4,POST,/completions/:id/evidence,parent,multipart image,private sanitized object,TK-092,P
+0.4,POST,/children/:id/hadiah,parent,"amount,reason",ledger credit,TK-097,P
+0.4,POST,/children/:id/penalties,parent,"amount,reason",floor protected,TK-097,P
+0.4,POST,/powerups/shield/activate,child,eligibleDate,preserve streak,TK-099,P
+0.4,POST,/powerups/double/activate,child,none,until local midnight,TK-100,P
+0.4,GET,/children/:id/growth,parent or own child,none,Tuni and badges,TK-104,P
+0.4,POST,/privacy/exports,owner recent auth,scope,durable request,TK-111,P
+0.4,POST,/privacy/deletions,owner recent auth,"scope,confirmation",disable then recovery,TK-112,P
+0.5,POST,/billing/orders,owner,"priceId,promotionCode",hosted checkout,TK-123,P
+0.5,GET,/billing/orders/:id,owner,none,verified order state,TK-123,P
+0.5,POST,/billing/downgrade-selection,owner,"retainedIds,expectedVersion",validated selection,TK-128,P

@@ -1,0 +1,8 @@
+# S02.1 — additive engineering supplement
+17 December 2026. Documentation only. Start here, then stages.md, decisions.md, data-model.md, api.md, acceptance.md, dependencies.csv and gaps.md.
+
+Authority: latest confirmed decisions/superseding ADR > PRD > technical > UI > backlog > prototype. This supplement reconstructs available approved decisions (R); C denotes directly corroborated baseline or explicit conversation decision; P denotes new engineering proposal, not historical approval; M denotes missing evidence. All implementation verification remains outstanding unless local Codex records actual evidence. Do not overwrite existing files or treat this as a verbatim transcript. Existing AGENTS.md remains authoritative. Add a reference to this directory in AGENTS.md after reviewing local changes, not by replacing it.
+
+Sources inspected: final S02 ZIP and extracted numbered documents, registries, AGENTS.md; original kids-rewards-SPEC.md and Star Quest kids.html (historical); PRD and Session 7 snapshots preserved inside S02. Additional detail reconstructed from available project conversation summaries and explicit Session 7/8 messages. Full historical conversations/ADR text unavailable. Original prototype conflicts with later Build, billing, skip, multiplier and immutable ledger decisions; never use it as authority for these.
+
+Execution: continue independent unblocked work; record routine technical choices as new ADRs, never invent old ADR numbers. Block only affected work when significant rule/security ambiguity exists. No production deployment, purchases, real payments or feature implementation by this supplement.

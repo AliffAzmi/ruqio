@@ -10,7 +10,11 @@ Current Session 8 records:
 - [Scope reconciliation](decisions/ENG-001-session-8-scope.md)
 - [Toolchain decision](decisions/ENG-002-local-toolchain.md)
 
-S02.1 is complete in the Ruqio planning chat but its ZIP is not yet local.
-Integrate it additively once available; preserve source, lockfile and Git history. Validate proposals before
+S02.1 has been safely integrated under docs/handoff-s02.1.
+Preserve its reference material and preserve source, lockfile and Git history. Validate proposals before
 physical schema implementation. Do not treat an assistant-authored handoff as
 proof of historical approval.
+
+S02.1 is now safely integrated: [supplement index](handoff-s02.1/README.md),
+[stage contracts](handoff-s02.1/stages.md), [candidate data model](handoff-s02.1/data-model.md)
+and [proposed acceptance contracts](handoff-s02.1/acceptance.md).
