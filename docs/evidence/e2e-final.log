@@ -1,0 +1,29 @@
+
+> ruqio@0.1.0 test:e2e /Users/aliffazmi/Documents/aliff-works/ruqio
+> playwright test
+
+[WebServer] (node:28018) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28030) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 3 workers
+
+(node:28038) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28037) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28039) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/e2e/preview.spec.ts:35:1 › health reports liveness but refuses readiness with correlation and no-store (118ms)
+  ✓   4 tests/e2e/preview.spec.ts:49:1 › mobile previews reflow without horizontal scrolling and retain child targets (704ms)
+  ✓   2 tests/e2e/preview.spec.ts:16:1 › Malay selection persists and invalid locale cookies fall back safely (1.2s)
+  ✓   1 tests/e2e/preview.spec.ts:4:1 › all synthetic surfaces render without runtime errors (1.3s)
+  ✓   5 tests/e2e/preview.spec.ts:60:1 › TV harness focuses controls and accepts arrows, Enter and Back (568ms)
+  ✓   6 tests/e2e/preview.spec.ts:80:3 › synthetic / has no automated WCAG A/AA violations (1.0s)
+  ✓   7 tests/e2e/preview.spec.ts:80:3 › synthetic /parent has no automated WCAG A/AA violations (1.0s)
+  ✓   8 tests/e2e/preview.spec.ts:80:3 › synthetic /kid has no automated WCAG A/AA violations (1.0s)
+  ✓   9 tests/e2e/preview.spec.ts:80:3 › synthetic /tv has no automated WCAG A/AA violations (796ms)
+  ✓  10 tests/e2e/preview.spec.ts:80:3 › synthetic /admin has no automated WCAG A/AA violations (781ms)
+
+  10 passed (6.2s)

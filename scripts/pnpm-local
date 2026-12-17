@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+RUQIO_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export PATH="$RUQIO_ROOT/.tools/bootstrap/node_modules/node/bin:$RUQIO_ROOT/.tools/bootstrap/node_modules/.bin:$PATH"
+if [ "$(node --version)" != "v22.24.0" ] || [ "$(pnpm --version)" != "10.12.4" ]; then
+  echo 'Ruqio requires Node 22.24.0 and pnpm 10.12.4. See README.md.' >&2
+  exit 1
+fi
+cd "$RUQIO_ROOT"
+exec pnpm "$@"

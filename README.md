@@ -1,27 +1,49 @@
-# Ruqio — S01 starter
+# Ruqio
 
-Little deeds. Big growth. A source scaffold, not a playable or deployable MVP.
+Little deeds. Big growth.
 
-## Local setup
+A local engineering foundation for the Malaysia-first family growth platform.
+The current routes are public synthetic previews. Authentication, real family data,
+gameplay and external services are not implemented. Readiness deliberately returns
+503. No production deployment is configured or authorized.
 
-Use Node 22 (supported LTS line at scaffold time), Git and network access to npm. Review dependency versions and security advisories before installing. From this directory:
+## Current local setup
 
-```sh
-corepack enable
-corepack prepare pnpm@10.12.4 --activate
-pnpm install --no-frozen-lockfile
-pnpm exec prettier --write src tests messages *.ts *.mjs *.json
-pnpm check
-pnpm exec playwright install chromium
-pnpm test:e2e
-pnpm dev
-```
+The handoff has been extracted, Git initialized and an original baseline committed.
+Node 22.24.0 and pnpm 10.12.4 are installed inside ignored `.tools/bootstrap`.
+Use `scripts/pnpm-local` to select those versions without changing global tools.
+A real `pnpm-lock.yaml` and exact direct dependency pins are committed with source.
+The ignored `.env.local` contains only `RUQIO_ENV=local`; no credentials are needed.
 
-Open http://localhost:3000. Routes /parent, /kid, /tv and /admin are public, synthetic engineering previews only. No account or child data exists. Do not deploy. The readiness endpoint intentionally returns 503.
+Development: `scripts/pnpm-local dev`, then http://localhost:3000.
+Verification: `scripts/pnpm-local check`, followed by `scripts/pnpm-local test:e2e`.
+The browser suite uses the built application on loopback port 3108 and does not
+reuse existing servers. Build before running it. It includes localization,
+mobile reflow, remote keyboard and automated accessibility checks.
 
-Commit the generated pnpm-lock.yaml after review; CI deliberately requires a frozen lockfile and will fail until it exists. Then use `pnpm install --frozen-lockfile`. No lockfile is fabricated. If Corepack is unavailable, install the specified pnpm version through your approved local tooling.
+For a new checkout with supported Node 22.24.0 and pnpm 10.12.4 already available,
+run `pnpm install --frozen-lockfile`. The optional local bootstrap used here is
+`npm install --prefix .tools/bootstrap pnpm@10.12.4 node@22.24.0`. No global
+installation, paid service or production credentials are required.
 
-`node --test tests/*.test.mjs` runs dependency-free structural checks. See docs/verification-s01.md for actual results, docs/README.md for source coverage, and AGENTS.md before coding. S02 documentation reconciliation is next; no production changes are authorized.
+## Database feasibility
 
-## Codex handoff (S02)
-See [CODEX-START.md](CODEX-START.md) and [documentation index](docs/README.md). Source gaps are explicit; no new feature implementation.
+`RUQIO_POSTGRES_BIN=/path/to/postgres/bin scripts/test-rls-probe` starts a fresh
+socket-only synthetic PostgreSQL cluster, runs tenant isolation assertions and
+removes the cluster afterward. It accepts no database URL and cannot target an
+existing database. Local evidence currently used installed PostgreSQL 14.15;
+this is a feasibility result only, not a supported deployment recommendation.
+CI defines the same SQL probe against PostgreSQL 17; remote CI has not yet run.
+Actual Neon pooling and authenticated application isolation remain outstanding.
+
+## Project records
+
+Start with [AGENTS.md](AGENTS.md) and the [documentation index](docs/README.md).
+Current [execution evidence](docs/verification-session-8.md),
+[architecture plan](docs/architecture-session-8.md),
+[engineering decisions](docs/decisions/ENG-001-session-8-scope.md) and
+[gap register](docs/registries/gaps.csv) distinguish implementation from proposals
+and incomplete verification. Historical S01/S02 evidence remains unchanged.
+
+No claim of physical TV compatibility, full WCAG conformance, complete tenant
+security or v0.1 readiness is made by the preview browser tests.

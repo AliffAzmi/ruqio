@@ -1,0 +1,55 @@
+waiting for server to start.... done
+server started
+BEGIN
+CREATE ROLE
+CREATE ROLE
+CREATE SCHEMA
+SET
+CREATE TABLE
+CREATE TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE POLICY
+CREATE POLICY
+GRANT
+GRANT
+RESET
+INSERT 0 2
+COMMIT
+BEGIN
+SET
+DO
+              set_config
+--------------------------------------
+ 00000000-0000-4000-8000-000000000001
+(1 row)
+
+DO
+COMMIT
+BEGIN
+SET
+DO
+              set_config
+--------------------------------------
+ 00000000-0000-4000-8000-000000000002
+(1 row)
+
+DO
+ROLLBACK
+BEGIN
+SET
+DO
+ROLLBACK
+BEGIN
+SET
+DO
+ROLLBACK
+psql:/Users/aliffazmi/Documents/aliff-works/ruqio/tests/database/rls-probe.sql:105: NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table ruqio_probe.resource
+drop cascades to table ruqio_probe.reference
+DROP SCHEMA
+DROP ROLE
+DROP ROLE
+PASS: local PostgreSQL RLS, tenant writes, composite FK, commit/rollback context reset, FORCE owner

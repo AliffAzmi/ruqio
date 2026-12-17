@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-17",
+  "initial_findings": [
+    {
+      "package": "postcss",
+      "severity": "moderate",
+      "affected": "<8.5.10",
+      "patched": ">=8.5.10",
+      "url": "https://github.com/advisories/GHSA-qx2v-qp2m-jg93"
+    },
+    {
+      "package": "postcss",
+      "severity": "high",
+      "affected": "<=8.5.11",
+      "patched": ">=8.5.12",
+      "url": "https://github.com/advisories/GHSA-6g55-p6wh-862q"
+    },
+    {
+      "package": "postcss",
+      "severity": "moderate",
+      "affected": "<=8.5.22",
+      "patched": ">=8.5.23",
+      "url": "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp"
+    },
+    {
+      "package": "postcss",
+      "severity": "high",
+      "affected": "<=8.5.17",
+      "patched": ">=8.5.18",
+      "url": "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+    },
+    {
+      "package": "vitest",
+      "severity": "moderate",
+      "affected": ">=2.1.0 <4.1.11",
+      "patched": ">=4.1.11",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
+    },
+    {
+      "package": "@vitest/mocker",
+      "severity": "moderate",
+      "affected": ">=2.1.0 <4.1.11",
+      "patched": ">=4.1.11",
+      "url": "https://github.com/advisories/GHSA-82fw-gwwq-j7x9"
+    },
+    {
+      "package": "tinypool",
+      "severity": "critical",
+      "affected": "<=2.1.0",
+      "patched": ">=2.1.1",
+      "url": "https://github.com/advisories/GHSA-5gmw-xhrv-c9v3"
+    },
+    {
+      "package": "tinypool",
+      "severity": "critical",
+      "affected": "<2.1.2",
+      "patched": ">=2.1.2",
+      "url": "https://github.com/advisories/GHSA-85c8-ppgw-ccpr"
+    },
+    {
+      "package": "@vitest/mocker",
+      "severity": "moderate",
+      "affected": ">=2.1.0-beta.7 <4.1.12",
+      "patched": ">=4.1.12",
+      "url": "https://github.com/advisories/GHSA-qxg6-89mg-rqv8"
+    }
+  ],
+  "remediation": {
+    "vitest": "4.1.12",
+    "postcss_override": "8.5.35",
+    "tinypool_override": "2.1.2"
+  },
+  "final": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "dependencies": 546,
+    "devDependencies": 0,
+    "optionalDependencies": 0,
+    "totalDependencies": 546
+  }
+}

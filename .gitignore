@@ -8,3 +8,7 @@ test-results/
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+
+.cache/
+.tools/
+.local/

@@ -1,0 +1,123 @@
+
+> ruqio@0.1.0 check /Users/aliffazmi/Documents/aliff-works/ruqio
+> pnpm test && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build
+
+
+> ruqio@0.1.0 test /Users/aliffazmi/Documents/aliff-works/ruqio
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: tests/boundaries.test.mjs
+ok 1 - tests/boundaries.test.mjs
+  ---
+  duration_ms: 317.619791
+  type: 'test'
+  ...
+# Subtest: 22 reserved domain boundaries
+ok 2 - 22 reserved domain boundaries
+  ---
+  duration_ms: 1.25725
+  type: 'test'
+  ...
+# Subtest: locale keys match
+ok 3 - locale keys match
+  ---
+  duration_ms: 1.373625
+  type: 'test'
+  ...
+# Subtest: strict TypeScript and pinned package manager
+ok 4 - strict TypeScript and pinned package manager
+  ---
+  duration_ms: 0.444708
+  type: 'test'
+  ...
+# Subtest: preview routes exist
+ok 5 - preview routes exist
+  ---
+  duration_ms: 0.850459
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 326.029666
+
+> ruqio@0.1.0 format:check /Users/aliffazmi/Documents/aliff-works/ruqio
+> prettier --check src tests messages scripts/*.mjs *.ts *.mjs *.json .github/workflows/ci.yml
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> ruqio@0.1.0 lint /Users/aliffazmi/Documents/aliff-works/ruqio
+> eslint . --max-warnings=0
+
+
+> ruqio@0.1.0 typecheck /Users/aliffazmi/Documents/aliff-works/ruqio
+> tsc --noEmit
+
+
+> ruqio@0.1.0 test:coverage /Users/aliffazmi/Documents/aliff-works/ruqio
+> vitest run --coverage
+
+
+ RUN  v4.1.12 /Users/aliffazmi/Documents/aliff-works/ruqio
+      Coverage enabled with v8
+
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  17:39:14
+   Duration  426ms (transform 156ms, setup 0ms, import 427ms, tests 36ms, environment 0ms)
+
+ % Coverage report from v8
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-----------------|---------|----------|---------|---------|-------------------
+-----------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 10/10 )
+Branches     : 100% ( 4/4 )
+Functions    : 100% ( 4/4 )
+Lines        : 100% ( 10/10 )
+================================================================================
+
+> ruqio@0.1.0 build /Users/aliffazmi/Documents/aliff-works/ruqio
+> next build
+
+   ▲ Next.js 15.5.31
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 2.6s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/10) ...
+   Generating static pages (2/10)
+   Generating static pages (4/10)
+   Generating static pages (7/10)
+ ✓ Generating static pages (10/10)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                      850 B         107 kB
+├ ƒ /_not-found                            992 B         104 kB
+├ ƒ /admin                                 850 B         107 kB
+├ ƒ /api/health/live                       127 B         103 kB
+├ ƒ /api/health/ready                      127 B         103 kB
+├ ƒ /kid                                   850 B         107 kB
+├ ƒ /parent                                850 B         107 kB
+└ ƒ /tv                                    850 B         107 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/57a1a2a5-50da708752463bc6.js  54.2 kB
+  ├ chunks/768-7aa87706ba31bf4f.js       46.4 kB
+  └ other shared chunks (total)          1.93 kB
+
+
+ƒ  (Dynamic)  server-rendered on demand

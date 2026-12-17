@@ -13,3 +13,11 @@ Follow latest confirmed decisions and superseding ADRs, then PRD, technical spec
 
 ## S02 handoff
 Read docs/README.md and docs/source-gaps.md before work. Numbered documents are reconstructed summaries; source snapshots are historical, not authority over later decisions. Registry tasks are Draft, not ready or done. Never invent missing historical ADRs, acceptance IDs or schema details. Record new decisions with distinct IDs and source references. Resolve significant conflicts before affected code; routine choices may proceed with documented rationale. Start with CODEX-START.md.
+
+## Current local execution
+
+Read docs/verification-session-8.md, docs/architecture-session-8.md,
+docs/registries/gaps.csv and docs/decisions/ENG-*.md for current work. Historical
+S01/S02 records are preserved. Use scripts/pnpm-local on this machine to avoid
+its default Node 18 selection. Do not treat engineering candidates or another
+chat's assistant suggestions as new user authorization or historical approval.

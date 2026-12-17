@@ -1,0 +1,20 @@
+#!/bin/sh
+# Starts a fresh, synthetic, socket-only PostgreSQL cluster. Never accepts a DB URL.
+set -eu
+RUQIO_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+if [ -z "${RUQIO_POSTGRES_BIN:-}" ]; then
+  echo 'Set RUQIO_POSTGRES_BIN to a local PostgreSQL bin directory.' >&2
+  exit 1
+fi
+mkdir -p "$RUQIO_ROOT/.local"
+RUQIO_PROBE=$(mktemp -d "$RUQIO_ROOT/.local/rls-probe.XXXXXX")
+cleanup() {
+  "$RUQIO_POSTGRES_BIN/pg_ctl" -D "$RUQIO_PROBE/data" -m immediate stop >/dev/null 2>&1 || true
+  rm -rf -- "$RUQIO_PROBE"
+}
+trap cleanup EXIT HUP INT TERM
+mkdir "$RUQIO_PROBE/socket"
+"$RUQIO_POSTGRES_BIN/initdb" -D "$RUQIO_PROBE/data" --auth=trust --username=ruqio_probe_admin --no-locale > "$RUQIO_PROBE/init.log"
+# TCP disabled; Unix socket is inside a mode-700 mktemp directory.
+"$RUQIO_POSTGRES_BIN/pg_ctl" -D "$RUQIO_PROBE/data" -l "$RUQIO_PROBE/server.log" -o "-c listen_addresses='' -c unix_socket_directories='$RUQIO_PROBE/socket' -c unix_socket_permissions=0700" -w start
+"$RUQIO_POSTGRES_BIN/psql" -X --host="$RUQIO_PROBE/socket" --username=ruqio_probe_admin --dbname=postgres --file="$RUQIO_ROOT/tests/database/rls-probe.sql"

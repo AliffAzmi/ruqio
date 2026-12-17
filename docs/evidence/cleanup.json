@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-17",
+  "archives": [
+    {
+      "file": "ruqio-codex-handoff-s02-final.zip",
+      "sha256": "f6041daee33b8a4058a1abe534f9d849b3a76f85925c95492ec576cf6a9e728d",
+      "action": "moved without modification"
+    },
+    {
+      "file": "ruqio-prd-v2.0.zip",
+      "sha256": "c1e6825e1f430cd0dff17a7f85818c792b8efe250c03c473738dc8b662c9b11d",
+      "action": "moved without modification"
+    }
+  ],
+  "inspection_report": "moved into project evidence; marked superseded",
+  "unrelated_files_changed": false
+}

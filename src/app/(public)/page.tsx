@@ -1,2 +1,4 @@
 import { Preview } from '@/components/shared/preview';
-export default function Page() { return <Preview />; }
+export default function Page() {
+  return <Preview />;
+}

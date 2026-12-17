@@ -1,0 +1,9 @@
+id,affected_tasks,missing_requirement,proposed_resolution,blocks_implementation,status
+GAP-001,TK-006 TK-009 TK-011 TK-012 TK-013,Reconciled foundation logical schema and auth adapter contracts,Review S02.1 candidates and record sourced ENG decisions before migration,yes,Supplement complete in planning chat; local ZIP unavailable
+GAP-002,TK-018 TK-009 TK-010,Endpoint DTO and actor authorization matrix,Reconcile foundation DTOs against supplement and Better Auth API; keep real endpoints absent,yes,Supplement complete in planning chat; local ZIP unavailable
+GAP-003,TK-030 TK-058 TK-060 TK-064 TK-065,Occurrence revision identity and calendar pause abuse rules,Recover source or obtain product resolution before affected gameplay,yes,Open
+GAP-004,TK-007 SP-03,Actual Neon pooled RLS evidence,Run disposable local probe now then verify isolated Neon test database when credentials exist,yes for Neon validation,Local probe passed
+GAP-005,TK-020 TK-021 SP-02,Physical TV remote compatibility matrix,Provide browser harness then test real Samsung LG and Android TV hardware,yes for physical compatibility claim,Browser harness tests pass; physical devices unverified
+GAP-006,TK-022 TK-023 TK-025,Authorized nonproduction infrastructure and recovery access,Keep local work independent; request specific credentials only when local work exhausted,yes for remote operations,Open
+GAP-007,TK-087 TK-102 TK-103 TK-117,Reviewed bilingual content and production assets,Preserve placeholders and obtain reviewed authored inventory before publishing,yes for content completion,Open
+GAP-008,S04-S08,Stage execution definitions absent from original ZIP,Read planning chat and integrate additive S02.1 package when locally available,partial,Descriptions recovered; detailed supplement ZIP not local
