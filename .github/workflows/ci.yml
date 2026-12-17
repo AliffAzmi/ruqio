@@ -45,6 +45,22 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
       - run: pnpm test:platform
+      - name: Package inspected standalone Linux release
+        run: node scripts/package-release.mjs
+      - name: Smoke-test the actual standalone production artifact
+        run: |
+          NODE_ENV=production RUQIO_ENV=production HOSTNAME=127.0.0.1 PORT=3110 node .cache/release/bundle/server.js > .cache/release/runtime-smoke.log 2>&1 &
+          RUQIO_RELEASE_PID=$!
+          trap 'kill "$RUQIO_RELEASE_PID" 2>/dev/null || true' EXIT
+          node scripts/test-container.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ruqio-linux-release
+          path: |
+            .cache/release/*.tar.gz
+            .cache/release/*.sha256
+            .cache/release/manifest.json
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -52,4 +68,5 @@ jobs:
           path: |
             test-results/
             coverage/
+            .cache/release/runtime-smoke.log
           retention-days: 7

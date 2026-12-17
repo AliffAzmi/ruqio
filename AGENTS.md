@@ -61,3 +61,11 @@ Keep host-specific evidence under ignored .local/vps-audit. TK-022 is complete;
 GAP-015 blocks deploying to the audited shared host. infra/staging is a reviewable
 isolated preview candidate, not an authorization to install packages, change
 networking, upgrade the OS or restart unrelated services on that host.
+
+Latest user authorization supersedes the staging-first hosting choice: use the
+existing VPS directly at ruqio.aliffazmi.com; staging is deferred. See ENG-011.
+Prepare/verify an isolated nonroot foundation deployment while preserving other
+sites and host/global runtimes. Current account APIs stay gated until real external
+identity is verified. Finish hostname/deployment, then Google sign-in; other
+blockers are on hold, not resolved. Host lifecycle risks and S08 evidence remain
+explicit; user authorization is not proof that they are remediated.
