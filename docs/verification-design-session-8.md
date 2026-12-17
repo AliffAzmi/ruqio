@@ -63,9 +63,10 @@ verified TLS succeeded. Certificate verification was not disabled.
 
 ## Current gates
 
-The 26 Foundation package registry currently contains 17 Done, seven Verification
-and two Draft packages. Done describes implemented scope, not external readiness.
-Actual remote CI remains separate from local checks. The user's supplied remote
+At this design checkpoint the 26 Foundation packages contained 17 Done, seven
+Verification and two Draft packages. The later [CI checkpoint](verification-ci-session-8.md)
+resolves remote CI and container verification; current task states are in the register.
+Done describes implemented scope, not external readiness. The user's supplied remote
 is `https://github.com/AliffAzmi/ruqio.git`; authenticated write access and empty
 initial refs were verified before any push. No remote history was replaced.
 

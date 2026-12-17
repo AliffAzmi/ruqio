@@ -44,3 +44,14 @@ approved specifications and confirmed decisions remain authoritative for behavio
 security and release scope. Preserve playful child presentation and clear parent
 workflows. Do not copy localStorage persistence, client award logic, mock identity
 or unguarded parent approval. Follow existing S08 gates and task release sequencing.
+
+## Latest verification checkpoints
+
+Read docs/verification-neon-session-8.md, docs/verification-design-session-8.md and
+docs/verification-ci-session-8.md for the latest provider, visual and Linux/container
+evidence. ENG-006–009 record new implementation decisions. Earlier checkpoint
+counts are historical. Tests use disposable databases; drain all pg client sockets
+before stopping an owned cluster and report asynchronous failures without raw
+connection objects. Git origin is the user-supplied AliffAzmi/ruqio repository;
+push normally without force and preserve remote work. No production authorization
+is implied by a green CI run.

@@ -1,5 +1,11 @@
 # S03 architecture and foundation execution plan
 
+Historical execution plan. Current actor/API implementation, provider and visual
+verification are documented in verification-session-8-s02.1.md,
+verification-neon-session-8.md, verification-design-session-8.md and
+verification-ci-session-8.md. Statements below about missing actor resolvers or
+unimplemented foundations describe the earlier planning checkpoint.
+
 Source: numbered technical specifications 04–07, security specification 13,
 AGENTS.md, Session 7 snapshot and ENG-001. This records current engineering
 choices; it does not recreate missing historical ADRs.

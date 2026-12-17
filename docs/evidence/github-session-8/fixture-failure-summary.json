@@ -1,0 +1,12 @@
+{
+  "runId": 50042242907,
+  "testedCommit": "712131ebb5482396164ec56062fb9f93b692e81e",
+  "containerJob": "success",
+  "integrationAssertionsPassed": 21,
+  "unhandledErrors": 1,
+  "sqlstate": "57P01",
+  "failure": "Socket shutdown raced with disposable PostgreSQL SIGINT after pool.end resolved",
+  "security": "Raw reporter serialization included an inactive disposable loopback test password; no local/Neon secrets used by CI. Raw log not copied into repository.",
+  "fix": "Await client end events, sanitize asynchronous errors, preserve failing signal; two real PG regressions",
+  "localRetest": "23 tests pass; 96.51% scoped branch coverage"
+}

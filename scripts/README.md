@@ -15,3 +15,8 @@ canonical migrations, rotates only verification role passwords and exercises
 pooled tenant isolation. It is not a production bootstrap/deployment command.
 See `docs/verification-neon-session-8.md` before reuse; never print its private
 configuration or substitute a production target.
+
+`test-container.mjs` verifies the synthetic preview image against fixed runner
+loopback port 3110. GitHub CI builds/runs/removes the restricted temporary image
+container without a registry push or deployment. See
+`docs/verification-ci-session-8.md` for evidence and limits.

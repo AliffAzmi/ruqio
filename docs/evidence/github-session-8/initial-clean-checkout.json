@@ -1,0 +1,140 @@
+{
+  "conclusion": "success",
+  "databaseId": 50041910031,
+  "headSha": "f6988b16b4e74046293ca2b4ea799fec4ff76bdc",
+  "jobs": [
+    {
+      "completedAt": "2026-12-17T11:27:53Z",
+      "conclusion": "success",
+      "databaseId": 154265965609,
+      "name": "verify",
+      "startedAt": "2026-12-17T11:26:10Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-17T11:26:12Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-17T11:26:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:26:12Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-12-17T11:26:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:26:14Z",
+          "conclusion": "success",
+          "name": "Run pnpm/action-setup@v4",
+          "number": 3,
+          "startedAt": "2026-12-17T11:26:12Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:26:14Z",
+          "conclusion": "success",
+          "name": "Run actions/setup-node@v4",
+          "number": 4,
+          "startedAt": "2026-12-17T11:26:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:26:21Z",
+          "conclusion": "success",
+          "name": "Run pnpm install --frozen-lockfile",
+          "number": 5,
+          "startedAt": "2026-12-17T11:26:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:11Z",
+          "conclusion": "success",
+          "name": "Run pnpm check",
+          "number": 6,
+          "startedAt": "2026-12-17T11:26:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:16Z",
+          "conclusion": "success",
+          "name": "PostgreSQL 17 integration, concurrency, MFA and encrypted recovery",
+          "number": 7,
+          "startedAt": "2026-12-17T11:27:11Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:36Z",
+          "conclusion": "success",
+          "name": "Run pnpm exec playwright install --with-deps chromium",
+          "number": 8,
+          "startedAt": "2026-12-17T11:27:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:45Z",
+          "conclusion": "success",
+          "name": "Run pnpm test:e2e",
+          "number": 9,
+          "startedAt": "2026-12-17T11:27:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:49Z",
+          "conclusion": "success",
+          "name": "Run pnpm test:platform",
+          "number": 10,
+          "startedAt": "2026-12-17T11:27:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:49Z",
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@v4",
+          "number": 11,
+          "startedAt": "2026-12-17T11:27:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:50Z",
+          "conclusion": "success",
+          "name": "Post Run actions/setup-node@v4",
+          "number": 20,
+          "startedAt": "2026-12-17T11:27:49Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:50Z",
+          "conclusion": "success",
+          "name": "Post Run pnpm/action-setup@v4",
+          "number": 21,
+          "startedAt": "2026-12-17T11:27:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:50Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 22,
+          "startedAt": "2026-12-17T11:27:50Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-17T11:27:50Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 23,
+          "startedAt": "2026-12-17T11:27:50Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/AliffAzmi/ruqio/actions/runs/50041910031/job/154265965609"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/AliffAzmi/ruqio/actions/runs/50041910031"
+}

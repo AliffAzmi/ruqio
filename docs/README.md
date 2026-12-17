@@ -35,3 +35,8 @@ TLS and pool reuse checks pass for the implemented foundation; release gates rem
 Shared visual foundation: [Session 8 design implementation](verification-design-session-8.md)
 and [ENG-008](decisions/ENG-008-shared-child-visual-foundation.md). The child preview
 remains synthetic; compatible shared components and local typography are implemented.
+
+Remote CI/container and lifecycle verification:
+[GitHub checkpoint](verification-ci-session-8.md), including successful Linux
+evidence, the observed teardown failure and its correction. Historical reports
+are preserved; use the current gap/task registers for readiness.

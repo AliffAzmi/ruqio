@@ -51,12 +51,16 @@ branch. Google OAuth, real email transport, VPS access, physical TV/manual
 accessibility and external recovery remain unverified. No real admin provisioner
 or private admin operations are exposed. Child/device auth and gameplay await v0.2.
 
-Dockerfile/Compose prepare a nonroot local preview, but Docker receives SIGKILL
-on this host and the image was not built. No container compatibility or external
-operational readiness is claimed. npm audit zero findings is not a binary or
+Dockerfile/Compose build and restricted nonroot/read-only preview smoke passed on
+GitHub's Linux runner. Docker still receives SIGKILL on this Mac; no local repair
+or external deployment is claimed. npm audit zero findings is not a binary or
 compliance certification. The encrypted recovery helper is a foundation drill,
 not a production backup/PITR/retention/deletion-replay system.
 
 Git remote: [AliffAzmi/ruqio](https://github.com/AliffAzmi/ruqio), configured from
 the user's supplied URL. Shared visual components follow the preserved Claude MVP
 reference; gameplay and protected data remain outside the public synthetic shells.
+
+[Clean Linux CI and container verification](docs/verification-ci-session-8.md)
+passed for source commit e89f5de, including 23 PostgreSQL tests, 19 browser tests,
+optimized build and live HTTP checks. Readiness still remains 503.

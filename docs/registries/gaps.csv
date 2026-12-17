@@ -8,8 +8,8 @@ GAP-006,TK-022 TK-023,VPS host and authorized audit access,Read-only audit of id
 GAP-007,TK-027 TK-087 TK-102 TK-103 TK-117,Reviewed content/fonts/art,Baloo 2/Nunito WOFF2/license/hash/local-load review complete; reviewed production content/art and conditional Arabic typography remain,yes for production content,Partially resolved: Latin typography verified; content/art open
 GAP-008,S03-S08,Stage/source availability,S02.1 safely integrated; exact historical transcript gaps remain explicit,no for supported foundation,Resolved
 GAP-009,TK-009,Google OAuth and real email transport,Configure/review provider credentials and transport before external access,yes for external auth,Awaiting credentials/transport
-GAP-010,TK-004,Remote clean-checkout CI,User supplied GitHub AliffAzmi/ruqio; origin and write access verified; push/actual workflow pending,yes for remote CI claim,Remote configured; CI execution pending
+GAP-010,TK-004,Remote clean-checkout CI,origin AliffAzmi/ruqio configured; final source e89f5de passes GitHub run 50043045323,no for clean-checkout CI,Resolved; docs/verification-ci-session-8.md
 GAP-011,TK-016,Manual assistive-tech/WCAG evidence,Complete screen-reader and real-device review,yes for full conformance claim,Automated and keyboard checks pass
 GAP-012,TK-019,Deployment worker/stream hardening,Verify retention/multi-instance limits/proxy/client fallback before deployment,yes for deployment readiness,Local feasibility passes
-GAP-013,TK-023,Docker CLI SIGKILL,Repair/enable existing Docker outside project then build image,yes for container verification,Failure reproduced outside sandbox
+GAP-013,TK-023,Docker CLI SIGKILL,Linux CI built/runs restricted synthetic image and validates Compose; Mac CLI SIGKILL remains host limitation,no for tested Linux preview image,Resolved via Linux CI; no local Mac or deployment claim
 GAP-014,TK-025,Actual backup storage/retention/PITR/deletion replay,Configure isolated recovery access; synthetic drill is not production recovery,yes for operations,Encrypted synthetic restore passes
