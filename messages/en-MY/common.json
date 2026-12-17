@@ -7,5 +7,15 @@
   "tv": "TV",
   "admin": "Administration",
   "home": "Home",
-  "language": "Language"
+  "language": "Language",
+  "componentsHeading": "Component preview",
+  "cardTitle": "Accessible controls",
+  "nickname": "Nickname",
+  "demoDescription": "Synthetic example only.",
+  "openDialog": "Open example dialog",
+  "dialogTitle": "Example confirmation",
+  "dialogDescription": "This example does not change any family data.",
+  "cancel": "Cancel",
+  "confirm": "Confirm",
+  "sampleStatus": "Example status: ready."
 }

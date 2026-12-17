@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+.cache
+.tools
+.local
+.env*
+coverage
+test-results
+playwright-report
+docs/evidence
+dist

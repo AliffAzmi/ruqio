@@ -85,3 +85,61 @@ for (const route of ['/', '/parent', '/kid', '/tv', '/admin']) {
     expect(results.violations).toEqual([]);
   });
 }
+
+test('component gallery traps modal focus, starts with cancel and restores trigger', async ({
+  page,
+}) => {
+  await page.goto('/preview/components');
+  await page.getByRole('button', { name: 'Open example dialog' }).click();
+  const modal = page.getByRole('dialog');
+  await expect(modal).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Cancel', exact: true })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button', { name: 'Confirm', exact: true })).toBeFocused();
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(modal).not.toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open example dialog' })).toBeFocused();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(
+    await page
+      .getByRole('button', { name: 'Open example dialog' })
+      .evaluate((element) => Number.parseFloat(getComputedStyle(element).transitionDuration)),
+  ).toBeLessThan(0.001);
+});
+
+for (const [width, height] of [
+  [1280, 720],
+  [1920, 1080],
+]) {
+  test(`TV preview retains safe controls at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('/tv');
+    for (const control of await page.locator('a,button,select').all()) {
+      const bounds = await control.boundingBox();
+      expect(bounds).not.toBeNull();
+      expect(bounds!.x).toBeGreaterThanOrEqual(width * 0.05 - 1);
+      expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width * 0.95 + 1);
+      expect(bounds!.height).toBeGreaterThanOrEqual(64);
+      expect(
+        await control.evaluate((element) => Number.parseFloat(getComputedStyle(element).fontSize)),
+      ).toBeGreaterThanOrEqual(24);
+    }
+  });
+}
+test('component gallery uses Malay labels and dialog actions', async ({ page }) => {
+  await page.goto('/parent');
+  await page.getByRole('combobox').selectOption('ms-MY');
+  await page.getByRole('button').click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ms-MY');
+  await page.goto('/preview/components');
+  await expect(page.getByLabel('Nama panggilan')).toBeVisible();
+  await page.getByRole('button', { name: 'Buka dialog contoh' }).click();
+  await expect(page.getByRole('button', { name: 'Batal', exact: true })).toBeFocused();
+});

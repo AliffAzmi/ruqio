@@ -7,5 +7,15 @@
   "tv": "TV",
   "admin": "Pentadbiran",
   "home": "Utama",
-  "language": "Bahasa"
+  "language": "Bahasa",
+  "componentsHeading": "Pratonton komponen",
+  "cardTitle": "Kawalan boleh akses",
+  "nickname": "Nama panggilan",
+  "demoDescription": "Contoh rekaan sahaja.",
+  "openDialog": "Buka dialog contoh",
+  "dialogTitle": "Pengesahan contoh",
+  "dialogDescription": "Contoh ini tidak mengubah sebarang data keluarga.",
+  "cancel": "Batal",
+  "confirm": "Sahkan",
+  "sampleStatus": "Status contoh: sedia."
 }

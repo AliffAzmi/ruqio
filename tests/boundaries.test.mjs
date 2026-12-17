@@ -13,6 +13,21 @@ tester.run('public module boundaries', boundaries.rules['public-modules'], {
     { filename: '/project/src/app/page.js', code: "import x from '@/modules/families/index';" },
   ],
   invalid: [
+    {
+      filename: '/project/src/app/client.js',
+      code: "'use client'; import x from '@/modules/identity/server';",
+      errors: [{ messageId: 'serverImport' }],
+    },
+    {
+      filename: '/project/src/app/client.js',
+      code: "'use client'; import x from '@/server/runtime';",
+      errors: [{ messageId: 'serverImport' }],
+    },
+    {
+      filename: '/project/src/app/client.js',
+      code: "'use client'; import x from '../db/transaction';",
+      errors: [{ messageId: 'serverImport' }],
+    },
     { filename, code: "import x from '@/modules/children/infrastructure/private';", errors },
     { filename, code: "import x from '../children/infrastructure/private';", errors },
     { filename, code: "export * from '../children/domain/rules';", errors },

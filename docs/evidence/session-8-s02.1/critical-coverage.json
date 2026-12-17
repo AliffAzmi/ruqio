@@ -1,0 +1,26 @@
+{
+  "source": "integration.log",
+  "scope": "Explicit include list in vitest.integration.config.ts",
+  "metrics": {
+    "statements": {
+      "percent": 98.04,
+      "covered": 201,
+      "total": 205
+    },
+    "branches": {
+      "percent": 96.51,
+      "covered": 83,
+      "total": 86
+    },
+    "functions": {
+      "percent": 100.0,
+      "covered": 29,
+      "total": 29
+    },
+    "lines": {
+      "percent": 98.34,
+      "covered": 178,
+      "total": 181
+    }
+  }
+}

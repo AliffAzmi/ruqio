@@ -1,0 +1,208 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ruqio local foundation API",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3000/api/v1"
+    }
+  ],
+  "paths": {
+    "/families": {
+      "post": {
+        "security": [
+          {
+            "parentCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._:-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FamilyInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created or idempotent replay; data.id UUID"
+          },
+          "401": {
+            "description": "Verified parent required"
+          },
+          "403": {
+            "description": "Trusted origin required"
+          },
+          "409": {
+            "description": "State, quota or idempotency conflict"
+          },
+          "413": {
+            "description": "JSON body exceeds 64 KiB"
+          },
+          "422": {
+            "description": "Strict DTO validation failed"
+          },
+          "503": {
+            "description": "Local/test platform not configured"
+          }
+        }
+      }
+    },
+    "/children": {
+      "post": {
+        "security": [
+          {
+            "parentCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 128,
+              "pattern": "^[A-Za-z0-9._:-]+$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChildInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created or idempotent replay; data.id UUID"
+          },
+          "401": {
+            "description": "Verified parent required"
+          },
+          "403": {
+            "description": "Trusted origin required"
+          },
+          "409": {
+            "description": "State, quota or idempotency conflict"
+          },
+          "413": {
+            "description": "JSON body exceeds 64 KiB"
+          },
+          "422": {
+            "description": "Strict DTO validation failed"
+          },
+          "503": {
+            "description": "Local/test platform not configured"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "parentCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "better-auth.session_token"
+      }
+    },
+    "schemas": {
+      "FamilyInput": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "timezone": {
+            "type": "string"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en-MY",
+              "ms-MY"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "timezone",
+          "locale"
+        ],
+        "additionalProperties": false
+      },
+      "ChildInput": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "ageBand": {
+            "type": "string",
+            "enum": [
+              "4-5",
+              "6-9",
+              "10-12"
+            ]
+          },
+          "avatarId": {
+            "type": "string",
+            "const": "starter-sprout"
+          },
+          "locale": {
+            "type": "string",
+            "enum": [
+              "en-MY",
+              "ms-MY"
+            ]
+          },
+          "readingMode": {
+            "type": "string",
+            "enum": [
+              "icons",
+              "simple",
+              "full"
+            ]
+          }
+        },
+        "required": [
+          "nickname",
+          "ageBand",
+          "avatarId",
+          "locale",
+          "readingMode"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

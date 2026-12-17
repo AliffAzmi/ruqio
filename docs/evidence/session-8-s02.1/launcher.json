@@ -1,0 +1,8 @@
+{
+  "startup": true,
+  "liveness": 200,
+  "unauthenticated_parent": 401,
+  "clean_shutdown": true,
+  "unhandled_error": false,
+  "process_exit": 130
+}

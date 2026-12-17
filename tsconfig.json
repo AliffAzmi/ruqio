@@ -28,7 +28,8 @@
     "src/**/*.tsx",
     "tests/**/*.ts",
     "*.ts",
-    ".next/types/**/*.ts"
+    ".next/types/**/*.ts",
+    "scripts/**/*.ts"
   ],
   "exclude": ["node_modules", ".tools", ".cache", ".local"]
 }

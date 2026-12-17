@@ -1,0 +1,12 @@
+ALTER TABLE auth.admin_principal ADD CONSTRAINT admin_identity FOREIGN KEY(parent_id) REFERENCES auth."user"(id);
+ALTER TABLE auth.admin_session ADD CONSTRAINT admin_parent_session FOREIGN KEY(parent_session_id) REFERENCES auth.session(id) ON DELETE CASCADE;
+ALTER TABLE auth.admin_principal OWNER TO ruqio_migrator;
+ALTER TABLE auth.admin_session OWNER TO ruqio_migrator;
+ALTER TABLE audit.admin_audit_event OWNER TO ruqio_migrator;
+ALTER SCHEMA audit OWNER TO ruqio_migrator;
+GRANT SELECT,INSERT,UPDATE,DELETE ON auth.admin_principal,auth.admin_session TO ruqio_auth;
+GRANT USAGE ON SCHEMA audit TO ruqio_auth;
+GRANT INSERT ON audit.admin_audit_event TO ruqio_auth;
+ALTER TABLE audit.admin_audit_event ENABLE ROW LEVEL SECURITY;
+ALTER TABLE audit.admin_audit_event FORCE ROW LEVEL SECURITY;
+CREATE POLICY audit_insert ON audit.admin_audit_event FOR INSERT TO ruqio_auth WITH CHECK(true);

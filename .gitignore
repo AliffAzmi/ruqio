@@ -12,3 +12,7 @@ next-env.d.ts
 .cache/
 .tools/
 .local/
+
+.DS_Store
+
+dist/

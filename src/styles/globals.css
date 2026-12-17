@@ -173,3 +173,41 @@ select {
 .tv-safe h1 {
   font-size: 48px;
 }
+.ruqio-card {
+  background: white;
+  border-radius: var(--ruqio-radius-card);
+  padding: var(--ruqio-space-6);
+  margin-block: var(--ruqio-space-6);
+}
+.ruqio-field {
+  display: grid;
+  gap: var(--ruqio-space-2);
+  margin-block-end: var(--ruqio-space-6);
+}
+.ruqio-field input {
+  min-height: var(--ruqio-target-parent);
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-ruqio-ink);
+  border-radius: var(--ruqio-radius-small);
+  padding: 8px 12px;
+  font: inherit;
+}
+.field-error {
+  color: var(--ruqio-error);
+}
+dialog {
+  max-width: min(640px, calc(100vw - 32px));
+  padding: 24px;
+  color: var(--color-ruqio-ink);
+  border: 2px solid currentColor;
+  border-radius: var(--ruqio-radius-card);
+}
+dialog::backdrop {
+  background: rgb(27 42 74 / 0.65);
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}

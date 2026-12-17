@@ -28,3 +28,9 @@ Read docs/handoff-s02.1/README.md and its stage/data/API/acceptance registries.
 This supplement is additive reference material. Preserve C/R/P/M distinctions;
 record reviewed physical mappings and contract choices in new ENG decisions.
 See current verification and gap records for local implementation status.
+
+Current S02.1 implementation status is docs/verification-session-8-s02.1.md.
+Preserve local/test API gates, private configuration and separate admin proof.
+Read ENG-003–005 and docs/foundation-api.md before changing database/auth contracts.
+Do not mistake passing foundation tests for a completed v0.1 gate or start v0.2
+without resolving the documented release gate. No real admin grants are seeded.

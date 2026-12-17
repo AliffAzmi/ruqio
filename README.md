@@ -2,48 +2,51 @@
 
 Little deeds. Big growth.
 
-A local engineering foundation for the Malaysia-first family growth platform.
-The current routes are public synthetic previews. Authentication, real family data,
-gameplay and external services are not implemented. Readiness deliberately returns
-503. No production deployment is configured or authorized.
+The S02/S02.1 handoffs are integrated and the local Session 8 foundation is
+implemented and tested. This is an engineering preview, not a first playable or
+release-ready product. Parent/child/TV/admin preview pages remain public synthetic
+shells; real local authentication and family operations use protected APIs.
+Readiness deliberately remains 503. No production deployment is authorized.
 
-## Current local setup
+## Local setup already performed
 
-The handoff has been extracted, Git initialized and an original baseline committed.
-Node 22.24.0 and pnpm 10.12.4 are installed inside ignored `.tools/bootstrap`.
-Use `scripts/pnpm-local` to select those versions without changing global tools.
-A real `pnpm-lock.yaml` and exact direct dependency pins are committed with source.
-The ignored `.env.local` contains only `RUQIO_ENV=local`; no credentials are needed.
+Project-local Node 22.24.0/pnpm 10.12.4, audited exact dependencies, a real lockfile,
+PostgreSQL 17.12, 20 foundation tables and six migrations are installed. No real
+accounts or admin grants are seeded. No external service credentials are needed.
 
-Development: `scripts/pnpm-local dev`, then http://localhost:3000.
-Verification: `scripts/pnpm-local check`, followed by `scripts/pnpm-local test:e2e`.
-The browser suite uses the built application on loopback port 3108 and does not
-reuse existing servers. Build before running it. It includes localization,
-mobile reflow, remote keyboard and automated accessibility checks.
+`scripts/pnpm-local dev` starts the private local database, applies reviewed
+migrations, runs the outbox projection and starts Next on http://127.0.0.1:3000.
+Local credentials are generated in ignored .local/runtime.json with mode 0600;
+verification mail stays under private .local. Ctrl-C shutdown was verified in a
+temporary copy. Global shell profiles and installed system tools were not changed.
 
-For a new checkout with supported Node 22.24.0 and pnpm 10.12.4 already available,
-run `pnpm install --frozen-lockfile`. The optional local bootstrap used here is
-`npm install --prefix .tools/bootstrap pnpm@10.12.4 node@22.24.0`. No global
-installation, paid service or production credentials are required.
+`scripts/pnpm-local check` runs structural/boundary, formatting, lint, types, unit
+coverage, web build and standalone worker compilation. `test:integration` uses
+fresh real PostgreSQL clusters for tenancy/concurrency/MFA/encrypted recovery;
+`test:e2e` runs Chromium/axe on the built app; `test:platform` tests actual HTTP
+registration/verification/family/child/security/SSE/logout. Build before browser
+checks. The `worker` command runs the compiled restricted local projection worker.
+Tests and the launcher use loopback and synthetic data only.
 
-## Database feasibility
+For a new checkout with supported Node/pnpm, use pnpm install --frozen-lockfile.
+The optional isolated bootstrap used here is npm install --prefix .tools/bootstrap
+pnpm@10.12.4 node@22.24.0. These commands are reference documentation; the setup
+and verification above were executed by the agent.
 
-`RUQIO_POSTGRES_BIN=/path/to/postgres/bin scripts/test-rls-probe` starts a fresh
-socket-only synthetic PostgreSQL cluster, runs tenant isolation assertions and
-removes the cluster afterward. It accepts no database URL and cannot target an
-existing database. Local evidence currently used installed PostgreSQL 14.15;
-this is a feasibility result only, not a supported deployment recommendation.
-CI defines the same SQL probe against PostgreSQL 17; remote CI has not yet run.
-Actual Neon pooling and authenticated application isolation remain outstanding.
+## Current evidence and limits
 
-## Project records
+See [Session 8 checkpoint](docs/verification-session-8-s02.1.md),
+[foundation contracts](docs/foundation-api.md), [task register](docs/registries/tasks.csv)
+and [gap register](docs/registries/gaps.csv). Start with AGENTS.md and docs/README.md.
+Original archives remain in sibling ../ruqio-handoffs; code/history were preserved.
 
-Start with [AGENTS.md](AGENTS.md) and the [documentation index](docs/README.md).
-Current [execution evidence](docs/verification-session-8.md),
-[architecture plan](docs/architecture-session-8.md),
-[engineering decisions](docs/decisions/ENG-001-session-8-scope.md) and
-[gap register](docs/registries/gaps.csv) distinguish implementation from proposals
-and incomplete verification. Historical S01/S02 evidence remains unchanged.
+Local verified email/password and separate TOTP admin proof are implemented.
+Google OAuth, real email transport, actual Neon/VPS access, physical TV/manual
+accessibility and external recovery remain unverified. No real admin provisioner
+or private admin operations are exposed. Child/device auth and gameplay await v0.2.
 
-No claim of physical TV compatibility, full WCAG conformance, complete tenant
-security or v0.1 readiness is made by the preview browser tests.
+Dockerfile/Compose prepare a nonroot local preview, but Docker receives SIGKILL
+on this host and the image was not built. No container compatibility or external
+operational readiness is claimed. npm audit zero findings is not a binary or
+compliance certification. The encrypted recovery helper is a foundation drill,
+not a production backup/PITR/retention/deletion-replay system.

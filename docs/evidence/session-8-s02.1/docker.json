@@ -1,0 +1,6 @@
+{
+  "command": "docker version",
+  "returncode": -9,
+  "stdout": "",
+  "stderr": ""
+}

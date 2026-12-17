@@ -18,3 +18,8 @@ proof of historical approval.
 S02.1 is now safely integrated: [supplement index](handoff-s02.1/README.md),
 [stage contracts](handoff-s02.1/stages.md), [candidate data model](handoff-s02.1/data-model.md)
 and [proposed acceptance contracts](handoff-s02.1/acceptance.md).
+
+Current implementation checkpoint: [Session 8 with S02.1](verification-session-8-s02.1.md),
+[implemented local API](foundation-api.md), [schema-derived mutation OpenAPI](api-foundation.openapi.json),
+and ENG-003–005. Earlier availability/build blockers are historical; current
+external/manual gates are in registries/gaps.csv. v0.1 readiness is not approved.

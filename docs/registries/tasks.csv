@@ -1,30 +1,30 @@
 id,release,title,priority,status,verification,source,blocked_by
-TK-001,0.1,Initialize Next.js pnpm strict TypeScript,P0,Done,Local install/build/types verified; docs/verification-session-8.md,Session 7 I05–I09,
-TK-002,0.1,Module structure and import boundaries,P0,Done,22 boundaries and alias/relative/import/export enforcement tested; docs/architecture-session-8.md,Session 7 I05–I09,
-TK-003,0.1,AGENTS.md and specification registries,P0,In progress,Baseline preserved; gap register and current decisions maintained; detailed source missing,Session 7 I05–I09,GAP-001 GAP-002 GAP-008
-TK-004,0.1,Lint formatting CI,P0,Verification,Local formatting/lint/build pass; expanded CI configured but remote CI not run,Session 7 I05–I09,
-TK-005,0.1,Typed environment validation,P0,Done,RUQIO_ENV validated and tested; no external configuration introduced,Session 7 I05–I09,
-TK-006,0.1,PostgreSQL Drizzle migrations,P0,Draft,No speculative migrations; physical foundation modeling pending supplement,Session 7 I05–I09,GAP-001
-TK-007,0.1,Database roles RLS tenant context,P0,In progress,Disposable local FORCE RLS/FK/context probe passed; Neon unverified,Session 7 I05–I09,GAP-004
-TK-008,0.1,Transaction and idempotency foundations,P0,Draft,Unverified,Session 7 I05–I09,
-TK-009,0.1,Better Auth parent authentication,P0,Draft,Parent auth not implemented; adapter/schema reconciliation required,Session 7 I05–I09,GAP-001 GAP-002
-TK-010,0.1,Actor authorization,P0,Draft,No verified actors; real protected data remains absent,Session 7 I05–I09,GAP-002
-TK-011,0.1,Family creation preferences,P0,Draft,Unverified,Session 7 I05–I09,
-TK-012,0.1,Child profile creation,P0,Draft,Unverified,Session 7 I05–I09,
-TK-013,0.1,Atomic wallet Tuni initialization,P0,Draft,Unverified,Session 7 I05–I09,
-TK-014,0.1,Entitlement policy Free defaults,P0,Draft,Unverified,Session 7 I05–I09,
-TK-015,0.1,Design tokens,P0,Verification,Tokens implemented; preview target sizes and axe checks pass; production visual audit outstanding,Session 7 I05–I09,
-TK-016,0.1,Accessible components layouts,P0,In progress,Semantic controls and shared Button; 320px reflow and automated axe pass; complete component system not implemented,Session 7 I05–I09,
-TK-017,0.1,English Malay localization,P0,Verification,Preview EN/BM persistence/fallback and invalid cookie verified in Chromium; authored content review outstanding,Session 7 I05–I09,
-TK-018,0.1,API contracts errors,P0,In progress,API envelopes/request IDs/health contracts tested; business DTOs outstanding,Session 7 I05–I09,GAP-002
-TK-019,0.1,Outbox worker SSE prototype,P0,Draft,Unverified,Session 7 I05–I09,
-TK-020,0.1,TV compatibility harness,P0,In progress,Synthetic keyboard remote harness implemented; physical compatibility unverified,Session 7 I05–I09,GAP-005
-TK-021,0.1,Physical TV investigation,P0,Draft,Unverified,Session 7 I05–I09,
-TK-022,0.1,VPS audit,P0,Draft,Unverified,Session 7 I05–I09,
-TK-023,0.1,Container build staging deployment,P0,Draft,Unverified,Session 7 I05–I09,
-TK-024,0.1,Test fixtures database tests,P0,In progress,Unit/API/env/import/preview and disposable database probe fixtures; domain tests not implemented,Session 7 I05–I09,GAP-001
-TK-025,0.1,Backup restoration baseline,P0,Draft,Unverified,Session 7 I05–I09,
-TK-026,0.1,Admin authentication MFA foundation,P0,Draft,Unverified,Session 7 I05–I09,
+TK-001,0.1,Initialize Next.js pnpm strict TypeScript,P0,Done,Frozen install/strict types/build verified; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-002,0.1,Module structure and import boundaries,P0,Done,Active public contracts and server-only import denial verified; 22 modules retained; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-003,0.1,AGENTS.md and specification registries,P0,Done,S02.1 integrated and proposal/source states reconciled under new ENG decisions; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-004,0.1,Lint formatting CI,P0,Verification,Local checks pass; remote CI unrun; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-010
+TK-005,0.1,Typed environment validation,P0,Done,Typed environment/loopback and restricted-role fail-closed checks verified; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-006,0.1,PostgreSQL Drizzle migrations,P0,Done,PostgreSQL 17.12; 20 tables; six reviewed migrations replayed and installed locally; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-007,0.1,Database roles RLS tenant context,P0,Verification,Pooled real PG/FORCE RLS/composite FK/context tests pass; Neon unverified; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-004
+TK-008,0.1,Transaction and idempotency foundations,P0,Done,Atomic transaction/idempotency/retry/conflict/rollback tests pass for implemented workflows; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-009,0.1,Better Auth parent authentication,P0,Verification,Local verified email/password sessions and reset config; Google and real transport pending; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-009
+TK-010,0.1,Actor authorization,P0,Done,Verified parent and separate MFA admin guards; forged client actors denied; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-011,0.1,Family creation preferences,P0,Done,Atomic exactly-one-owner family bootstrap; concurrency and rollback pass; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-012,0.1,Child profile creation,P0,Done,Minimal strict child/preferences; concurrent Free quota and rollback pass; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-013,0.1,Atomic wallet Tuni initialization,P0,Done,Atomic zero wallet/Tuni; direct balance editing denied; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-014,0.1,Entitlement policy Free defaults,P0,Done,Central Free policy limits enforced at first child creation; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-015,0.1,Design tokens,P0,Done,Central tokens and 44/56/64px controls verified in current preview surfaces; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-016,0.1,Accessible components layouts,P0,Verification,Card/Input/Button/Dialog/focus/reduced-motion/axe/reflow pass; manual review pending; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-011
+TK-017,0.1,English Malay localization,P0,Done,EN/BM persistence/fallback/key parity and bilingual gallery verified; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-018,0.1,API contracts errors,P0,Done,Strict reviewed DTOs; API envelopes/request IDs; schema-derived mutation OpenAPI; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-019,0.1,Outbox worker SSE prototype,P0,Verification,Atomic outbox/replay projection/worker and parent SSE/GET fallback prototype pass; hardening pending; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-012
+TK-020,0.1,TV compatibility harness,P0,Verification,Browser keyboard/focus/safe-area at 720p/1080p pass; physical compatibility unverified; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-005
+TK-021,0.1,Physical TV investigation,P0,Draft,No physical TV/model/browser access provided; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-005
+TK-022,0.1,VPS audit,P0,Draft,No VPS host or authorized audit access provided; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-006
+TK-023,0.1,Container build staging deployment,P0,Verification,Container/Compose source prepared; Docker CLI SIGKILL; image/staging not verified; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-013
+TK-024,0.1,Test fixtures database tests,P0,Done,21 PG integration; 14 browser; live HTTP; scoped critical coverage gates pass; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
+TK-025,0.1,Backup restoration baseline,P0,Verification,Encrypted isolated synthetic foundation restore passes; real storage/retention/recovery pending; docs/verification-session-8-s02.1.md,Session 7 I05–I09,GAP-014
+TK-026,0.1,Admin authentication MFA foundation,P0,Done,Separate hashed MFA admin credential/role/lockout/idle/revoke/audit tests pass; no real admin seeded; docs/verification-session-8-s02.1.md,Session 7 I05–I09,
 TK-027,0.2,Versioned activity catalogue initial content,P0,Draft,Unverified,Session 7 I05–I09,
 TK-028,0.2,Family library child assignment,P0,Draft,Unverified,Session 7 I05–I09,
 TK-029,0.2,Daily one-time scheduling,P0,Draft,Unverified,Session 7 I05–I09,

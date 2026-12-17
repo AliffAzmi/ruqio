@@ -1,0 +1,134 @@
+
+> ruqio@0.1.0 check /Users/aliffazmi/Documents/aliff-works/ruqio
+> pnpm test && pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build
+
+
+> ruqio@0.1.0 test /Users/aliffazmi/Documents/aliff-works/ruqio
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: tests/boundaries.test.mjs
+ok 1 - tests/boundaries.test.mjs
+  ---
+  duration_ms: 463.256667
+  type: 'test'
+  ...
+# Subtest: 22 reserved domain boundaries
+ok 2 - 22 reserved domain boundaries
+  ---
+  duration_ms: 1.900958
+  type: 'test'
+  ...
+# Subtest: locale keys match
+ok 3 - locale keys match
+  ---
+  duration_ms: 1.687125
+  type: 'test'
+  ...
+# Subtest: strict TypeScript and pinned package manager
+ok 4 - strict TypeScript and pinned package manager
+  ---
+  duration_ms: 0.920083
+  type: 'test'
+  ...
+# Subtest: preview routes exist
+ok 5 - preview routes exist
+  ---
+  duration_ms: 2.219084
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 476.323709
+
+> ruqio@0.1.0 format:check /Users/aliffazmi/Documents/aliff-works/ruqio
+> prettier --check src tests messages scripts *.ts *.mjs *.json .github/workflows/ci.yml
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> ruqio@0.1.0 lint /Users/aliffazmi/Documents/aliff-works/ruqio
+> eslint . --max-warnings=0
+
+
+> ruqio@0.1.0 typecheck /Users/aliffazmi/Documents/aliff-works/ruqio
+> tsc --noEmit
+
+
+> ruqio@0.1.0 test:coverage /Users/aliffazmi/Documents/aliff-works/ruqio
+> vitest run --coverage
+
+
+ RUN  v4.1.12 /Users/aliffazmi/Documents/aliff-works/ruqio
+      Coverage enabled with v8
+
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  18:27:52
+   Duration  668ms (transform 262ms, setup 0ms, import 574ms, tests 38ms, environment 1ms)
+
+ % Coverage report from v8
+-----------------|---------|----------|---------|---------|-------------------
+File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-----------------|---------|----------|---------|---------|-------------------
+-----------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 100% ( 10/10 )
+Branches     : 100% ( 4/4 )
+Functions    : 100% ( 4/4 )
+Lines        : 100% ( 10/10 )
+================================================================================
+
+> ruqio@0.1.0 build /Users/aliffazmi/Documents/aliff-works/ruqio
+> next build && tsc --project tsconfig.worker.json
+
+   ▲ Next.js 15.5.31
+   - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 7.9s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/18) ...
+   Generating static pages (4/18)
+   Generating static pages (8/18)
+   Generating static pages (13/18)
+ ✓ Generating static pages (18/18)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                      848 B         106 kB
+├ ƒ /_not-found                            987 B         103 kB
+├ ƒ /admin                                 848 B         106 kB
+├ ƒ /api/auth/[...all]                     150 B         102 kB
+├ ƒ /api/health/live                       150 B         102 kB
+├ ƒ /api/health/ready                      150 B         102 kB
+├ ƒ /api/v1/admin/sessions                 150 B         102 kB
+├ ƒ /api/v1/admin/status                   150 B         102 kB
+├ ƒ /api/v1/children                       150 B         102 kB
+├ ƒ /api/v1/children/[id]                  150 B         102 kB
+├ ƒ /api/v1/entitlements                   150 B         102 kB
+├ ƒ /api/v1/families                       150 B         102 kB
+├ ƒ /api/v1/families/current               150 B         102 kB
+├ ƒ /api/v1/realtime                       150 B         102 kB
+├ ƒ /api/v1/realtime/stream                150 B         102 kB
+├ ƒ /kid                                   848 B         106 kB
+├ ƒ /parent                                848 B         106 kB
+├ ƒ /preview/components                    806 B         103 kB
+└ ƒ /tv                                    848 B         106 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/4b2f7014-5db44ccc6d0c8852.js  54.2 kB
+  ├ chunks/571-60ad67897cf1d470.js       45.9 kB
+  └ other shared chunks (total)          1.92 kB
+
+
+ƒ  (Dynamic)  server-rendered on demand

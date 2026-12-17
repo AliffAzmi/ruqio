@@ -7,10 +7,14 @@ const rule = {
     type: 'problem',
     schema: [],
     messages: {
+      serverImport: 'Client components cannot import server-only entry points or infrastructure.',
       privateImport: 'Import {{module}} through its public index, server or contracts entry point.',
     },
   },
   create(context) {
+    const isClient = context.sourceCode.ast.body.some(
+      (node) => node.type === 'ExpressionStatement' && node.directive === 'use client',
+    );
     const filename = context.filename.replaceAll('\\', '/');
     const ownModule = filename.match(/\/src\/modules\/([^/]+)\//)?.[1];
     function check(node, source) {
@@ -20,6 +24,13 @@ const rule = {
         : source.startsWith('.')
           ? path.resolve(path.dirname(filename), source).replaceAll('\\', '/')
           : '';
+      if (
+        isClient &&
+        (/\/src\/(?:db|server)\//.test(resolved) || /\/server(?:\.[cm]?[jt]sx?)?$/.test(resolved))
+      ) {
+        context.report({ node, messageId: 'serverImport' });
+        return;
+      }
       const target = resolved.match(/\/src\/modules\/([^/]+)(?:\/(.*))?$/);
       if (!target || target[1] === ownModule) return;
       if (target[2] && !publicEntry.test(target[2])) {

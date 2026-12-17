@@ -1,0 +1,34 @@
+
+> ruqio@0.1.0 test:e2e /Users/aliffazmi/Documents/aliff-works/ruqio
+> playwright test
+
+[WebServer] (node:36150) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36171) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]  ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+
+Running 14 tests using 3 workers
+
+(node:36178) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36179) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 tests/e2e/preview.spec.ts:35:1 › health reports liveness but refuses readiness with correlation and no-store (110ms)
+  ✓   4 tests/e2e/preview.spec.ts:49:1 › mobile previews reflow without horizontal scrolling and retain child targets (802ms)
+  ✓   3 tests/e2e/preview.spec.ts:16:1 › Malay selection persists and invalid locale cookies fall back safely (1.3s)
+  ✓   1 tests/e2e/preview.spec.ts:4:1 › all synthetic surfaces render without runtime errors (1.3s)
+  ✓   5 tests/e2e/preview.spec.ts:60:1 › TV harness focuses controls and accepts arrows, Enter and Back (618ms)
+  ✓   7 tests/e2e/preview.spec.ts:80:3 › synthetic /parent has no automated WCAG A/AA violations (1.0s)
+  ✓   6 tests/e2e/preview.spec.ts:80:3 › synthetic / has no automated WCAG A/AA violations (1.0s)
+  ✓   8 tests/e2e/preview.spec.ts:80:3 › synthetic /kid has no automated WCAG A/AA violations (962ms)
+  ✓  10 tests/e2e/preview.spec.ts:80:3 › synthetic /admin has no automated WCAG A/AA violations (971ms)
+  ✓   9 tests/e2e/preview.spec.ts:80:3 › synthetic /tv has no automated WCAG A/AA violations (985ms)
+  ✓  11 tests/e2e/preview.spec.ts:89:1 › component gallery traps modal focus, starts with cancel and restores trigger (1.3s)
+  ✓  12 tests/e2e/preview.spec.ts:121:3 › TV preview retains safe controls at 1280x720 (394ms)
+  ✓  13 tests/e2e/preview.spec.ts:121:3 › TV preview retains safe controls at 1920x1080 (404ms)
+  ✓  14 tests/e2e/preview.spec.ts:136:1 › component gallery uses Malay labels and dialog actions (418ms)
+
+  14 passed (7.4s)

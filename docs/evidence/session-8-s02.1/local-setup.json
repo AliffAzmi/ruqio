@@ -1,0 +1,7 @@
+{
+  "postgres": "17.12",
+  "tables": 20,
+  "migrations": 6,
+  "persistentLocalSetup": "verified",
+  "realAccountsSeeded": false
+}
