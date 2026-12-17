@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from 'next-intl/server';
 import { setLocale } from '@/app/actions';
 import { Button } from '@/components/foundation/button';
 import { RemoteRegion } from '@/components/experience/remote-region';
+import { PillNav } from '@/components/foundation/pill-nav';
 
 export async function Preview({ surface }: { surface?: 'parent' | 'kid' | 'tv' | 'admin' }) {
   const t = await getTranslations('common');
@@ -13,17 +14,21 @@ export async function Preview({ surface }: { surface?: 'parent' | 'kid' | 'tv' |
       <h1>{surface ? t(surface) : t('tagline')}</h1>
       <p>{t('preview')}</p>
       <p>{t('notice')}</p>
-      <nav aria-label={t('preview')} className="links">
-        {surface ? (
-          <Link href="/">{t('home')}</Link>
-        ) : (
-          (['parent', 'kid', 'tv', 'admin'] as const).map((item) => (
-            <Link key={item} href={`/${item}`}>
-              {t(item)}
-            </Link>
-          ))
-        )}
-      </nav>
+      {surface === 'kid' ? (
+        <PillNav label={t('preview')} items={[{ href: '/', label: t('home') }]} />
+      ) : (
+        <nav aria-label={t('preview')} className="links">
+          {surface ? (
+            <Link href="/">{t('home')}</Link>
+          ) : (
+            (['parent', 'kid', 'tv', 'admin'] as const).map((item) => (
+              <Link key={item} href={`/${item}`}>
+                {t(item)}
+              </Link>
+            ))
+          )}
+        </nav>
+      )}
       <form key={locale} action={setLocale} className="locale-form">
         <label htmlFor="locale">{t('language')}</label>
         <select id="locale" name="locale" defaultValue={locale}>

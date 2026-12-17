@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-17",
+  "stylesheetSource": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito:wght@400..800&display=swap",
+  "runtimeExternalRequests": false,
+  "files": [
+    {
+      "family": "Baloo 2",
+      "subset": "latin-ext",
+      "file": "baloo-2-latin-ext.woff2",
+      "source": "https://fonts.gstatic.com/s/baloo2/v23/wXKrE3kTposypRyd51bcAM4olXcLtA.woff2",
+      "sha256": "77f82a2cdec619cea53db60cf87ff74a195304e589617fbb3bbdf5c566669ee1",
+      "bytes": 27520,
+      "weights": "400–800 variable",
+      "modified": false
+    },
+    {
+      "family": "Baloo 2",
+      "subset": "latin",
+      "file": "baloo-2-latin.woff2",
+      "source": "https://fonts.gstatic.com/s/baloo2/v23/wXKrE3kTposypRyd51jcAM4olXc.woff2",
+      "sha256": "2e9420db49d01d76a7b8a38ef22ec9c45305d9f15fafa370389b7bf467658fc3",
+      "bytes": 33056,
+      "weights": "400–800 variable",
+      "modified": false
+    },
+    {
+      "family": "Nunito",
+      "subset": "latin-ext",
+      "file": "nunito-latin-ext.woff2",
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofIO-aBTMnFcQIG.woff2",
+      "sha256": "511ce967375fd2d924483d798f1086a533259fc675181f62944ec1176fe8786d",
+      "bytes": 35464,
+      "weights": "400–800 variable",
+      "modified": false
+    },
+    {
+      "family": "Nunito",
+      "subset": "latin",
+      "file": "nunito-latin.woff2",
+      "source": "https://fonts.gstatic.com/s/nunito/v32/XRXV3I6Li01BKofINeaBTMnFcQ.woff2",
+      "sha256": "20fc9b6fc618e7c3c68d3ac750a2a5dfbceb8521675458d2cea580b5693e4798",
+      "bytes": 39152,
+      "weights": "400–800 variable",
+      "modified": false
+    },
+    {
+      "family": "Baloo 2",
+      "file": "baloo2-OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/baloo2/OFL.txt",
+      "sha256": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+      "bytes": 4384,
+      "license": "SIL Open Font License 1.1",
+      "modified": false
+    },
+    {
+      "family": "Nunito",
+      "file": "nunito-OFL.txt",
+      "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/OFL.txt",
+      "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+      "bytes": 4385,
+      "license": "SIL Open Font License 1.1",
+      "modified": false
+    }
+  ]
+}

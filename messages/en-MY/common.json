@@ -17,5 +17,18 @@
   "dialogDescription": "This example does not change any family data.",
   "cancel": "Cancel",
   "confirm": "Confirm",
-  "sampleStatus": "Example status: ready."
+  "sampleStatus": "Example status: ready.",
+  "childExample": "Child style example",
+  "parentExample": "Parent style example",
+  "playfulCard": "A little adventure",
+  "visualOnly": "Visual examples only. These controls do not submit tasks or award stars.",
+  "exampleNavigation": "Example sections",
+  "primaryExample": "Primary action example",
+  "secondaryExample": "Secondary action example",
+  "positiveExample": "Positive action example",
+  "dangerExample": "Destructive action example",
+  "disabledExample": "Unavailable action example",
+  "busyExample": "Working example…",
+  "parentPrimaryExample": "Parent primary action example",
+  "reduceExampleMotion": "Reduce motion in these examples"
 }

@@ -17,5 +17,18 @@
   "dialogDescription": "Contoh ini tidak mengubah sebarang data keluarga.",
   "cancel": "Batal",
   "confirm": "Sahkan",
-  "sampleStatus": "Status contoh: sedia."
+  "sampleStatus": "Status contoh: sedia.",
+  "childExample": "Contoh gaya kanak-kanak",
+  "parentExample": "Contoh gaya ibu bapa",
+  "playfulCard": "Pengembaraan kecil",
+  "visualOnly": "Contoh visual sahaja. Kawalan ini tidak menghantar tugasan atau memberikan bintang.",
+  "exampleNavigation": "Bahagian contoh",
+  "primaryExample": "Contoh tindakan utama",
+  "secondaryExample": "Contoh tindakan sekunder",
+  "positiveExample": "Contoh tindakan positif",
+  "dangerExample": "Contoh tindakan memadam",
+  "disabledExample": "Contoh tindakan tidak tersedia",
+  "busyExample": "Contoh sedang diproses…",
+  "parentPrimaryExample": "Contoh tindakan utama ibu bapa",
+  "reduceExampleMotion": "Kurangkan gerakan dalam contoh ini"
 }

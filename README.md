@@ -11,8 +11,11 @@ Readiness deliberately remains 503. No production deployment is authorized.
 ## Local setup already performed
 
 Project-local Node 22.24.0/pnpm 10.12.4, audited exact dependencies, a real lockfile,
-PostgreSQL 17.12, 20 foundation tables and six migrations are installed. No real
-accounts or admin grants are seeded. No external service credentials are needed.
+PostgreSQL 17.12 and 20 foundation tables are installed. The canonical schema now
+has seven migrations, verified locally and on an isolated Neon branch. The active
+local dev database originally applied six; the launcher applies outstanding
+migrations on its next restart. No real accounts or admin grants are seeded.
+Local development needs no external service credentials.
 
 `scripts/pnpm-local dev` starts the private local database, applies reviewed
 migrations, runs the outbox projection and starts Next on http://127.0.0.1:3000.
@@ -36,12 +39,15 @@ and verification above were executed by the agent.
 ## Current evidence and limits
 
 See [Session 8 checkpoint](docs/verification-session-8-s02.1.md),
+[Neon verification](docs/verification-neon-session-8.md),
+[shared design foundation](docs/verification-design-session-8.md),
 [foundation contracts](docs/foundation-api.md), [task register](docs/registries/tasks.csv)
 and [gap register](docs/registries/gaps.csv). Start with AGENTS.md and docs/README.md.
 Original archives remain in sibling ../ruqio-handoffs; code/history were preserved.
 
 Local verified email/password and separate TOTP admin proof are implemented.
-Google OAuth, real email transport, actual Neon/VPS access, physical TV/manual
+Actual Neon roles, RLS, TLS and pooled reuse passed 16 checks on a synthetic Free
+branch. Google OAuth, real email transport, VPS access, physical TV/manual
 accessibility and external recovery remain unverified. No real admin provisioner
 or private admin operations are exposed. Child/device auth and gameplay await v0.2.
 
@@ -50,3 +56,7 @@ on this host and the image was not built. No container compatibility or external
 operational readiness is claimed. npm audit zero findings is not a binary or
 compliance certification. The encrypted recovery helper is a foundation drill,
 not a production backup/PITR/retention/deletion-replay system.
+
+Git remote: [AliffAzmi/ruqio](https://github.com/AliffAzmi/ruqio), configured from
+the user's supplied URL. Shared visual components follow the preserved Claude MVP
+reference; gameplay and protected data remain outside the public synthetic shells.

@@ -24,12 +24,14 @@
   --ruqio-warning: #92400e;
   --ruqio-error: #b91c1c;
   --ruqio-info: #1d4ed8;
+  --ruqio-font-display: 'Baloo 2', system-ui, sans-serif;
+  --ruqio-font-body: 'Nunito', system-ui, sans-serif;
 }
 body {
   margin: 0;
   background: var(--color-ruqio-cloud-sky);
   color: var(--color-ruqio-ink);
-  font-family: system-ui, sans-serif;
+  font-family: var(--ruqio-font-body);
   line-height: 1.5;
 }
 .preview {
@@ -46,6 +48,14 @@ h1 {
   font-weight: 700;
   line-height: 1.25;
   margin-block: 16px;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--ruqio-font-display);
+}
+.ruqio-number {
+  font-variant-numeric: tabular-nums;
 }
 .links {
   display: flex;
@@ -86,15 +96,6 @@ button {
   outline: 5px solid #ffc928;
   box-shadow: 0 0 0 8px #1b2a4a;
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
 /* Interaction sizing follows surface, independently of viewport width. */
 * {
   box-sizing: border-box;
@@ -107,10 +108,6 @@ button,
 a,
 select {
   touch-action: manipulation;
-}
-.ruqio-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 .locale-form {
   display: flex;
@@ -179,6 +176,18 @@ select {
   padding: var(--ruqio-space-6);
   margin-block: var(--ruqio-space-6);
 }
+.ruqio-card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-block: 0 var(--ruqio-space-4);
+}
+.surface-kid .ruqio-card h2 {
+  font-size: 20px;
+}
+.tv-safe .ruqio-card h2 {
+  font-size: 28px;
+}
 .ruqio-field {
   display: grid;
   gap: var(--ruqio-space-2);
@@ -210,4 +219,148 @@ dialog::backdrop {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+}
+
+/* Shared control variants; child appearance is scoped independently of viewport. */
+:root {
+  --ruqio-radius-pill: 999px;
+  --ruqio-shadow-playful: 4px 6px 0 rgb(27 42 74 / 0.13);
+  --ruqio-shadow-tactile: 0 4px 0 rgb(27 42 74 / 0.35);
+  --ruqio-motion-button: 120ms;
+}
+.ruqio-button {
+  justify-content: center;
+  gap: var(--ruqio-space-2);
+  border: 2px solid transparent;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  transition: transform var(--ruqio-motion-button) ease-out;
+}
+.ruqio-button--primary {
+  background: var(--color-ruqio-ink);
+  color: white;
+}
+.surface-kid .ruqio-button--primary {
+  background: var(--color-ruqio-gold);
+  color: var(--color-ruqio-ink);
+}
+.ruqio-button--secondary {
+  background: white;
+  color: var(--color-ruqio-ink);
+  border-color: currentColor;
+}
+.ruqio-button--positive {
+  background: var(--ruqio-success);
+  color: white;
+}
+.ruqio-button--danger {
+  background: var(--ruqio-error);
+  color: white;
+}
+.surface-kid .ruqio-button {
+  border-radius: var(--ruqio-radius-hero);
+  box-shadow: var(--ruqio-shadow-tactile);
+}
+.ruqio-button:not(:disabled):active {
+  transform: translateY(2px);
+}
+.ruqio-button:not(:disabled):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ruqio-button:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  color: var(--ruqio-inactive);
+  background: var(--ruqio-inactive-background);
+  border-color: var(--ruqio-inactive);
+  box-shadow: none;
+}
+.ruqio-button[aria-busy='true'] {
+  cursor: progress;
+}
+.ruqio-card--playful {
+  border-radius: var(--ruqio-radius-hero);
+  box-shadow: var(--ruqio-shadow-playful);
+}
+.ruqio-pill-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ruqio-space-3);
+  margin-block: var(--ruqio-space-6);
+}
+.ruqio-pill-nav a {
+  max-width: 100%;
+  background: white;
+  color: var(--color-ruqio-ink);
+  border: 2px solid var(--color-ruqio-ink);
+  border-radius: var(--ruqio-radius-pill);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.ruqio-pill-nav a[aria-current] {
+  background: var(--color-ruqio-gold);
+}
+.surface-kid.preview,
+.gallery-child {
+  background: linear-gradient(180deg, var(--color-ruqio-sky), var(--color-ruqio-cloud-sky));
+  border-radius: var(--ruqio-radius-hero);
+}
+.surface-kid :focus-visible {
+  outline: 5px solid var(--color-ruqio-gold);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px var(--color-ruqio-ink);
+}
+.gallery-child {
+  padding: var(--ruqio-space-6);
+  margin-block: var(--ruqio-space-6);
+}
+.gallery-child > h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.gallery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--ruqio-space-4);
+}
+.motion-preference {
+  display: flex;
+  align-items: center;
+  gap: var(--ruqio-space-3);
+  min-height: var(--ruqio-target-parent);
+}
+.motion-preference input {
+  flex: 0 0 auto;
+  width: var(--ruqio-target-parent);
+  height: var(--ruqio-target-parent);
+  accent-color: var(--color-ruqio-ink);
+}
+[data-motion='reduce'],
+[data-motion='reduce'] *,
+[data-motion='reduce'] *::before,
+[data-motion='reduce'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+[data-motion='reduce'] .ruqio-button:active {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ruqio-button:active {
+    transform: none;
+  }
 }

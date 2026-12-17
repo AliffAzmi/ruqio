@@ -1,0 +1,45 @@
+
+> ruqio@0.1.0 build /private/tmp/ruqio-s08-design-q8qi6zch
+> next build && tsc --project tsconfig.worker.json
+
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 6.4s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/18) ...
+   Generating static pages (4/18)
+   Generating static pages (8/18)
+   Generating static pages (13/18)
+ ✓ Generating static pages (18/18)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ƒ /                                      845 B         107 kB
+├ ƒ /_not-found                            993 B         104 kB
+├ ƒ /admin                                 845 B         107 kB
+├ ƒ /api/auth/[...all]                     151 B         103 kB
+├ ƒ /api/health/live                       151 B         103 kB
+├ ƒ /api/health/ready                      151 B         103 kB
+├ ƒ /api/v1/admin/sessions                 151 B         103 kB
+├ ƒ /api/v1/admin/status                   151 B         103 kB
+├ ƒ /api/v1/children                       151 B         103 kB
+├ ƒ /api/v1/children/[id]                  151 B         103 kB
+├ ƒ /api/v1/entitlements                   151 B         103 kB
+├ ƒ /api/v1/families                       151 B         103 kB
+├ ƒ /api/v1/families/current               151 B         103 kB
+├ ƒ /api/v1/realtime                       151 B         103 kB
+├ ƒ /api/v1/realtime/stream                151 B         103 kB
+├ ƒ /kid                                   845 B         107 kB
+├ ƒ /parent                                845 B         107 kB
+├ ƒ /preview/components                  1.01 kB         108 kB
+└ ƒ /tv                                    845 B         107 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/104f1d81-4ced91c3df12b705.js  54.2 kB
+  ├ chunks/432-839f09c329de7db1.js         47 kB
+  └ other shared chunks (total)           1.9 kB
+
+
+ƒ  (Dynamic)  server-rendered on demand

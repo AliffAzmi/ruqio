@@ -1,0 +1,39 @@
+
+> ruqio@0.1.0 test:e2e /private/tmp/ruqio-s08-design-q8qi6zch
+> playwright test
+
+[WebServer] (node:44021) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:44033) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer]  ⚠ "next start" does not work with "output: standalone" configuration. Use "node .next/standalone/server.js" instead.
+
+Running 19 tests using 3 workers
+
+(node:44043) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44041) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:44042) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/e2e/design-foundation.spec.ts:4:1 › approved fonts load locally without third-party browser requests (897ms)
+  ✓   4 tests/e2e/design-foundation.spec.ts:88:1 › busy and unavailable controls stay disabled and section links keep native navigation (482ms)
+  ✓   5 tests/e2e/design-foundation.spec.ts:107:1 › system OR local example preference removes motion and pressed movement (760ms)
+  ✓   2 tests/e2e/design-foundation.spec.ts:33:3 › shared child variants retain contrast, sizing and reflow in ms-MY (2.6s)
+  ✓   1 tests/e2e/design-foundation.spec.ts:33:3 › shared child variants retain contrast, sizing and reflow in en-MY (2.7s)
+  ✓   8 tests/e2e/preview.spec.ts:35:1 › health reports liveness but refuses readiness with correlation and no-store (171ms)
+  ✓   6 tests/e2e/preview.spec.ts:4:1 › all synthetic surfaces render without runtime errors (962ms)
+  ✓   9 tests/e2e/preview.spec.ts:49:1 › mobile previews reflow without horizontal scrolling and retain child targets (560ms)
+  ✓   7 tests/e2e/preview.spec.ts:16:1 › Malay selection persists and invalid locale cookies fall back safely (841ms)
+  ✓  10 tests/e2e/preview.spec.ts:60:1 › TV harness focuses controls and accepts arrows, Enter and Back (953ms)
+  ✓  11 tests/e2e/preview.spec.ts:80:3 › synthetic / has no automated WCAG A/AA violations (1.3s)
+  ✓  12 tests/e2e/preview.spec.ts:80:3 › synthetic /parent has no automated WCAG A/AA violations (1.4s)
+  ✓  13 tests/e2e/preview.spec.ts:80:3 › synthetic /kid has no automated WCAG A/AA violations (1.2s)
+  ✓  14 tests/e2e/preview.spec.ts:80:3 › synthetic /tv has no automated WCAG A/AA violations (1.1s)
+  ✓  15 tests/e2e/preview.spec.ts:80:3 › synthetic /admin has no automated WCAG A/AA violations (1.2s)
+  ✓  17 tests/e2e/preview.spec.ts:121:3 › TV preview retains safe controls at 1280x720 (449ms)
+  ✓  18 tests/e2e/preview.spec.ts:121:3 › TV preview retains safe controls at 1920x1080 (490ms)
+  ✓  16 tests/e2e/preview.spec.ts:89:1 › component gallery traps modal focus, starts with cancel and restores trigger (1.4s)
+  ✓  19 tests/e2e/preview.spec.ts:136:1 › component gallery uses Malay labels and dialog actions (644ms)
+
+  19 passed (10.5s)
