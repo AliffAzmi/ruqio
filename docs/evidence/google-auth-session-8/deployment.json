@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "42bb5be838fccb6a209a82ce764ec72037f59ddc",
+  "archiveSha256": "6680c932061d58da277aa93e0615121f14588c6a0ce8ffbc56168df7729a3533",
+  "activated": true,
+  "identityMode": "google-testing",
+  "applicationDataApisEnabled": false,
+  "readiness": 503,
+  "routeChecks": {
+    "/": 200,
+    "/auth/sign-in": 200,
+    "/api/auth/get-session": 200,
+    "/api/health/ready": 503,
+    "/api/v1/families/current": 503,
+    "/api/auth/list-accounts": 404,
+    "/preview/components": 404
+  },
+  "googleAuthorizationInitiationVerified": true,
+  "actualGoogleConsentVerified": false,
+  "existingCoreServicesUnchanged": true,
+  "serviceUnitUnchanged": true,
+  "nginxChanged": false
+}

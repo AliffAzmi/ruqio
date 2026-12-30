@@ -72,3 +72,33 @@ failed one browser locator: the revised preview notice also contained the words
 “engineering preview”, so a substring text locator became ambiguous. Nineteen
 other browser cases passed. Corrected the preview-label locator to exact matching;
 a fresh final-source run is required before release. No failed artifact was deployed.
+
+## Deployed checkpoint — 2026-12-30
+
+Final source `42bb5be838fccb6a209a82ce764ec72037f59ddc` passed
+[Linux CI 52752006391](https://github.com/AliffAzmi/ruqio/actions/runs/52752006391):
+31 PG integration, 16 unit, 20 browser checks, structural checks, build, live HTTP,
+container and standalone artifact smoke. The inspected archive SHA-256 is
+`6680c932061d58da277aa93e0615121f14588c6a0ce8ffbc56168df7729a3533`.
+
+The exact artifact and Google-only runtime configuration are now active on the
+dedicated Ruqio service. Origin checks verified anonymous session 200/no-store,
+Google authorization initiation with the canonical callback/basic scopes/PKCE and
+secure state cookie, foreign-origin denial, password/account-token route closure,
+family/data 503, gallery 404 and readiness 503. Existing core services, service
+unit and Nginx were preserved. Prior release remains available for rollback.
+The package's default accountAccessEnabled=false describes its unconfigured
+foundation; this deployment explicitly opts into only the ENG-012 identity slice.
+
+Public browser verification opened https://ruqio.aliffazmi.com/auth/sign-in over
+normal HTTPS and visibly rendered the Malay parent heading and Google button,
+preserving the user's selected locale. Actual Google user consent/callback and
+live logout verification are still pending user interaction. No claim of complete
+Google sign-in, parent onboarding, gameplay or S08 sign-off is made. Next session
+starts with that live consent/session/logout check, then reviews parent onboarding
+within the existing foundation scope. Other deferred gates remain on hold.
+
+A stalled GitHub CLI artifact download was stopped. The same CI artifact was
+retrieved with bounded macOS curl requests and normal certificate validation,
+without forwarding GitHub credentials to artifact storage. No failed CI artifact
+was deployed and the user's local dev build was left untouched.
