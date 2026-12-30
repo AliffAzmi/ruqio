@@ -69,3 +69,8 @@ sites and host/global runtimes. Current account APIs stay gated until real exter
 identity is verified. Finish hostname/deployment, then Google sign-in; other
 blockers are on hold, not resolved. Host lifecycle risks and S08 evidence remain
 explicit; user authorization is not proof that they are remediated.
+
+Actual direct-host checkpoint: docs/verification-production-foundation-session-8.md.
+The synthetic preview is deployed; external auth remains closed. Preserve the
+Ruqio-only TLS/renewal configuration and do not claim hard memory enforcement
+on this host. Remaining host/recovery risks are deferred, not resolved.

@@ -44,3 +44,8 @@ are preserved; use the current gap/task registers for readiness.
 Latest infrastructure checkpoint: [read-only VPS audit](verification-vps-session-8.md)
 and [ENG-010](decisions/ENG-010-shared-vps-audit.md). Audit/access is resolved;
 actual host readiness remains a deployment gate. Host-specific evidence stays private.
+
+Direct-host foundation: [deployment checkpoint](verification-production-foundation-session-8.md)
+records the authorized public engineering preview. Readiness and protected APIs
+remain closed; this supersedes earlier deployment-blocked status only for that
+limited scope. Google authentication is the next active item.

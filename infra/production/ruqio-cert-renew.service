@@ -1,0 +1,9 @@
+[Unit]
+Description=Renew only Ruqio's isolated TLS certificate
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/bin/certbot renew --non-interactive --quiet --config-dir /etc/ruqio/acme --work-dir /var/lib/ruqio-acme-work --logs-dir /var/log/ruqio-acme --deploy-hook /opt/ruqio/ops/reload-nginx.sh
