@@ -1,0 +1,20 @@
+{
+  "target": "preflight",
+  "checkedAt": "2026-12-30T12:31:34.747Z",
+  "tls": {
+    "encrypted": true,
+    "authorized": true
+  },
+  "role": {
+    "current_user": "ruqio_auth",
+    "rolsuper": false,
+    "rolbypassrls": false
+  },
+  "crossSchemaDenied": true,
+  "passwordQueryTextMatches": 0,
+  "pass": true,
+  "tables": 20,
+  "migrations": 7,
+  "initialUsers": 0,
+  "initialChildren": 0
+}

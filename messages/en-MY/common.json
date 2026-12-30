@@ -1,7 +1,7 @@
 {
   "tagline": "Little deeds. Big growth.",
   "preview": "Engineering preview",
-  "notice": "This starter contains no accounts, child records or gameplay.",
+  "notice": "This engineering preview has no family setup or child gameplay.",
   "parent": "Parent",
   "kid": "Child",
   "tv": "TV",
@@ -30,5 +30,12 @@
   "disabledExample": "Unavailable action example",
   "busyExample": "Working example…",
   "parentPrimaryExample": "Parent primary action example",
-  "reduceExampleMotion": "Reduce motion in these examples"
+  "reduceExampleMotion": "Reduce motion in these examples",
+  "parentSignIn": "Parent sign-in",
+  "authPreviewNotice": "Sign-in is being verified. Family setup and child gameplay are not available yet.",
+  "signedInAs": "Signed in as {email}",
+  "signOut": "Sign out",
+  "continueGoogle": "Continue with Google",
+  "authFailed": "Sign-in could not be completed. Please try again.",
+  "authUnavailable": "Google sign-in is not available yet."
 }

@@ -49,3 +49,8 @@ Direct-host foundation: [deployment checkpoint](verification-production-foundati
 records the authorized public engineering preview. Readiness and protected APIs
 remain closed; this supersedes earlier deployment-blocked status only for that
 limited scope. Google authentication is the next active item.
+
+Google identity work: [implementation and evidence](verification-google-auth-session-8.md)
+and [ENG-012](decisions/ENG-012-google-only-external-identity.md). External identity
+is separate from the gated application/data runtime; provider success needs its
+own live verification.

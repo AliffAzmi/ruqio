@@ -1,7 +1,7 @@
 {
   "tagline": "Amalan kecil, perubahan besar.",
   "preview": "Pratonton kejuruteraan",
-  "notice": "Repositori permulaan ini tidak mengandungi akaun, rekod kanak-kanak atau permainan.",
+  "notice": "Pratonton kejuruteraan ini belum menyediakan persediaan keluarga atau permainan anak.",
   "parent": "Ibu bapa",
   "kid": "Kanak-kanak",
   "tv": "TV",
@@ -30,5 +30,12 @@
   "disabledExample": "Contoh tindakan tidak tersedia",
   "busyExample": "Contoh sedang diproses…",
   "parentPrimaryExample": "Contoh tindakan utama ibu bapa",
-  "reduceExampleMotion": "Kurangkan gerakan dalam contoh ini"
+  "reduceExampleMotion": "Kurangkan gerakan dalam contoh ini",
+  "parentSignIn": "Log masuk ibu bapa",
+  "authPreviewNotice": "Log masuk sedang disahkan. Persediaan keluarga dan permainan anak belum tersedia.",
+  "signedInAs": "Log masuk sebagai {email}",
+  "signOut": "Log keluar",
+  "continueGoogle": "Teruskan dengan Google",
+  "authFailed": "Log masuk tidak dapat diselesaikan. Sila cuba lagi.",
+  "authUnavailable": "Log masuk Google belum tersedia."
 }

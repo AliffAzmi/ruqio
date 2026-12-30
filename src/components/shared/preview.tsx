@@ -29,6 +29,7 @@ export async function Preview({ surface }: { surface?: 'parent' | 'kid' | 'tv' |
           )}
         </nav>
       )}
+      {surface === 'parent' && <Link href="/auth/sign-in">{t('parentSignIn')}</Link>}
       <form key={locale} action={setLocale} className="locale-form">
         <label htmlFor="locale">{t('language')}</label>
         <select id="locale" name="locale" defaultValue={locale}>

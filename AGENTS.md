@@ -74,3 +74,9 @@ Actual direct-host checkpoint: docs/verification-production-foundation-session-8
 The synthetic preview is deployed; external auth remains closed. Preserve the
 Ruqio-only TLS/renewal configuration and do not claim hard memory enforcement
 on this host. Remaining host/recovery risks are deferred, not resolved.
+
+Google identity slice: read ENG-012 and docs/verification-google-auth-session-8.md.
+Keep external identity opt-in separate from getRuntime application gates. Only
+reviewed Google/session/logout auth endpoints may open; no extra scopes or client
+tokens, password transport fallback, provider-token retention or real admin grants.
+Testing consent audience is not a broad OAuth app launch.

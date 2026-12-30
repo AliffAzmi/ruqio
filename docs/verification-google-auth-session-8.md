@@ -1,0 +1,60 @@
+# Session 8 — Google identity implementation checkpoint
+
+2026-12-30. Implementation and provider setup continue under ENG-012. External
+Google callback/user consent and deployment verification are still pending at this
+checkpoint. Public foundation remains the previously verified release until its
+replacement artifact passes Linux CI and activation checks.
+
+## Implemented
+
+- Google-only identity factory; verified Google/local email linking, secure cookies,
+  explicit origin/CSRF/state/PKCE protection and no provider-token/photo retention.
+- Separate opt-in external auth runtime; restricted pooled Singapore TLS URL and
+  credential validation. Existing application/data APIs remain local/test only.
+- Strict external auth endpoint allowlist and initiation body; clients cannot request
+  extra Google scopes, offline access, direct ID-token sign-in or foreign redirects.
+- Parent EN/BM sign-in/status/logout page and safe generic errors. The parent preview
+  links to it. Without configuration it renders an unavailable state, not mock login.
+
+## Verified locally
+
+30 real PostgreSQL integration cases pass: the earlier 23 foundation tests plus
+seven Google/HTTP tests using synthetic signed provider responses and the actual
+Better Auth callback/Drizzle adapter. Cases cover state/cookie rejection, replay,
+verified sign-in/linking, denial of unverified emails, discarded provider tokens,
+password-route closure, external endpoint/DTO/origin restrictions and fail-closed
+configuration. This is not a successful live Google sign-in claim.
+
+16 unit cases pass, including four Google configuration/DTO cases. Scoped unit
+coverage is 100% lines/branches. The unchanged existing critical integration
+coverage scope reports 98.34% lines and 96.51% branches; it is not whole-product
+or whole-authentication coverage. Nine structural/release archive tests, formatting,
+lint and strict types pass locally. Linux build/browser/release evidence is pending.
+The user's running dev build and .next directory were not rebuilt or stopped.
+
+## Provider and database setup
+
+A dedicated Ruqio Google Cloud project and restricted web OAuth client are created.
+Only the canonical production Google callback URI is registered. Consent is External
+in Testing mode with one approved test user. Contact/policy/credential permissions
+were explicitly approved in this chat. No billing or additional Google API access
+was activated. Credentials are held only in ignored owner-only .local/google-auth;
+the generated download was moved there without altering unrelated Downloads files.
+
+A separate Free PostgreSQL 17 project in Singapore uses fixed 0.25 CU bounds.
+Canonical migration replay and initial zero users/children were verified on both
+an isolated preflight child and the empty production baseline. Auth-role clients
+have verified TLS, no superuser/BYPASSRLS and cannot read child tables. No active
+role password matches recorded query text. Sanitized preflight/production evidence
+is in docs/evidence/google-auth-session-8. Host receives only auth runtime credentials.
+
+An incorrect first provisioning call created an unused empty default-region project.
+No migrations or user data were put there. The user explicitly approved deleting
+that exact project, and deletion completed; the correct Singapore target and prior
+synthetic verification project are preserved. No paid resource was activated.
+
+## Remaining scope
+
+Actual user sign-in/consent, logout/session revocation and deployed HTTPS checks
+remain pending. Real email, recovery/host hardening, physical accessibility/TV and
+other previously deferred gates remain open. No child gameplay or S08 sign-off.

@@ -13,6 +13,22 @@ test('all synthetic surfaces render without runtime errors', async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
+test('parent sign-in remains unavailable without explicit external identity configuration', async ({
+  page,
+}) => {
+  await page.goto('/auth/sign-in');
+  await expect(page.getByRole('heading', { name: 'Parent sign-in' })).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Google sign-in is not available yet.');
+  await expect(page.getByRole('button', { name: 'Continue with Google' })).toHaveCount(0);
+  expect(
+    (
+      await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze()
+    ).violations,
+  ).toEqual([]);
+});
+
 test('Malay selection persists and invalid locale cookies fall back safely', async ({
   page,
   context,
