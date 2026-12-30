@@ -318,4 +318,21 @@ describe('Google identity: real callback/PG with synthetic provider transport', 
         .rowCount,
     ).toBe(0);
   });
+  it('delivers reset mail only through the local transport and refuses Google-mode mail fallback', async () => {
+    const email = 'mail-boundary@example.test';
+    await localIdentity.api.signUpEmail({
+      body: { email, password: 'Synthetic-password-904', name: 'Synthetic parent' },
+    });
+    await localIdentity.api.requestPasswordReset({
+      body: { email, redirectTo: `${origin}/auth/sign-in` },
+    });
+    expect(mail.some((message) => message.to === email && message.kind === 'reset')).toBe(true);
+    const sent = mail.length;
+    await expect(
+      identity.api.sendVerificationEmail({
+        body: { email, callbackURL: `${origin}/auth/sign-in` },
+      }),
+    ).rejects.toThrow('Email transport unavailable');
+    expect(mail).toHaveLength(sent);
+  });
 });

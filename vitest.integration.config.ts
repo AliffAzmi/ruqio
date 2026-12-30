@@ -19,6 +19,7 @@ export default defineConfig({
         'src/server/workflows/*.ts',
         'src/db/transaction.ts',
         'src/modules/identity/infrastructure/actors.ts',
+        'src/modules/identity/infrastructure/create-auth.ts',
         'src/modules/admin/infrastructure/admin-auth.ts',
         'src/worker/outbox.ts',
         'src/modules/entitlements/index.ts',

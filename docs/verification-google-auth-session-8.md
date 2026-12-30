@@ -18,8 +18,8 @@ replacement artifact passes Linux CI and activation checks.
 
 ## Verified locally
 
-30 real PostgreSQL integration cases pass: the earlier 23 foundation tests plus
-seven Google/HTTP tests using synthetic signed provider responses and the actual
+31 real PostgreSQL integration cases pass: the earlier 23 foundation tests plus
+eight Google/HTTP tests using synthetic signed provider responses and the actual
 Better Auth callback/Drizzle adapter. Cases cover state/cookie rejection, replay,
 verified sign-in/linking, denial of unverified emails, discarded provider tokens,
 password-route closure, external endpoint/DTO/origin restrictions and fail-closed
@@ -58,3 +58,17 @@ synthetic verification project are preserved. No paid resource was activated.
 Actual user sign-in/consent, logout/session revocation and deployed HTTPS checks
 remain pending. Real email, recovery/host hardening, physical accessibility/TV and
 other previously deferred gates remain open. No child gameplay or S08 sign-off.
+
+## Additional identity coverage and first Linux result
+
+A focused identity-factory coverage run initially measured 87.5% branches, below
+the 90% critical target. Added real local reset-delivery and Google-mode no-mail
+fallback assertions; the factory now measures 100% lines/branches/functions across
+31 integration cases. Added that factory to the permanent integration coverage
+scope. This replaces the earlier statement that its coverage was outside the scope.
+
+Linux CI run 52751301664 passed build, container smoke and integration checks but
+failed one browser locator: the revised preview notice also contained the words
+“engineering preview”, so a substring text locator became ambiguous. Nineteen
+other browser cases passed. Corrected the preview-label locator to exact matching;
+a fresh final-source run is required before release. No failed artifact was deployed.

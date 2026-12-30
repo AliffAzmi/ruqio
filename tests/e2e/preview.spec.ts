@@ -7,7 +7,7 @@ test('all synthetic surfaces render without runtime errors', async ({ page }) =>
   for (const route of ['/', '/parent', '/kid', '/tv', '/admin']) {
     await page.goto(route);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(page.getByText('Engineering preview')).toBeVisible();
+    await expect(page.getByText('Engineering preview', { exact: true })).toBeVisible();
     await expect(page.getByRole('button')).toHaveCount(1);
   }
   expect(errors).toEqual([]);
