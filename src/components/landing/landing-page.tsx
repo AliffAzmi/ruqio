@@ -1,9 +1,9 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { setLocale } from '@/app/actions';
 import { Button } from '@/components/foundation/button';
 import { Wordmark } from '@/components/brand/wordmark';
-import { AdventureIllustration } from './adventure-illustration';
 import styles from './landing.module.css';
 
 export async function LandingPage() {
@@ -15,32 +15,34 @@ export async function LandingPage() {
       <a href="#main" className={styles.skip}>
         {t('landingSkip')}
       </a>
-      <header className={styles.header}>
-        <Link href="/" className={styles.logo} aria-label={t('home')}>
-          <Wordmark />
-        </Link>
-        <nav aria-label={t('landingNavigation')} className={styles.nav}>
-          <a href="#how-it-works">{t('landingHow')}</a>
-          <a href="#for-families">{t('landingFamilies')}</a>
-          <a href="#questions">{t('landingQuestions')}</a>
-        </nav>
-        <div className={styles.headerActions}>
-          <form action={setLocale}>
-            <input type="hidden" name="locale" value={otherLocale} />
-            <Button
-              type="submit"
-              tone="secondary"
-              className={styles.locale}
-              aria-label={t('landingSwitchLanguage')}
-            >
-              {locale === 'ms-MY' ? 'EN' : 'BM'}
-            </Button>
-          </form>
-          <Link href="/auth/sign-in" className={styles.signIn}>
-            {t('landingSignIn')}
+      <div className={styles.headerBar}>
+        <header className={styles.header}>
+          <Link href="/" className={styles.logo} aria-label={t('home')}>
+            <Wordmark />
           </Link>
-        </div>
-      </header>
+          <nav aria-label={t('landingNavigation')} className={styles.nav}>
+            <a href="#how-it-works">{t('landingHow')}</a>
+            <a href="#for-families">{t('landingFamilies')}</a>
+            <a href="#questions">{t('landingQuestions')}</a>
+          </nav>
+          <div className={styles.headerActions}>
+            <form action={setLocale}>
+              <input type="hidden" name="locale" value={otherLocale} />
+              <Button
+                type="submit"
+                tone="secondary"
+                className={styles.locale}
+                aria-label={t('landingSwitchLanguage')}
+              >
+                {locale === 'ms-MY' ? 'EN' : 'BM'}
+              </Button>
+            </form>
+            <Link href="/auth/sign-in" className={styles.signIn}>
+              {t('landingSignIn')}
+            </Link>
+          </div>
+        </header>
+      </div>
       <main id="main" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="landing-title">
           <div className={styles.heroCopy}>
@@ -61,13 +63,52 @@ export async function LandingPage() {
             </div>
             <p className={styles.heroNote}>{t('landingHeroNote')}</p>
           </div>
-          <figure className={styles.adventure}>
-            <AdventureIllustration />
-            <figcaption>
-              <strong>{t('landingSceneCaption')}</strong>
-              <span>{t('landingIllustrationNote')}</span>
-            </figcaption>
+          <figure className={styles.heroFigure}>
+            <Image
+              src="/illustrations/landing-v2/family-hero-v1.webp"
+              width={1280}
+              height={853}
+              alt={t('landingHeroAlt')}
+              className={styles.heroImage}
+              priority
+              unoptimized
+            />
           </figure>
+        </section>
+        <section
+          id="for-families"
+          className={`${styles.section} ${styles.activitySection}`}
+          aria-labelledby="activity-title"
+        >
+          <div className={styles.activityHeading}>
+            <span className={styles.kicker}>{t('landingCardsKicker')}</span>
+            <h2 id="activity-title">{t('landingCardsTitle')}</h2>
+            <p>{t('landingCardsIntro')}</p>
+          </div>
+          <div className={styles.activityGrid}>
+            {['reading', 'helping', 'growing'].map((kind, index) => (
+              <details className={styles.activityCard} key={kind}>
+                <summary className={styles.cardSummary}>
+                  <Image
+                    src={`/illustrations/landing-v2/${kind}-card-v1.webp`}
+                    alt=""
+                    width={600}
+                    height={600}
+                    className={styles.cardImage}
+                    unoptimized
+                  />
+                  <h3>{t(`landingCard${index + 1}Title`)}</h3>
+                  <p>{t(`landingCard${index + 1}Body`)}</p>
+                  <span className={styles.cardToggle}>
+                    {t('landingTryIdea')} <span aria-hidden="true">+</span>
+                  </span>
+                </summary>
+                <div className={styles.cardIdea}>
+                  <p>{t(`landingCard${index + 1}Idea`)}</p>
+                </div>
+              </details>
+            ))}
+          </div>
         </section>
         <section id="how-it-works" className={styles.section} aria-labelledby="how-title">
           <div className={styles.sectionHeading}>
@@ -83,34 +124,6 @@ export async function LandingPage() {
                 <p>{t(`landingStep${number}Body`)}</p>
               </article>
             ))}
-          </div>
-        </section>
-        <section id="for-families" className={styles.familySection} aria-labelledby="family-title">
-          <aside className={styles.familyNote} aria-labelledby="family-note-title">
-            <p className={styles.noteLabel}>{t('landingNoteLabel')}</p>
-            <h3 id="family-note-title">{t('landingNoteTitle')}</h3>
-            <ul>
-              {[1, 2, 3].map((number) => (
-                <li key={number}>
-                  <strong>{t(`landingNote${number}Title`)}</strong>
-                  <p>{t(`landingNote${number}Body`)}</p>
-                </li>
-              ))}
-            </ul>
-            <p className={styles.noteClosing}>{t('landingNoteClosing')}</p>
-          </aside>
-          <div className={styles.familyCopy}>
-            <span className={styles.kicker}>{t('landingFamilyKicker')}</span>
-            <h2 id="family-title">{t('landingFamilyTitle')}</h2>
-            <p>{t('landingFamilyBody')}</p>
-            <ul>
-              {['landingFamilyPoint1', 'landingFamilyPoint2', 'landingFamilyPoint3'].map((key) => (
-                <li key={key}>{t(key)}</li>
-              ))}
-            </ul>
-            <a href="#questions" className={styles.textLink}>
-              {t('landingMoreQuestions')} <span aria-hidden="true">→</span>
-            </a>
           </div>
         </section>
         <section

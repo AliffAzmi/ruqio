@@ -12,6 +12,7 @@ Follow latest confirmed decisions and superseding ADRs, then PRD, technical spec
 - This starter exposes only public synthetic preview shells. Never add protected data to them before actor authorization is implemented.
 
 ## S02 handoff
+
 Read docs/README.md and docs/source-gaps.md before work. Numbered documents are reconstructed summaries; source snapshots are historical, not authority over later decisions. Registry tasks are Draft, not ready or done. Never invent missing historical ADRs, acceptance IDs or schema details. Record new decisions with distinct IDs and source references. Resolve significant conflicts before affected code; routine choices may proceed with documented rationale. Start with CODEX-START.md.
 
 ## Current local execution
@@ -102,6 +103,15 @@ Kinderly (https://kinderly.my/) is the user's preferred local reference for butt
 hierarchy, spacing and layout. UrusFamily is the verified direct Malaysian family
 app reference. Study principles; copy no wording, assets, page structure, claims
 or business rules. Keep rounded functional actions where useful, but avoid badge
-pills, decorative icon clusters, fake app chrome, floating cards and clutter.
+pills, decorative icon clusters, fake app chrome and clutter. Illustrated activity
+cards are explicitly requested in the latest feedback; use them with purpose,
+not as a repeated decorative layout throughout the page.
 Use open sections, clear parent value, specific family situations and honest
 availability. Parent-page work stays paused until landing review is accepted.
+
+Latest landing revision: keep the desktop menu fixed with anchor offsets. Use an
+original soft 3D family scene and a consistent matching illustration set for the
+reading/helping/caring cards. Preserve the two-leaf Wordmark. Cards may lift on
+hover, but content must work by keyboard/touch and respect reduced motion.
+See docs/evidence/landing-graphics for asset provenance and prompts; these are
+local-review assets. Parent-page work remains paused and no publishing is authorized.

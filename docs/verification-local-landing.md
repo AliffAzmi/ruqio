@@ -82,3 +82,39 @@ Final local rerun includes the loaded-logo regression: all six landing cases
 passed, followed by formatting, zero-warning lint and strict type checks. The
 updated preview was inspected visually in Chrome. Changes remain only on the
 local feat/local-landing-page branch; no push or deployment occurred.
+
+## Fixed desktop menu, family hero and illustrated cards
+
+Latest user feedback supersedes the earlier removal of all floating cards. Added
+one purposeful activity-card section with original matching soft 3D art; replaced
+the map hero with a family reading/tidying scene. Header/footer keep the same
+Blooming Seed two-leaf asset. The desktop menu is fixed at 1024px+, with content
+and section-anchor offsets. Mobile stays in natural flow.
+
+Actually hovered Kinderly's Preschool card in Chrome: slight lift, image scale
+and deeper shadow observed. Local adaptation uses 6px lift, 1.06 scale, 200ms
+motion, keyboard parity and reduced-motion alternatives. Cards disclose a practical
+idea through native details; touch and keyboard work without hover. EN/BM content
+now uses everyday examples and room for imperfect routines. No product rules,
+authentication, parent page, gameplay or availability gates changed.
+
+Four original image_gen illustrations were visually reviewed and converted to
+transparent WebP (469,276 bytes combined). Prompts, source/output hashes,
+dimensions and local-review status are recorded under docs/evidence/landing-graphics.
+Competitor imagery/wording was not copied; no external image/font requests added.
+The original Claude source and older scenic illustration component are preserved.
+
+Validation: nine targeted browser cases passed against the live loopback dev
+server. Coverage includes original six landing cases plus desktop fixed-menu and
+anchor clearance, actual hover transforms/native keyboard disclosure, touch and
+reduced motion. Existing cases scan EN/BM and 320/768/1440 layouts with automated
+WCAG A/AA checks, 44px controls, loaded logo and local-only resources. FAQ selectors
+were scoped to #questions now that activity cards also use details. Lint and strict
+TypeScript pass. Initial sandbox Chromium launch was blocked by macOS; rerunning
+with permission to launch the same isolated local test browser passed all nine.
+
+Manual Chrome review inspected both language heroes and the three-card section,
+hovered the local middle card, opened/closed its idea, and confirmed the fixed
+header while scrolled. The local preview is left at the English hero for review.
+Changes remain on feat/local-landing-page only; no push, deployment or parent-page
+work occurred. This remains a local design checkpoint, not S08 release approval.

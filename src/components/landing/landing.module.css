@@ -1,7 +1,6 @@
 .landing {
   --landing-muted: #53627f;
   --landing-line: #d6e6f5;
-  --landing-paper: #fffaf0;
   background: white;
   color: var(--color-ruqio-ink);
   font-size: 16px;
@@ -149,31 +148,6 @@
   color: var(--landing-muted);
   margin-top: 24px;
 }
-.adventure {
-  margin: 0;
-  min-width: 0;
-}
-.adventure > svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 28px 28px 8px 8px;
-}
-.adventure figcaption {
-  padding-top: 16px;
-  line-height: 1.6;
-}
-.adventure figcaption strong {
-  display: block;
-  font-size: 14px;
-  font-weight: 700;
-}
-.adventure figcaption span {
-  display: block;
-  margin-top: 4px;
-  color: var(--landing-muted);
-  font-size: 11px;
-}
 .section {
   max-width: 1200px;
   margin: auto;
@@ -197,8 +171,7 @@
   letter-spacing: -0.5px;
   margin: 12px 0 16px;
 }
-.sectionHeading p,
-.familyCopy > p {
+.sectionHeading p {
   color: var(--landing-muted);
   line-height: 1.8;
 }
@@ -228,78 +201,6 @@
   font-size: 15px;
   line-height: 1.8;
   margin: 0;
-}
-.familySection {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px 40px 80px;
-  align-items: center;
-  scroll-margin-top: 24px;
-}
-.familyNote {
-  background: var(--landing-paper);
-  border-left: 4px solid var(--color-ruqio-gold);
-  padding: 36px;
-}
-.noteLabel {
-  color: var(--landing-muted);
-  font-size: 13px;
-  margin: 0 0 8px;
-}
-.familyNote h3 {
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 0 0 24px;
-}
-.familyNote ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.familyNote li {
-  padding: 16px 0;
-  border-top: 1px solid #e6decc;
-}
-.familyNote strong {
-  font-size: 16px;
-  font-weight: 800;
-}
-.familyNote li p {
-  color: var(--landing-muted);
-  font-size: 14px;
-  line-height: 1.7;
-  margin: 4px 0 0;
-}
-.noteClosing {
-  font-size: 13px;
-  color: var(--ruqio-success);
-  font-weight: 800;
-  margin: 24px 0 0;
-}
-.familyCopy ul {
-  padding-inline-start: 20px;
-  display: grid;
-  gap: 16px;
-  margin: 24px 0;
-}
-.familyCopy li {
-  font-size: 15px;
-  padding-inline-start: 4px;
-}
-.familyCopy li::marker {
-  color: var(--ruqio-success);
-}
-.textLink {
-  background: none;
-  color: var(--color-ruqio-ink);
-  border: 0;
-  padding-inline: 0;
-  gap: 10px;
-  font-weight: 800;
 }
 .faqSection {
   padding-top: 24px;
@@ -414,9 +315,6 @@
   .secondary {
     padding-inline: 18px;
   }
-  .familySection {
-    gap: 40px;
-  }
   .faqSection {
     gap: 40px;
   }
@@ -462,11 +360,6 @@
   .intro {
     font-size: 16px;
   }
-  .adventure {
-    max-width: 480px;
-    width: 100%;
-    margin: auto;
-  }
   .section {
     padding: 48px 24px;
   }
@@ -479,14 +372,6 @@
   }
   .step h3 {
     margin-top: 8px;
-  }
-  .familySection {
-    grid-template-columns: 1fr;
-    padding: 8px 24px 40px;
-    gap: 40px;
-  }
-  .familyNote {
-    padding: 28px;
   }
   .faqSection {
     display: block;
@@ -535,7 +420,199 @@
   .secondary {
     padding-inline: 16px;
   }
-  .familyNote {
-    padding: 24px;
+}
+
+/* Current illustration-led landing revision. */
+.headerBar {
+  background: white;
+  border-bottom: 1px solid var(--landing-line);
+}
+.heroFigure {
+  margin: 0;
+  min-width: 0;
+}
+.heroImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.activitySection {
+  padding-top: 48px;
+}
+.activityHeading {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 32px;
+}
+.activityHeading > p {
+  color: var(--landing-muted);
+  line-height: 1.8;
+}
+.activityGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding-top: 80px;
+  align-items: start;
+}
+.activityCard {
+  position: relative;
+  border: 1px solid var(--landing-line);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 4px 10px rgb(27 42 74 / 0.07);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+.cardSummary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 352px;
+  padding: 150px 24px 24px;
+  list-style: none;
+  cursor: pointer;
+  text-align: center;
+  border-radius: 24px;
+}
+.cardSummary::-webkit-details-marker {
+  display: none;
+}
+.cardImage {
+  position: absolute;
+  top: -76px;
+  inset-inline-start: 50%;
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  transition: transform 200ms ease;
+}
+.cardSummary h3 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 0 0 16px;
+}
+.cardSummary > p {
+  color: var(--landing-muted);
+  line-height: 1.8;
+  font-size: 15px;
+  margin: 0 0 20px;
+}
+.cardToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: auto;
+  min-height: 44px;
+  color: var(--color-ruqio-ink);
+  font-weight: 800;
+  font-size: 13px;
+}
+.cardToggle > span {
+  font-size: 22px;
+}
+.cardIdea {
+  margin: 0 24px;
+  padding: 0 0 24px;
+  border-top: 1px solid var(--landing-line);
+}
+.cardIdea p {
+  color: var(--landing-muted);
+  line-height: 1.8;
+  font-size: 14px;
+  margin: 16px 0 0;
+}
+.activityCard[open] .cardToggle > span {
+  transform: rotate(45deg);
+}
+.activityCard:focus-within {
+  box-shadow: 0 16px 32px rgb(27 42 74 / 0.13);
+  transform: translateY(-6px);
+}
+.activityCard:focus-within .cardImage {
+  transform: translateX(-50%) scale(1.06);
+}
+@media (hover: hover) and (pointer: fine) {
+  .activityCard:hover {
+    box-shadow: 0 16px 32px rgb(27 42 74 / 0.13);
+    transform: translateY(-6px);
+  }
+  .activityCard:hover .cardImage {
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+@media (min-width: 1024px) {
+  .landing {
+    padding-top: 100px;
+  }
+  .headerBar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+  }
+  .landing main,
+  .landing section[id] {
+    scroll-margin-top: 124px;
+  }
+  .skip {
+    position: fixed;
+    z-index: 60;
+  }
+}
+@media (max-width: 1023px) and (min-width: 768px) {
+  .activityGrid {
+    gap: 20px;
+  }
+  .cardSummary {
+    padding-inline: 18px;
+    min-height: 420px;
+  }
+  .cardImage {
+    width: 190px;
+    height: 190px;
+    top: -56px;
+  }
+  .cardSummary h3 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 767px) {
+  .heroFigure {
+    max-width: 540px;
+    margin: auto;
+    width: 100%;
+  }
+  .activityGrid {
+    grid-template-columns: 1fr;
+    gap: 112px;
+    max-width: 420px;
+    margin: auto;
+  }
+  .cardSummary {
+    min-height: 330px;
+  }
+  .activitySection {
+    padding-top: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activityCard,
+  .activityCard:hover,
+  .activityCard:focus-within {
+    transform: none;
+    transition: none;
+  }
+  .cardImage,
+  .activityCard:hover .cardImage,
+  .activityCard:focus-within .cardImage {
+    transform: translateX(-50%);
+    transition: none;
   }
 }

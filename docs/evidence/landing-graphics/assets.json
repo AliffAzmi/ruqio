@@ -1,0 +1,47 @@
+{
+  "method": "Built-in image_gen; original generated illustrations",
+  "processing": "Format conversion and proportional resizing only; alpha preserved",
+  "status": "Local review artwork, not production approval",
+  "assets": [
+    {
+      "asset": "public/illustrations/landing-v2/family-hero-v1.webp",
+      "sourceFilename": "exec-ca948b21-2d4c-451a-8b50-6730870152e2.png",
+      "sourceSha256": "604d273a6491c38049fe2a58eb110a492df4be492c26d76d0a733cf5815d15f7",
+      "sha256": "84909aef3765c033992e9f24896cd6683634553106bd70693d88b47f64d0f155",
+      "width": 1280,
+      "height": 853,
+      "hasAlpha": true,
+      "bytes": 253182
+    },
+    {
+      "asset": "public/illustrations/landing-v2/reading-card-v1.webp",
+      "sourceFilename": "exec-8a304f27-ab4f-44f0-a4d2-fa954c7cd5b5.png",
+      "sourceSha256": "eb716d9b676bba090b2e519bd24cabe0bd1a7e5687fe8d644e93b94397b77b78",
+      "sha256": "f8abba44dce2f51df09bb5f2cb3046bb5124fbe0f9500c508d48f2a4f16353d3",
+      "width": 600,
+      "height": 600,
+      "hasAlpha": true,
+      "bytes": 60330
+    },
+    {
+      "asset": "public/illustrations/landing-v2/helping-card-v1.webp",
+      "sourceFilename": "exec-d9797e46-d89a-4add-94fe-694fa8cdd21d.png",
+      "sourceSha256": "37e99b58e28b29f50a3e5b75cb4c067650ead6217ffaa957c3bfa87d4e4b81a2",
+      "sha256": "983e0a061bc9221bcef7ca258ba8b8dd2c8756eadea0c97e2b69c7d3f4bd7bce",
+      "width": 600,
+      "height": 600,
+      "hasAlpha": true,
+      "bytes": 92010
+    },
+    {
+      "asset": "public/illustrations/landing-v2/growing-card-v1.webp",
+      "sourceFilename": "exec-bafd92bc-25a4-4bcb-8687-831704c46b4f.png",
+      "sourceSha256": "8d0f35348bf7e292667b76cf8a65bc8cd0595d0cd673cee5af9c60be0e27661e",
+      "sha256": "d38bc48fcd35c8518940549dfeb6e9b5799b65e6b1be8257db9e1578dc31e272",
+      "width": 600,
+      "height": 600,
+      "hasAlpha": true,
+      "bytes": 63754
+    }
+  ]
+}

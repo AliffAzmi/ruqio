@@ -39,10 +39,10 @@ test('landing supports anchor navigation and native keyboard FAQ interaction', a
   await page.goto('/');
   await page.getByRole('link', { name: 'See how it works', exact: false }).click();
   await expect(page).toHaveURL(/#how-it-works$/);
-  const question = page.locator('summary').first();
+  const question = page.locator('#questions summary').first();
   await question.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('details').first()).toHaveAttribute('open', '');
+  await expect(page.locator('#questions details').first()).toHaveAttribute('open', '');
   await expect(
     page.getByText('Ruqio is designed around doing things in the real world.', { exact: false }),
   ).toBeVisible();
@@ -89,4 +89,56 @@ test('landing switches EN/BM, persists on reload and keeps Malay mobile content 
   ).toEqual([]);
   await page.getByRole('button', { name: 'Switch to English' }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'en-MY');
+});
+
+test('desktop menu stays fixed and anchor headings remain below it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'How it works', exact: true }).click();
+  const header = await page.locator('header').boundingBox();
+  const heading = await page.locator('#how-title').boundingBox();
+  expect(header!.y).toBe(0);
+  expect(heading!.y).toBeGreaterThan(header!.height);
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  expect((await page.locator('header').boundingBox())!.y).toBe(0);
+});
+
+test('illustrated cards lift on hover and reveal a practical idea by keyboard', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const card = page.locator('#for-families details').first();
+  const image = card.locator('img');
+  await image.evaluate((element: HTMLImageElement) => element.decode());
+  await card.hover();
+  await expect
+    .poll(() => card.evaluate((element) => getComputedStyle(element).transform))
+    .toBe('matrix(1, 0, 0, 1, 0, -6)');
+  await expect
+    .poll(() => image.evaluate((element) => getComputedStyle(element).transform))
+    .toContain('1.06');
+  await card.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(card).toHaveAttribute('open', '');
+  await expect(card.locator('div p')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(card).not.toHaveAttribute('open', '');
+});
+
+test('cards work by touch and respect reduced motion', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  await page.goto('/');
+  const card = page.locator('#for-families details').first();
+  await card.locator('summary').tap();
+  await expect(card).toHaveAttribute('open', '');
+  expect(await card.evaluate((element) => getComputedStyle(element).transform)).toBe('none');
+  expect(
+    await card.locator('img').evaluate((element) => getComputedStyle(element).transform),
+  ).toContain('matrix(1, 0, 0, 1,');
+  await context.close();
 });
