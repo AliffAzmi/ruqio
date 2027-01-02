@@ -54,3 +54,8 @@ Google identity work: [implementation and evidence](verification-google-auth-ses
 and [ENG-012](decisions/ENG-012-google-only-external-identity.md). External identity
 is separate from the gated application/data runtime; provider success needs its
 own live verification.
+
+Current local UI checkpoint: [landing preview](verification-local-landing.md),
+with [ENG-013](decisions/ENG-013-local-product-ui-checkpoints.md). Landing review
+precedes parent-page development; no push or deployment is authorized for this
+local review.

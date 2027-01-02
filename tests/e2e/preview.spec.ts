@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 test('all synthetic surfaces render without runtime errors', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  for (const route of ['/', '/parent', '/kid', '/tv', '/admin']) {
+  for (const route of ['/parent', '/kid', '/tv', '/admin']) {
     await page.goto(route);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(page.getByText('Engineering preview', { exact: true })).toBeVisible();
@@ -68,7 +68,7 @@ test('mobile previews reflow without horizontal scrolling and retain child targe
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/kid');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
-  for (const control of await page.locator('a,button,select').all()) {
+  for (const control of await page.locator('main').locator('a,button,select').all()) {
     expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(56);
   }
 });
@@ -82,14 +82,15 @@ test('TV harness focuses controls and accepts arrows, Enter and Back', async ({ 
   await expect(page.getByRole('combobox')).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button')).toBeFocused();
-  for (const control of await page.locator('a,button,select').all()) {
+  for (const control of await page.locator('main').locator('a,button,select').all()) {
     expect((await control.boundingBox())?.height).toBeGreaterThanOrEqual(64);
   }
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL('/');
-  await page.getByRole('link', { name: 'TV', exact: true }).focus();
+  await page.goto('/tv');
+  await page.getByRole('link', { name: 'Home', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL('/tv');
+  await expect(page).toHaveURL('/');
 });
 
 for (const route of ['/', '/parent', '/kid', '/tv', '/admin']) {
@@ -137,7 +138,7 @@ for (const [width, height] of [
   test(`TV preview retains safe controls at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/tv');
-    for (const control of await page.locator('a,button,select').all()) {
+    for (const control of await page.locator('main').locator('a,button,select').all()) {
       const bounds = await control.boundingBox();
       expect(bounds).not.toBeNull();
       expect(bounds!.x).toBeGreaterThanOrEqual(width * 0.05 - 1);

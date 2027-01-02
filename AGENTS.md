@@ -80,3 +80,11 @@ Keep external identity opt-in separate from getRuntime application gates. Only
 reviewed Google/session/logout auth endpoints may open; no extra scopes or client
 tokens, password transport fallback, provider-token retention or real admin grants.
 Testing consent audience is not a broad OAuth app launch.
+
+## Local product UI review — latest user instruction
+
+Develop and test locally on a feature branch. Do not push to main or deploy until
+user review/checking is complete and publishing is explicitly requested. Build
+landing page first, show a working local preview, then wait before parent-page
+work; TV/child follows later. Keep approved specifications and Claude visual
+reference authoritative. Do not replace local credentials or use production data.

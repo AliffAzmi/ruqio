@@ -1,11 +1,14 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 
-test('approved fonts load locally without third-party browser requests', async ({ page }) => {
+test('approved fonts load locally without third-party browser requests', async ({
+  page,
+  baseURL,
+}) => {
   const external: string[] = [];
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
-    if (url.origin !== 'http://127.0.0.1:3108') {
+    if (url.origin !== new URL(baseURL!).origin) {
       external.push(url.origin);
       return route.abort();
     }
