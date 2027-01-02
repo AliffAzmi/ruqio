@@ -26,9 +26,25 @@ for (const route of ['/', '/parent', '/kid', '/tv', '/admin']) {
   assert.equal(response.status, 200, `${route} synthetic shell unavailable`);
   assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(response.headers.get('x-frame-options'), 'DENY');
-  assert.match(await response.text(), /Engineering preview/);
+  const html = await response.text();
+  if (route === '/') {
+    assert.match(html, /Little deeds/);
+    assert.match(html, /Family setup and child gameplay are still in development/);
+    assert.match(html, /blooming-seed\.svg/);
+    assert.match(html, /family-hero-v1\.webp/);
+  } else assert.match(html, /Engineering preview/);
 }
 assert.equal((await fetch(`${origin}/preview/components`)).status, 404);
+for (const name of ['family-hero', 'reading-card', 'helping-card', 'growing-card']) {
+  const response = await fetch(`${origin}/illustrations/landing-v2/${name}-v1.webp`);
+  assert.equal(response.status, 200, 'Landing illustration unavailable');
+  const bytes = Buffer.from(await response.arrayBuffer());
+  assert.equal(bytes.subarray(0, 4).toString(), 'RIFF');
+  assert.equal(bytes.subarray(8, 12).toString(), 'WEBP');
+}
+const logo = await fetch(`${origin}/brand/blooming-seed.svg`);
+assert.equal(logo.status, 200);
+assert.match(await logo.text(), /<svg/);
 for (const family of ['baloo-2', 'nunito']) {
   const response = await fetch(`${origin}/fonts/${family}-latin.woff2`);
   assert.equal(response.status, 200);
