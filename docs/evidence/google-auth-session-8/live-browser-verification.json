@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2027-01-02T04:53:35Z",
+  "deployedSource": "42bb5be838fccb6a209a82ce764ec72037f59ddc",
+  "method": "User completed Google consent; visible public-browser session checks",
+  "liveGoogleCallbackVerified": true,
+  "signedInStatusVisible": true,
+  "signedInStatusPersistsAfterReload": true,
+  "signOutControlVerified": true,
+  "signedOutStatusPersistsAfterReload": true,
+  "finalBrowserState": "signed-out",
+  "providerAudience": "Testing; approved sole test user",
+  "limitations": [
+    "No broad OAuth publication",
+    "No parent onboarding or gameplay verification",
+    "Other deferred S08 gates remain open"
+  ]
+}

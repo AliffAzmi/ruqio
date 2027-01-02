@@ -102,3 +102,24 @@ A stalled GitHub CLI artifact download was stopped. The same CI artifact was
 retrieved with bounded macOS curl requests and normal certificate validation,
 without forwarding GitHub credentials to artifact storage. No failed CI artifact
 was deployed and the user's local dev build was left untouched.
+
+## Live Google verification — 2027-01-02
+
+The user completed the live Google account/consent flow. The canonical HTTPS
+sign-in page displayed the authenticated account and Sign out control. A full
+reload preserved the signed-in state. Clicking Sign out restored Continue with
+Google, and another full reload remained signed out. The browser is left signed
+out. This closes the pending live Google callback/session/logout UI check for
+the approved single test account. Sanitized evidence is in
+[evidence](evidence/google-auth-session-8/live-browser-verification.json); no account
+email, cookies, OAuth codes or tokens are committed. Server-side revocation remains
+covered by the existing synthetic-provider/real-PostgreSQL integration tests; this
+browser check did not extract or replay session credentials.
+
+This supersedes earlier pending-live-provider statements only for the Google
+slice. TK-009 remains in Verification because real email/password delivery is
+still on hold. Google consent remains in Testing mode. Family/child data APIs
+remain gated; parent onboarding, gameplay and full S08 approval are not implied.
+Next active product checkpoint is reviewing and implementing parent onboarding
+within the approved foundation scope; keep other deferred gates recorded. No
+VPS or runtime change was needed for this live browser verification.
