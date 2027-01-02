@@ -85,9 +85,11 @@ Testing consent audience is not a broad OAuth app launch.
 ## Local product UI review — latest user instruction
 
 Develop and test locally on a feature branch. Do not push to main or deploy until
-user review/checking is complete and publishing is explicitly requested. Build
-landing page first, show a working local preview, then wait before parent-page
-work; TV/child follows later. Keep approved specifications and Claude visual
+user review/checking is complete and publishing is explicitly requested. The user
+has now accepted the landing page and explicitly authorized its push/deployment.
+Publish only that approved slice. Continue parent-page work locally, show a working
+preview, and wait for acceptance before pushing/deploying parent work; TV/child
+follows later. Keep approved specifications and Claude visual
 reference authoritative. Do not replace local credentials or use production data.
 
 ## Product design and business discipline
@@ -107,11 +109,12 @@ pills, decorative icon clusters, fake app chrome and clutter. Illustrated activi
 cards are explicitly requested in the latest feedback; use them with purpose,
 not as a repeated decorative layout throughout the page.
 Use open sections, clear parent value, specific family situations and honest
-availability. Parent-page work stays paused until landing review is accepted.
+availability. Landing review is accepted; parent-page work is now authorized locally.
 
 Latest landing revision: keep the desktop menu fixed with anchor offsets. Use an
 original soft 3D family scene and a consistent matching illustration set for the
 reading/helping/caring cards. Preserve the two-leaf Wordmark. Cards may lift on
 hover, but content must work by keyboard/touch and respect reduced motion.
 See docs/evidence/landing-graphics for asset provenance and prompts; these are
-local-review assets. Parent-page work remains paused and no publishing is authorized.
+landing-approved assets. Publishing the landing is authorized; parent changes
+remain local until separate review and publishing authorization.

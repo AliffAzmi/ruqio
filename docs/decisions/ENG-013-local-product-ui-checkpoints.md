@@ -25,3 +25,13 @@ Preview controls must work without client-localStorage business logic or identit
 Use the loopback dev preview and existing browser checks for fast iteration.
 Tests must target the configured base URL and actual application controls, not
 Next.js development tooling. No database/runtime work is required for this page.
+
+## Landing accepted; parent checkpoint active
+
+The user accepted the illustrated landing and bottom shadow, explicitly requested
+its push and deployment, and authorized the parent page next locally. This
+supersedes the publishing restriction for the approved landing slice only. Verify
+the landing release through CI and isolated deployment; preserve Google-only
+identity and all application gates. Parent changes must stay on a separate local
+feature branch, be previewed, and wait for separate publishing approval. No child,
+TV, backend gate or S08 release sign-off is implied.
