@@ -428,8 +428,27 @@
   border-bottom: 1px solid var(--landing-line);
 }
 .heroFigure {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   min-width: 0;
+}
+.heroFigure::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline: 4%;
+  bottom: 0;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgb(65 52 35 / 22%) 0%,
+    rgb(65 52 35 / 10%) 40%,
+    transparent 72%
+  );
+  filter: blur(3px);
+  pointer-events: none;
 }
 .heroImage {
   display: block;

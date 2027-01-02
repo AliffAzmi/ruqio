@@ -118,3 +118,11 @@ hovered the local middle card, opened/closed its idea, and confirmed the fixed
 header while scrolled. The local preview is left at the English hero for review.
 Changes remain on feat/local-landing-page only; no push, deployment or parent-page
 work occurred. This remains a local design checkpoint, not S08 release approval.
+
+### Hero grounding refinement
+
+Added the requested soft bottom/contact shadow as a responsive radial CSS layer
+behind the family scene. It scales with the illustration, leaves the source WebP
+unchanged and does not affect layout or pointer interactions. Inspected the live
+local desktop hero in Chrome; formatting and diff checks pass. Local-only change;
+no push/deployment or parent-page work.
