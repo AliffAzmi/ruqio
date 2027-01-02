@@ -12,6 +12,11 @@ test('landing explains the product, uses local assets and keeps engineering rout
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Little deeds.Big growth.');
+  const logo = page.locator('header img');
+  await expect(logo).toHaveAttribute('src', '/brand/blooming-seed.svg');
+  await logo.evaluate((image: HTMLImageElement) => image.decode());
+  expect(await logo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('footer img')).toHaveAttribute('src', '/brand/blooming-seed.svg');
   await expect(page.getByRole('link', { name: 'Parent sign-in' }).first()).toHaveAttribute(
     'href',
     '/auth/sign-in',

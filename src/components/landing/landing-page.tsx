@@ -1,13 +1,5 @@
 import Link from 'next/link';
 import { getLocale, getTranslations } from 'next-intl/server';
-import {
-  IconArrowRight,
-  IconHeart,
-  IconLeaf,
-  IconShieldCheck,
-  IconSparkles,
-  IconSun,
-} from '@tabler/icons-react';
 import { setLocale } from '@/app/actions';
 import { Button } from '@/components/foundation/button';
 import { Wordmark } from '@/components/brand/wordmark';
@@ -46,80 +38,37 @@ export async function LandingPage() {
           </form>
           <Link href="/auth/sign-in" className={styles.signIn}>
             {t('landingSignIn')}
-            <IconArrowRight size={17} aria-hidden="true" />
           </Link>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="landing-title">
           <div className={styles.heroCopy}>
-            <span className={styles.eyebrow}>
-              <IconSun size={18} aria-hidden="true" />
-              {t('landingEyebrow')}
-            </span>
+            <p className={styles.eyebrow}>{t('landingEyebrow')}</p>
             <h1 id="landing-title">
               {t('landingTitleFirst')}
               <br />
               <span>{t('landingTitleSecond')}</span>
-              <svg viewBox="0 0 270 15" aria-hidden="true">
-                <path
-                  d="M4 9Q130-1 265 9"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="7"
-                  strokeLinecap="round"
-                />
-              </svg>
             </h1>
             <p className={styles.intro}>{t('landingIntro')}</p>
             <div className={styles.heroActions}>
               <Link href="/auth/sign-in" className={styles.primary}>
                 {t('landingParentCta')}
-                <IconArrowRight size={20} aria-hidden="true" />
               </Link>
               <a href="#how-it-works" className={styles.secondary}>
                 {t('landingSeeHow')}
-                <span aria-hidden="true">↘</span>
               </a>
             </div>
-            <p className={styles.heroNote}>
-              <IconHeart size={17} aria-hidden="true" />
-              {t('landingHeroNote')}
-            </p>
+            <p className={styles.heroNote}>{t('landingHeroNote')}</p>
           </div>
           <figure className={styles.adventure}>
-            <div className={styles.sceneHeader}>
-              <span className={styles.sceneDot} />
-              <span>{t('landingSceneTitle')}</span>
-              <IconSparkles size={22} aria-hidden="true" />
-            </div>
             <AdventureIllustration />
-            <div className={styles.sceneCaption}>
-              <span className={styles.leafBadge}>
-                <IconLeaf size={24} aria-hidden="true" />
-              </span>
-              <div>
-                <strong>{t('landingSceneCaption')}</strong>
-                <span>{t('landingSceneDetail')}</span>
-              </div>
-            </div>
-            <figcaption>{t('landingIllustrationNote')}</figcaption>
+            <figcaption>
+              <strong>{t('landingSceneCaption')}</strong>
+              <span>{t('landingIllustrationNote')}</span>
+            </figcaption>
           </figure>
         </section>
-        <div className={styles.values}>
-          <span>
-            <IconLeaf size={20} aria-hidden="true" />
-            {t('landingValueReal')}
-          </span>
-          <span>
-            <IconHeart size={20} aria-hidden="true" />
-            {t('landingValueTogether')}
-          </span>
-          <span>
-            <IconShieldCheck size={20} aria-hidden="true" />
-            {t('landingValueParent')}
-          </span>
-        </div>
         <section id="how-it-works" className={styles.section} aria-labelledby="how-title">
           <div className={styles.sectionHeading}>
             <span className={styles.kicker}>{t('landingHowKicker')}</span>
@@ -127,60 +76,40 @@ export async function LandingPage() {
             <p>{t('landingHowIntro')}</p>
           </div>
           <div className={styles.steps}>
-            {[IconSun, IconLeaf, IconSparkles].map((Icon, index) => (
-              <article key={index} className={styles.step}>
-                <div className={styles.stepTop}>
-                  <span className={styles.stepIcon}>
-                    <Icon size={28} aria-hidden="true" />
-                  </span>
-                  <span className={styles.stepNumber}>0{index + 1}</span>
-                </div>
-                <h3>{t(`landingStep${index + 1}Title`)}</h3>
-                <p>{t(`landingStep${index + 1}Body`)}</p>
+            {[1, 2, 3].map((number) => (
+              <article key={number} className={styles.step}>
+                <span className={styles.stepNumber}>0{number}</span>
+                <h3>{t(`landingStep${number}Title`)}</h3>
+                <p>{t(`landingStep${number}Body`)}</p>
               </article>
             ))}
           </div>
         </section>
         <section id="for-families" className={styles.familySection} aria-labelledby="family-title">
-          <div className={styles.familyVisual} aria-hidden="true">
-            <div className={styles.sunflower}>
-              <IconSun size={72} strokeWidth={1.6} />
-            </div>
-            <span className={styles.familyPill}>
-              <IconHeart size={22} />
-              {t('landingTogether')}
-            </span>
-            <div className={styles.deedCard}>
-              <span>✦</span>
-              <strong>{t('landingDeedRead')}</strong>
-              <IconLeaf size={24} />
-            </div>
-            <div className={styles.deedCard}>
-              <span>♡</span>
-              <strong>{t('landingDeedHelp')}</strong>
-              <IconHeart size={24} />
-            </div>
-            <div className={styles.deedCard}>
-              <span>↗</span>
-              <strong>{t('landingDeedMove')}</strong>
-              <IconSun size={24} />
-            </div>
-          </div>
+          <aside className={styles.familyNote} aria-labelledby="family-note-title">
+            <p className={styles.noteLabel}>{t('landingNoteLabel')}</p>
+            <h3 id="family-note-title">{t('landingNoteTitle')}</h3>
+            <ul>
+              {[1, 2, 3].map((number) => (
+                <li key={number}>
+                  <strong>{t(`landingNote${number}Title`)}</strong>
+                  <p>{t(`landingNote${number}Body`)}</p>
+                </li>
+              ))}
+            </ul>
+            <p className={styles.noteClosing}>{t('landingNoteClosing')}</p>
+          </aside>
           <div className={styles.familyCopy}>
             <span className={styles.kicker}>{t('landingFamilyKicker')}</span>
             <h2 id="family-title">{t('landingFamilyTitle')}</h2>
             <p>{t('landingFamilyBody')}</p>
             <ul>
               {['landingFamilyPoint1', 'landingFamilyPoint2', 'landingFamilyPoint3'].map((key) => (
-                <li key={key}>
-                  <IconHeart size={18} aria-hidden="true" />
-                  {t(key)}
-                </li>
+                <li key={key}>{t(key)}</li>
               ))}
             </ul>
             <a href="#questions" className={styles.textLink}>
-              {t('landingMoreQuestions')}
-              <IconArrowRight size={18} aria-hidden="true" />
+              {t('landingMoreQuestions')} <span aria-hidden="true">→</span>
             </a>
           </div>
         </section>
@@ -206,12 +135,12 @@ export async function LandingPage() {
           </div>
         </section>
         <section className={styles.finalCta} aria-labelledby="cta-title">
-          <IconSparkles size={30} aria-hidden="true" />
-          <h2 id="cta-title">{t('landingCtaTitle')}</h2>
-          <p>{t('landingCtaBody')}</p>
+          <div>
+            <h2 id="cta-title">{t('landingCtaTitle')}</h2>
+            <p>{t('landingCtaBody')}</p>
+          </div>
           <Link href="/auth/sign-in" className={styles.primary}>
             {t('landingParentCta')}
-            <IconArrowRight size={20} aria-hidden="true" />
           </Link>
         </section>
       </main>

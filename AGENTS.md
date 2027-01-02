@@ -91,11 +91,17 @@ reference authoritative. Do not replace local credentials or use production data
 
 ## Product design and business discipline
 
-The user expects senior engineering and business judgment. Keep the agreed logo
-consistent: lowercase ruqio text is the safe current identity; Blooming Seed is
-the written direction, not permission to improvise a different symbol or dot.
-Use the shared Wordmark for new landing brand placements; final artwork remains
-pending. Preserve spacious hierarchy and useful content, avoid generic decorative
-clutter and repetitive marketing filler. Study official competitors for reference
-only: no copied wording, layouts, artwork, claims or unapproved feature imports.
-Use concrete family situations, clear parent value and honest availability.
+The user expects senior engineering and business judgment. The latest explicit
+logo instruction is Blooming Seed with two leaves, paired with lowercase ruqio.
+Use public/brand/blooming-seed.svg through the shared Wordmark; do not remove the
+mark or substitute generic icon-library leaves or punctuation. Keep its geometry
+and colours consistent across placements. The current vector interpretation is
+for local review, not trademark/production asset approval.
+
+Kinderly (https://kinderly.my/) is the user's preferred local reference for button
+hierarchy, spacing and layout. UrusFamily is the verified direct Malaysian family
+app reference. Study principles; copy no wording, assets, page structure, claims
+or business rules. Keep rounded functional actions where useful, but avoid badge
+pills, decorative icon clusters, fake app chrome, floating cards and clutter.
+Use open sections, clear parent value, specific family situations and honest
+availability. Parent-page work stays paused until landing review is accepted.

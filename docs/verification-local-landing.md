@@ -62,3 +62,23 @@ EN/BM copy with concrete family examples and clearer parent CTAs, and increased
 section breathing room. Six targeted landing checks, lint and types pass after
 the refinement. Further wording changes clarify that the local parent entry is
 not a claim that unfinished workflows are available. No remote changes occurred.
+
+## Two-leaf identity and Kinderly revision
+
+The user clarified Blooming Seed with two leaves and selected kinderly.my as the
+preferred local button/layout reference. A shared original SVG mark is now present
+in header/footer. This supersedes the previous text-only fallback. Removed
+decorative icons, pill badges, raised shadows, fake app chrome and boxed step
+cards; retained purposeful primary/secondary buttons, open numbered sections,
+original adventure art and native FAQ. Reviewed the official Kinderly/UrusFamily
+landings and rendered both visually; copied no assets, wording or product rules.
+See the design principles for reference relationships and current decisions.
+
+The local preview remains http://127.0.0.1:3000. Six responsive/bilingual/accessibility
+checks, lint and types passed for the redesign; the loaded-logo regression check
+was then added to prevent the reported missing-mark issue. Parent work is paused.
+
+Final local rerun includes the loaded-logo regression: all six landing cases
+passed, followed by formatting, zero-warning lint and strict type checks. The
+updated preview was inspected visually in Chrome. Changes remain only on the
+local feat/local-landing-page branch; no push or deployment occurred.

@@ -1,3 +1,13 @@
+.lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+}
+.mark {
+  width: 0.92em;
+  height: 1.05em;
+  flex-shrink: 0;
+}
 .wordmark {
   color: var(--color-ruqio-ink);
   font-family: var(--ruqio-font-display);
