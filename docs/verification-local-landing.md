@@ -51,3 +51,14 @@ at ruqio.aliffazmi.com remains unchanged. The dev preview remains running.
 Await the user's landing-page review. Adjust this page if requested; do not start
 parent-page work until that checkpoint is accepted. This is not S08 sign-off or
 production asset approval. See ENG-013 for the current workflow boundary.
+
+## User design/business direction follow-up
+
+Recorded ongoing brand/spacing/content rules in
+[the design principles](design/LANDING-CONTENT-AND-DESIGN-PRINCIPLES.md) and AGENTS.md.
+Reviewed official Joon, Brili and Habitica landing content for reference. Added
+one shared wordmark, removed the unapproved leaf/dot brand variation, refined
+EN/BM copy with concrete family examples and clearer parent CTAs, and increased
+section breathing room. Six targeted landing checks, lint and types pass after
+the refinement. Further wording changes clarify that the local parent entry is
+not a claim that unfinished workflows are available. No remote changes occurred.

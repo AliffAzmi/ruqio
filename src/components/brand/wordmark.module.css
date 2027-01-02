@@ -1,0 +1,7 @@
+.wordmark {
+  color: var(--color-ruqio-ink);
+  font-family: var(--ruqio-font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}

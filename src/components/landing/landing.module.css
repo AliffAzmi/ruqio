@@ -54,14 +54,6 @@
   color: var(--color-ruqio-ink);
   border: 0;
 }
-.logo svg {
-  color: var(--ruqio-success);
-  transform: rotate(-18deg);
-}
-.logoDot {
-  color: var(--ruqio-success);
-  margin-inline-start: -5px;
-}
 .nav,
 .headerActions {
   display: flex;
@@ -285,13 +277,13 @@
 .section {
   max-width: 1200px;
   margin: auto;
-  padding: 72px 40px;
+  padding: 80px 40px;
   scroll-margin-top: 24px;
 }
 .sectionHeading {
   text-align: center;
   max-width: 620px;
-  margin: 0 auto 36px;
+  margin: 0 auto 40px;
 }
 .kicker {
   display: block;
@@ -681,9 +673,6 @@
   .logo {
     font-size: 28px;
     gap: 3px;
-  }
-  .logo svg {
-    width: 22px;
   }
   .signIn svg {
     display: none;

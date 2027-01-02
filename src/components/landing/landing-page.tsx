@@ -10,6 +10,7 @@ import {
 } from '@tabler/icons-react';
 import { setLocale } from '@/app/actions';
 import { Button } from '@/components/foundation/button';
+import { Wordmark } from '@/components/brand/wordmark';
 import { AdventureIllustration } from './adventure-illustration';
 import styles from './landing.module.css';
 
@@ -24,8 +25,7 @@ export async function LandingPage() {
       </a>
       <header className={styles.header}>
         <Link href="/" className={styles.logo} aria-label={t('home')}>
-          <IconLeaf aria-hidden="true" size={26} />
-          ruqio<span className={styles.logoDot}>.</span>
+          <Wordmark />
         </Link>
         <nav aria-label={t('landingNavigation')} className={styles.nav}>
           <a href="#how-it-works">{t('landingHow')}</a>
@@ -217,7 +217,7 @@ export async function LandingPage() {
       </main>
       <footer className={styles.footer}>
         <div>
-          <span className={styles.footerBrand}>ruqio.</span>
+          <Wordmark className={styles.footerBrand} />
           <span>{t('tagline')}</span>
         </div>
         <p>{t('landingPreviewNote')}</p>

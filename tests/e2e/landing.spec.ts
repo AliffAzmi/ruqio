@@ -12,7 +12,7 @@ test('landing explains the product, uses local assets and keeps engineering rout
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Little deeds.Big growth.');
-  await expect(page.getByRole('link', { name: 'Start with a parent' }).first()).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Parent sign-in' }).first()).toHaveAttribute(
     'href',
     '/auth/sign-in',
   );

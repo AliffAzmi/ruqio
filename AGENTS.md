@@ -88,3 +88,14 @@ user review/checking is complete and publishing is explicitly requested. Build
 landing page first, show a working local preview, then wait before parent-page
 work; TV/child follows later. Keep approved specifications and Claude visual
 reference authoritative. Do not replace local credentials or use production data.
+
+## Product design and business discipline
+
+The user expects senior engineering and business judgment. Keep the agreed logo
+consistent: lowercase ruqio text is the safe current identity; Blooming Seed is
+the written direction, not permission to improvise a different symbol or dot.
+Use the shared Wordmark for new landing brand placements; final artwork remains
+pending. Preserve spacious hierarchy and useful content, avoid generic decorative
+clutter and repetitive marketing filler. Study official competitors for reference
+only: no copied wording, layouts, artwork, claims or unapproved feature imports.
+Use concrete family situations, clear parent value and honest availability.
